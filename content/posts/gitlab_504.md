@@ -16,7 +16,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-GitLab への要求で `504 Gateway Timeout` が返ったら、まず失敗した操作と、504 を返した部品を[確認](/glossary/確認/)してください。大きな[リポジトリ](/glossary/リポジトリ/)の `git clone` なら、GitLab の手前にある負荷分散装置や中継[サーバー](/glossary/サーバー/)の待ち時間が手がかりになります。一方、[ファイル](/glossary/ファイル/)の[アップロード](/glossary/アップロード/)や依存関係[プロキシ](/glossary/プロキシ/)では、GitLab の Workhorse 自身が 504 を返す[処理](/glossary/処理/)もあります。
+GitLab への要求で `504 Gateway Timeout` が返ったら、まず失敗した操作と、504 を返した部品を[確認](/glossary/確認/)してください。大きな[リポジトリ](/glossary/リポジトリ/)の `git clone` なら、GitLab の手前にある負荷分散装置や中継[サーバー](/glossary/サーバー/)の待ち時間が手がかりになります。一方、[ファイル](/glossary/ファイル/)の[アップロード](/glossary/アップロード/)や依存関係[プロキシ](/glossary/プロキシ/)では、GitLab の Workhorse 自身が 504 を[返す](/glossary/返す/)[処理](/glossary/処理/)もあります。
 
 Workhorse は、GitLab の手前で要求を受ける中継の部品です。504 が出たという理由だけで、GitLab 本体の処理時間の上限を上げても、原因に[対応](/glossary/対応/)した変更になるとは限りません。
 
@@ -57,7 +57,7 @@ GitLab の Geo の資料は、Gitaly が転送用の packfile を準備してい
 
 ### アップロードの処理が期限を超える
 
-[Workhorse のアップロード処理](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/upload/uploads.go)には、`context.DeadlineExceeded` を受けたときに、504 と本文 `deadline exceeded` を返す経路があります。
+[Workhorse のアップロード処理](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/upload/uploads.go)には、`context.DeadlineExceeded` を受けたときに、504 と本文 `deadline exceeded` を[返す](/glossary/返す/)経路があります。
 
 [アップロード](/glossary/アップロード/)中にこの本文が出た場合は、管理者が Workhorse の[ログ](/glossary/ログ/)と保存先の状態を[確認](/glossary/確認/)します。[アップロード設定を組み立てる実装](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/upload/destination/upload_opts.go)では、Rails から渡された保存先の[タイムアウト](/glossary/タイムアウト/)値を期限に使用しています。
 
@@ -71,7 +71,7 @@ GitLab の Geo の資料は、Gitaly が転送用の packfile を準備してい
 
 ## 補足：似ているが別のもの
 
-[GitLab の 502](/posts/gitlab_502/) と 504 は、どちらも中継する部品が関わる場合があります。[Workhorse の実装](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/badgateway/roundtripper.go)では、Rails への転送時に応答を受け取れなかった[エラー](/glossary/エラー/)を 502 にし、通常は `GitLab is not responding` という本文を返す経路があります。
+[GitLab の 502](/posts/gitlab_502/) と 504 は、どちらも中継する部品が関わる場合があります。[Workhorse の実装](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/badgateway/roundtripper.go)では、Rails への転送時に応答を受け取れなかった[エラー](/glossary/エラー/)を 502 にし、通常は `GitLab is not responding` という本文を[返す](/glossary/返す/)経路があります。
 
 これは、Rails が関わる[遅延](/glossary/遅延/)では絶対に 504 が出ないという意味ではありません。さらに手前の負荷分散装置が先に時間切れになれば、利用者が見る応答は別になります。
 

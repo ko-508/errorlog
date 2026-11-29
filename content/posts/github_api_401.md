@@ -50,7 +50,7 @@ Bad credentials の正体は、[トークン](/glossary/トークン/)の誤記�
 
 ## まず最初に：message を読み、最小のリクエストで再現する
 
-まず message の文言で、認証情報が「届いていない」のか「届いたが不正」なのかを確定します。次に、問題を最小の形で再現します。認証済み[ユーザー](/glossary/ユーザー/)自身の情報を返す /user [エンドポイント](/glossary/エンドポイント/)が最適です。
+まず message の文言で、認証情報が「届いていない」のか「届いたが不正」なのかを確定します。次に、問題を最小の形で再現します。認証済み[ユーザー](/glossary/ユーザー/)自身の情報を[返す](/glossary/返す/) /user [エンドポイント](/glossary/エンドポイント/)が最適です。
 
 ```bash
 curl -i -H "Authorization: Bearer <your-github-token>" https://api.github.com/user

@@ -94,7 +94,7 @@ Postman の[クラウドサービス](/glossary/クラウドサービス/)自体
 
 ### 原因 3：リクエスト内容の不正によるサーバー側エラー
 
-Request Body に不正な [JSON](/glossary/json/)、不正な[認証](/glossary/認証/)[トークン](/glossary/トークン/)、[サポート](/glossary/サポート/)されていない[パラメータ](/glossary/パラメータ/)を[送信](/glossary/送信/)した場合、[サーバー](/glossary/サーバー/)が 500 [エラー](/glossary/エラー/)で応答することがあります。[サーバー](/glossary/サーバー/)の実装によっては入力値の[バリデーション](/glossary/バリデーション/)失敗時に 500 を返すケースもあります。
+Request Body に不正な [JSON](/glossary/json/)、不正な[認証](/glossary/認証/)[トークン](/glossary/トークン/)、[サポート](/glossary/サポート/)されていない[パラメータ](/glossary/パラメータ/)を[送信](/glossary/送信/)した場合、[サーバー](/glossary/サーバー/)が 500 [エラー](/glossary/エラー/)で応答することがあります。[サーバー](/glossary/サーバー/)の実装によっては入力値の[バリデーション](/glossary/バリデーション/)失敗時に 500 を[返す](/glossary/返す/)ケースもあります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

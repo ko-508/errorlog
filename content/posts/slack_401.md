@@ -22,7 +22,7 @@ Slack [API](/glossary/api/) への[リクエスト](/glossary/リクエスト/)�
 
 ## 実際のエラーメッセージ例
 
-Slack [API](/glossary/api/) が返す典型的な 401 [エラーレスポンス](/glossary/エラーレスポンス/)例：
+Slack [API](/glossary/api/) が[返す](/glossary/返す/)典型的な 401 [エラーレスポンス](/glossary/エラーレスポンス/)例：
 
 ```json
 {
@@ -228,7 +228,7 @@ Slack は定期的に[セキュリティ](/glossary/セキュリティ/)監査�
 
 ### Slack アプリのインストール/再インストール
 
-[スコープ](/glossary/スコープ/)を追加・変更した場合は、単なる[認可](/glossary/認可/)フロー再実行では不十分で、[ワークスペース](/glossary/ワークスペース/)への**再[インストール](/glossary/インストール/)**が必須です。[ブラウザ](/glossary/ブラウザ/)の[キャッシュ](/glossary/キャッシュ/)をクリアした上で、[OAuth](/glossary/oauth/) 画面から改めて承認操作を行ってください。
+[スコープ](/glossary/スコープ/)を追加・変更した場合は、単なる[認可](/glossary/認可/)フロー再実行では不十分で、[ワークスペース](/glossary/ワークスペース/)への**再[インストール](/glossary/インストール/)**が必須です。[ブラウザ](/glossary/ブラウザ/)の[キャッシュ](/glossary/キャッシュ/)を[クリア](/glossary/クリア/)した上で、[OAuth](/glossary/oauth/) 画面から改めて承認操作を行ってください。
 
 ### Bot Token Rotations（ベータ機能）
 

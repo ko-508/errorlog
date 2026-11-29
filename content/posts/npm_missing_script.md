@@ -138,7 +138,7 @@ npm run lint --if-present
 
 [if-presentの公式説明](https://docs.npmjs.com/cli/v11/using-npm/config/#if-present)は、定義がなければ[エラー](/glossary/エラー/)にせず、定義があってその実行が失敗した場合は失敗として扱うとしています。
 
-今回の[確認](/glossary/確認/)でも、未定義の`lint`は終了[コード](/glossary/コード/)0、定義済みで終了[コード](/glossary/コード/)7を返す[処理](/glossary/処理/)は7でした。失敗をすべて無視する指定ではありません。
+今回の[確認](/glossary/確認/)でも、未定義の`lint`は終了[コード](/glossary/コード/)0、定義済みで終了[コード](/glossary/コード/)7を[返す](/glossary/返す/)[処理](/glossary/処理/)は7でした。失敗をすべて無視する指定ではありません。
 
 必須の起動や検査に付けると、[処理](/glossary/処理/)を実行していないのに成功したように扱われるため、単に[エラー](/glossary/エラー/)を消す目的では使わないでください。
 

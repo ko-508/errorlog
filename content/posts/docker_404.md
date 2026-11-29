@@ -93,7 +93,7 @@ docker pull myteam/internal-tool
 
 ## 補足：404に見えて別の問題
 
-push や pull の相手が実は[レジストリ](/glossary/レジストリ/)ではない（[ポート](/glossary/ポート/)番号の誤りなどで通常のウェブサーバーに接続している）場合、相手の返す [HTML](/glossary/html/) の404を [JSON](/glossary/json/) として解析できない旨の[エラー](/glossary/エラー/)（error parsing [HTTP](/glossary/http/) 404 response body: invalid character '<' ...）になります。この場合の調査対象は名前ではなく接続先です。また、[レジストリ](/glossary/レジストリ/)に到達できない場合（[DNS](/glossary/dns/) 解決の失敗や接続[タイムアウト](/glossary/タイムアウト/)）は404ではなく接続系の[エラー](/glossary/エラー/)文言になります。404は「相手まで届いたうえで、見つからなかった」ことの証拠なので、経路の問題とは切り分けて考えられます。
+push や pull の相手が実は[レジストリ](/glossary/レジストリ/)ではない（[ポート](/glossary/ポート/)番号の誤りなどで通常のウェブサーバーに接続している）場合、相手の[返す](/glossary/返す/) [HTML](/glossary/html/) の404を [JSON](/glossary/json/) として解析できない旨の[エラー](/glossary/エラー/)（error parsing [HTTP](/glossary/http/) 404 response body: invalid character '<' ...）になります。この場合の調査対象は名前ではなく接続先です。また、[レジストリ](/glossary/レジストリ/)に到達できない場合（[DNS](/glossary/dns/) 解決の失敗や接続[タイムアウト](/glossary/タイムアウト/)）は404ではなく接続系の[エラー](/glossary/エラー/)文言になります。404は「相手まで届いたうえで、見つからなかった」ことの証拠なので、経路の問題とは切り分けて考えられます。
 
 ## 切り分けの順序
 

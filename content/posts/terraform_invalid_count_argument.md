@@ -65,7 +65,7 @@ The "count" value depends on resource attributes that cannot be determined until
 so Terraform cannot predict how many instances will be created.
 ```
 
-[リソース](/glossary/リソース/)の[ID](/glossary/id/)や、遠隔[API](/glossary/api/)が作成時に返す値は、通常は適用するまで分かりません。その値を直接または間接的に`count`へ渡すと、Terraformは計画に必要な[インスタンス](/glossary/インスタンス/)のアドレスを確定できません。
+[リソース](/glossary/リソース/)の[ID](/glossary/id/)や、遠隔[API](/glossary/api/)が作成時に[返す](/glossary/返す/)値は、通常は適用するまで分かりません。その値を直接または間接的に`count`へ渡すと、Terraformは計画に必要な[インスタンス](/glossary/インスタンス/)のアドレスを確定できません。
 
 次の例では、`random_integer.replica_count.result`が[リソース](/glossary/リソース/)作成後に決まるため、後続[リソース](/glossary/リソース/)の数を計画時に決められません。
 
@@ -123,7 +123,7 @@ resource "terraform_data" "example" {
 }
 ```
 
-`null`に別の値を割り当てたい場合は`coalesce`も使えます。公式文書では、`coalesce`は`null`または空文字ではない最初の[引数](/glossary/引数/)を返す[関数](/glossary/関数/)です。
+`null`に別の値を割り当てたい場合は`coalesce`も使えます。公式文書では、`coalesce`は`null`または空文字ではない最初の[引数](/glossary/引数/)を[返す](/glossary/返す/)[関数](/glossary/関数/)です。
 
 ```hcl
 variable "instance_count" {

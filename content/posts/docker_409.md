@@ -211,7 +211,7 @@ Get-EventLog -LogName Application -Source Docker -Newest 20
 
 ### リソース競合の完全クリア
 
-頑固な409[エラー](/glossary/エラー/)が続く場合、以下の手順で全[リソース](/glossary/リソース/)を[確認](/glossary/確認/)・クリアしてください。
+頑固な409[エラー](/glossary/エラー/)が続く場合、以下の手順で全[リソース](/glossary/リソース/)を[確認](/glossary/確認/)・[クリア](/glossary/クリア/)してください。
 
 ```bash
 # 全コンテナをリスト表示（停止中も含む）

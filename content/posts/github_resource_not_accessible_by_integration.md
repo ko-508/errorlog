@@ -390,7 +390,7 @@ GITHUB_TOKENが対象権限を持てない
 
 ### 404 Not Found
 
-対象が存在しない場合だけでなく、非公開資源の存在を見せないため、権限不足を404として返す[API](/glossary/api/)もあります。404なら[URL](/glossary/url/)、所有者名、[リポジトリ](/glossary/リポジトリ/)名、対象番号に加え、[トークン](/glossary/トークン/)が対象[リポジトリ](/glossary/リポジトリ/)へアクセスできるかを[確認](/glossary/確認/)します。
+対象が存在しない場合だけでなく、非公開資源の存在を見せないため、権限不足を404として[返す](/glossary/返す/)[API](/glossary/api/)もあります。404なら[URL](/glossary/url/)、所有者名、[リポジトリ](/glossary/リポジトリ/)名、対象番号に加え、[トークン](/glossary/トークン/)が対象[リポジトリ](/glossary/リポジトリ/)へアクセスできるかを[確認](/glossary/確認/)します。
 
 ### API rate limit exceededの403
 
@@ -404,7 +404,7 @@ x-ratelimit-remaining: 0
 
 ### GITHUB_TOKENで行った操作から次のワークフローが起動しない
 
-`GITHUB_TOKEN` を使った操作は、無限再帰を防ぐため、原則として新しい[ワークフロー](/glossary/ワークフロー/)実行を起こしません。これは[API](/glossary/api/)が403を返す権限不足とは別です。`workflow_dispatch` と `repository_dispatch` は例外です。また、Pull Requestの作成・[更新](/glossary/更新/)による `opened`、`synchronize`、`reopened` も、承認待ちの状態で実行を作る場合があります。書き込み自体は成功するのに後続[ワークフロー](/glossary/ワークフロー/)だけが始まらない場合は、現在の[イベント](/glossary/イベント/)発生規則を[確認](/glossary/確認/)します。
+`GITHUB_TOKEN` を使った操作は、無限再帰を防ぐため、原則として新しい[ワークフロー](/glossary/ワークフロー/)実行を起こしません。これは[API](/glossary/api/)が403を[返す](/glossary/返す/)権限不足とは別です。`workflow_dispatch` と `repository_dispatch` は例外です。また、Pull Requestの作成・[更新](/glossary/更新/)による `opened`、`synchronize`、`reopened` も、承認待ちの状態で実行を作る場合があります。書き込み自体は成功するのに後続[ワークフロー](/glossary/ワークフロー/)だけが始まらない場合は、現在の[イベント](/glossary/イベント/)発生規則を[確認](/glossary/確認/)します。
 
 ### ブランチ保護またはルールセットによる拒否
 

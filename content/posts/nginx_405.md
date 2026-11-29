@@ -29,7 +29,7 @@ Nginx の既定のエラーページには、次の見出しが使われます�
 
 これは[既定ページの実装](https://github.com/nginx/nginx/blob/master/src/http/ngx_http_special_response.c)にある文言です。ただし、画面に Nginx の名前が出ていても、Nginx の静的[ファイル](/glossary/ファイル/)[処理](/glossary/処理/)が拒否したとは限りません。転送先の[アプリ](/glossary/アプリ/)が返した[エラー](/glossary/エラー/)や、独自のエラーページが関わる構成もあります。
 
-例えば、`/contact.html` を表示する [GET](/glossary/get/) が成功しても、同じ [URL](/glossary/url/) にフォームを [POST](/glossary/post/) できるとは限りません。[HTML](/glossary/html/) [ファイル](/glossary/ファイル/)を返す[処理](/glossary/処理/)と、フォームの内容を受け取る[処理](/glossary/処理/)は別です。
+例えば、`/contact.html` を表示する [GET](/glossary/get/) が成功しても、同じ [URL](/glossary/url/) にフォームを [POST](/glossary/post/) できるとは限りません。[HTML](/glossary/html/) [ファイル](/glossary/ファイル/)を[返す](/glossary/返す/)[処理](/glossary/処理/)と、フォームの内容を受け取る[処理](/glossary/処理/)は別です。
 
 ## まず最初に：送信先とメソッドを確認する
 
@@ -43,13 +43,13 @@ sudo nginx -T
 
 [公式資料](https://nginx.org/en/docs/switches.html)によると、`-T` は[設定](/glossary/設定/)の検査に加えて[設定ファイル](/glossary/設定ファイル/)を出力します。秘密情報や内部の接続先が含まれる場合があるため、出力をそのまま外部へ共有しないでください。
 
-対象の `server` と `location` をたどり、静的[ファイル](/glossary/ファイル/)を返す[設定](/glossary/設定/)か、`proxy_pass` や `fastcgi_pass` で[アプリ](/glossary/アプリ/)へ渡す[設定](/glossary/設定/)かを[確認](/glossary/確認/)します。[要求の処理方法の公式説明](https://nginx.org/en/docs/http/request_processing.html)では、接続先やホスト名、[URL](/glossary/url/) に基づいて[処理](/glossary/処理/)する[設定](/glossary/設定/)が選ばれることが説明されています。
+対象の `server` と `location` をたどり、静的[ファイル](/glossary/ファイル/)を[返す](/glossary/返す/)[設定](/glossary/設定/)か、`proxy_pass` や `fastcgi_pass` で[アプリ](/glossary/アプリ/)へ渡す[設定](/glossary/設定/)かを[確認](/glossary/確認/)します。[要求の処理方法の公式説明](https://nginx.org/en/docs/http/request_processing.html)では、接続先やホスト名、[URL](/glossary/url/) に基づいて[処理](/glossary/処理/)する[設定](/glossary/設定/)が選ばれることが説明されています。
 
 ## よくある原因と解決手順
 
 ### 静的ファイルへ POST している
 
-[静的ファイル処理の実装](https://github.com/nginx/nginx/blob/master/src/http/modules/ngx_http_static_module.c)では、[POST](/glossary/post/) の場合、[ファイル](/glossary/ファイル/)を開く[処理](/glossary/処理/)の後に 405 を返す経路があります。通常の[ファイル](/glossary/ファイル/)が存在し、開ける場合でも、[POST](/glossary/post/) の内容を[処理](/glossary/処理/)するわけではありません。
+[静的ファイル処理の実装](https://github.com/nginx/nginx/blob/master/src/http/modules/ngx_http_static_module.c)では、[POST](/glossary/post/) の場合、[ファイル](/glossary/ファイル/)を開く[処理](/glossary/処理/)の後に 405 を[返す](/glossary/返す/)経路があります。通常の[ファイル](/glossary/ファイル/)が存在し、開ける場合でも、[POST](/glossary/post/) の内容を[処理](/glossary/処理/)するわけではありません。
 
 フォームの送信先が表示用の [HTML](/glossary/html/) [ファイル](/glossary/ファイル/)になっているなら、[アプリ](/glossary/アプリ/)の受付 [URL](/glossary/url/) へ変更します。例えば[アプリ](/glossary/アプリ/)が `/api/contact` で [POST](/glossary/post/) を受ける設計なら、フォームや JavaScript の送信先もその [URL](/glossary/url/) に合わせます。
 
@@ -119,7 +119,7 @@ curl の `--data` は、[公式マニュアル](https://curl.se/docs/manpage.htm
 
 ## Editor's Note
 
-405 が出たときは、[メソッド](/glossary/メソッド/)を許可する[設定](/glossary/設定/)を探す前に、要求を受け取った[処理](/glossary/処理/)を[確認](/glossary/確認/)することが大切です。静的[ファイル](/glossary/ファイル/)を返す[処理](/glossary/処理/)へフォームの[送信](/glossary/送信/)が届いているなら、必要なのは送信先と受付処理をそろえることです。
+405 が出たときは、[メソッド](/glossary/メソッド/)を許可する[設定](/glossary/設定/)を探す前に、要求を受け取った[処理](/glossary/処理/)を[確認](/glossary/確認/)することが大切です。静的[ファイル](/glossary/ファイル/)を[返す](/glossary/返す/)[処理](/glossary/処理/)へフォームの[送信](/glossary/送信/)が届いているなら、必要なのは送信先と受付処理をそろえることです。
 
 本記事の静的[ファイル](/glossary/ファイル/)の判定順序は、確認時点の Nginx の公開実装に基づきます。[URL](/glossary/url/) が `/` で終わる場合や、内部転送、[認証](/glossary/認証/)、別の[モジュール](/glossary/モジュール/)が関わる構成では、同じ結果になるとは限りません。画面の文言だけで判断せず、対象の[設定](/glossary/設定/)と処理経路を[確認](/glossary/確認/)してください。
 

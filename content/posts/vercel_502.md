@@ -45,7 +45,7 @@ FunctionError: Code execution timed out.
 
 ### 原因1：Serverless Function がレスポンスを返さずに終了している
 
-Node.js の Serverless Function では、リクエストハンドラーが必ず `response.send()`、`response.end()`、または return 文で[レスポンス](/glossary/レスポンス/)を返す必要があります。これらが呼ばれずに[関数](/glossary/関数/)が終了すると、Vercel は有効な[レスポンス](/glossary/レスポンス/)を受け取れず、502 [エラー](/glossary/エラー/)が発生します。
+Node.js の Serverless Function では、リクエストハンドラーが必ず `response.send()`、`response.end()`、または return 文で[レスポンス](/glossary/レスポンス/)を[返す](/glossary/返す/)必要があります。これらが呼ばれずに[関数](/glossary/関数/)が終了すると、Vercel は有効な[レスポンス](/glossary/レスポンス/)を受け取れず、502 [エラー](/glossary/エラー/)が発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

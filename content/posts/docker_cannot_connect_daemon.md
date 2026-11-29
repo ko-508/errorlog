@@ -108,7 +108,7 @@ sudo systemctl enable docker.service
 sudo systemctl enable containerd.service
 ```
 
-`failed` なら、再起動を繰り返す前に[ログ](/glossary/ログ/)を読みます。
+`failed` なら、再起動を繰り[返す](/glossary/返す/)前に[ログ](/glossary/ログ/)を読みます。
 
 ```bash
 sudo journalctl -u docker.service -n 100 --no-pager

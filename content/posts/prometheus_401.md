@@ -210,7 +210,7 @@ server {
 
 ## ツール固有の注意点
 
-**Prometheus スクレイパーの[認証](/glossary/認証/)：** `prometheus.yml` 内で定義されたスクレイプ対象も 401 を返す可能性があります。特にエクスポーター（Node Exporter、MySQL Exporter など）がベーシック[認証](/glossary/認証/)で保護されている場合、該当するジョブ[設定](/glossary/設定/)に `basic_auth` セクションを追加する必要があります。
+**Prometheus スクレイパーの[認証](/glossary/認証/)：** `prometheus.yml` 内で定義されたスクレイプ対象も 401 を[返す](/glossary/返す/)可能性があります。特にエクスポーター（Node Exporter、MySQL Exporter など）がベーシック[認証](/glossary/認証/)で保護されている場合、該当するジョブ[設定](/glossary/設定/)に `basic_auth` セクションを追加する必要があります。
 
 **Grafana 経由でのアクセス：** Grafana が Prometheus を Datasource として[登録](/glossary/登録/)している場合、Datasource 設定画面の「Authentication」セクションで認証情報を入力してください。curl で[テスト](/glossary/テスト/)する際と同じ認証方式（ベーシック[認証](/glossary/認証/)、[TLS](/glossary/tls/)、[OAuth](/glossary/oauth/) など）を選択します。
 

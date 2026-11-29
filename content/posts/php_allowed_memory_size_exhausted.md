@@ -113,7 +113,7 @@ error_log('effective memory_limit=' . ini_get('memory_limit'));
 
 変更できない場合は管理側の制限を[確認](/glossary/確認/)します。[PHP-FPMの公式説明](https://www.php.net/manual/en/install.fpm.configuration.php)では、`php_admin_value` で指定した値は `ini_set()` で上書きできません。
 
-PHP 8.5以降には、`memory_limit` に指定できる最大値を決める `max_memory_limit` もあります。これを超える値は警告とともに上限へ制限されます。[アプリ](/glossary/アプリ/)側の指定を繰り返す前に、[管理側の設定](https://www.php.net/manual/en/ini.core.php#ini.max-memory-limit)を[確認](/glossary/確認/)してください。
+PHP 8.5以降には、`memory_limit` に指定できる最大値を決める `max_memory_limit` もあります。これを超える値は警告とともに上限へ制限されます。[アプリ](/glossary/アプリ/)側の指定を繰り[返す](/glossary/返す/)前に、[管理側の設定](https://www.php.net/manual/en/ini.core.php#ini.max-memory-limit)を[確認](/glossary/確認/)してください。
 
 ## Composerの場合はComposer自身の設定を確認する
 

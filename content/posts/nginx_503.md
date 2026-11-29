@@ -21,9 +21,9 @@ Nginx の 503 Service Unavailable の原因は、ほぼ次の3系統のいずれ
 
 ## エラーの概要
 
-503 Service Unavailable は、[サーバー](/glossary/サーバー/)が一時的に[リクエスト](/glossary/リクエスト/)を[処理](/glossary/処理/)できない状態を示します。Nginx をリバースプロキシとして使っている場合、似た状況で返る[コード](/glossary/コード/)が3つあり、区別が重要です。上流への接続自体に失敗した場合（[プロセス](/glossary/プロセス/)停止、[ポート](/glossary/ポート/)違い、接続拒否など）は 502、接続はできたが応答が時間内に返らなかった場合は 504、そして上流が「[処理](/glossary/処理/)できない」と自ら 503 を応答した場合はその 503 がそのまま中継されます。加えて、上流と無関係に Nginx 自身が制限機能によって 503 を返す場合があります。
+503 Service Unavailable は、[サーバー](/glossary/サーバー/)が一時的に[リクエスト](/glossary/リクエスト/)を[処理](/glossary/処理/)できない状態を示します。Nginx をリバースプロキシとして使っている場合、似た状況で返る[コード](/glossary/コード/)が3つあり、区別が重要です。上流への接続自体に失敗した場合（[プロセス](/glossary/プロセス/)停止、[ポート](/glossary/ポート/)違い、接続拒否など）は 502、接続はできたが応答が時間内に返らなかった場合は 504、そして上流が「[処理](/glossary/処理/)できない」と自ら 503 を応答した場合はその 503 がそのまま中継されます。加えて、上流と無関係に Nginx 自身が制限機能によって 503 を[返す](/glossary/返す/)場合があります。
 
-Nginx が自身の既定ページで 503 を返す場合、[ブラウザ](/glossary/ブラウザ/)には「503 Service Temporarily Unavailable」という見出しだけが表示されます。「The server is temporarily unable to service your request due to maintenance downtime or capacity problems.」のような説明文が表示されているなら、それは Nginx の既定ページの文言ではなく、上流の別の[サーバー](/glossary/サーバー/)が生成した 503 を中継している可能性が高いです（原因3）。
+Nginx が自身の既定ページで 503 を[返す](/glossary/返す/)場合、[ブラウザ](/glossary/ブラウザ/)には「503 Service Temporarily Unavailable」という見出しだけが表示されます。「The server is temporarily unable to service your request due to maintenance downtime or capacity problems.」のような説明文が表示されているなら、それは Nginx の既定ページの文言ではなく、上流の別の[サーバー](/glossary/サーバー/)が生成した 503 を中継している可能性が高いです（原因3）。
 
 [アクセスログ](/glossary/アクセスログ/)（既定の combined 形式）には次のように記録されます。
 
@@ -85,7 +85,7 @@ http {
 }
 ```
 
-`nodelay` は、burst 枠内の[リクエスト](/glossary/リクエスト/)を[遅延](/glossary/遅延/)させずに即時処理するための指定です。また、拒否時の[コード](/glossary/コード/)は `limit_req_status 429;` のように変更でき、[レート制限](/glossary/レート制限/)の応答として 429 Too Many Requests を返す運用も可能です。
+`nodelay` は、burst 枠内の[リクエスト](/glossary/リクエスト/)を[遅延](/glossary/遅延/)させずに即時処理するための指定です。また、拒否時の[コード](/glossary/コード/)は `limit_req_status 429;` のように変更でき、[レート制限](/glossary/レート制限/)の応答として 429 Too Many Requests を[返す](/glossary/返す/)運用も可能です。
 
 もう1つの落とし穴が共有メモリゾーンの枯渇です。ゾーンの空きがなくなると最も古い状態から[削除](/glossary/削除/)されますが、それでも新しい状態を作れない場合、その[リクエスト](/glossary/リクエスト/)は拒否されます。公式[ドキュメント](/glossary/ドキュメント/)によると、状態1件は64[ビット](/glossary/ビット/)[環境](/glossary/環境/)で128[バイト](/glossary/バイト/)を占め、1MB のゾーンに約8千件です。[クライアント](/glossary/クライアント/)数に対してゾーンが小さすぎないか[確認](/glossary/確認/)してください。
 

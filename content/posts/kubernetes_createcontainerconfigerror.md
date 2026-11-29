@@ -16,7 +16,7 @@ trend_incident: false
 
 `CreateContainerConfigError` は、[Kubernetes](/glossary/kubernetes/) が[コンテナ](/glossary/コンテナ/)を起動する前段階、**[設定](/glossary/設定/)を組み立てる段階で失敗した**ことを示します。[イメージ](/glossary/イメージ/)の取得は成功しており、[コンテナ](/glossary/コンテナ/)の作成にも到達していません。
 
-重要なのは、**この文字列自体には原因が書かれていない**ことです。実装を見ると、これは分類のための名前で、`kubectl get pods` の状態欄にはこの名前だけが出ます。実際の原因は、`kubectl describe pod` の[イベント](/glossary/イベント/)の側に入ります。しかも、その[イベント](/glossary/イベント/)の理由欄は `CreateContainerConfigError` ではなく **`Failed`** です。実装で理由の定数がそう定義されています。
+重要なのは、**この文字列自体には原因が書かれていない**ことです。実装を見ると、これは[分類](/glossary/分類/)のための名前で、`kubectl get pods` の状態欄にはこの名前だけが出ます。実際の原因は、`kubectl describe pod` の[イベント](/glossary/イベント/)の側に入ります。しかも、その[イベント](/glossary/イベント/)の理由欄は `CreateContainerConfigError` ではなく **`Failed`** です。実装で理由の定数がそう定義されています。
 
 原因の大半は、[環境変数](/glossary/環境変数/)として参照している ConfigMap や Secret が解決できないことです。文言は2種類に分かれます。**参照先そのものが無い**場合は `secret "app-secrets" not found` の形、**参照先はあるが[キー](/glossary/キー/)が無い**場合は `couldn't find key API_KEY in Secret default/app-secrets` の形になります。実装でも、この2つは別々の分岐で作られています。
 
@@ -153,7 +153,7 @@ kubectl get pod <Pod名> -o jsonpath='{range .status.containerStatuses[*]}{.name
 
 ## 補足：似ているが別のもの
 
-`CreateContainerError` は別の分類です。実装では定数からして別物で、こちらは[設定](/glossary/設定/)の組み立てではなく、[コンテナ](/glossary/コンテナ/)の作成そのものに失敗した場合に使われます。名前が似ているため取り違えやすいので、文字列を最後まで読んでください。
+`CreateContainerError` は別の[分類](/glossary/分類/)です。実装では定数からして別物で、こちらは[設定](/glossary/設定/)の組み立てではなく、[コンテナ](/glossary/コンテナ/)の作成そのものに失敗した場合に使われます。名前が似ているため取り違えやすいので、文字列を最後まで読んでください。
 
 [イメージ](/glossary/イメージ/)が取得できない場合は `ImagePullBackOff` です（[Kubernetes の ImagePullBackOff の記事](/posts/kubernetes_imagepullbackoff/)）。この[エラー](/glossary/エラー/)は[イメージ](/glossary/イメージ/)の取得に成功したあとの段階なので、両者は排他です。
 

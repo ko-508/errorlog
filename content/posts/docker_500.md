@@ -71,7 +71,7 @@ Error response from daemon: received unexpected HTTP status: 500 Internal Server
 
 ### 原因3：デーモン自身の内部エラー
 
-[Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)は、処理中に分類できない内部[エラー](/glossary/エラー/)が起きた場合に500を返す実装になっています（[Docker](/glossary/docker/) のソースコードで[確認](/glossary/確認/)できます）。この場合、[エラーメッセージ](/glossary/エラーメッセージ/)には「Error response from daemon: 」に続けて、起きたことの具体的な文言が含まれるのが普通です。対処はこの文言が示す内容に従います。代表例として、[イメージ](/glossary/イメージ/)などの保存先のディスクが満杯になると no space left on device という文言が含まれます。この場合の対処は次のとおりです。
+[Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)は、処理中に[分類](/glossary/分類/)できない内部[エラー](/glossary/エラー/)が起きた場合に500を[返す](/glossary/返す/)実装になっています（[Docker](/glossary/docker/) のソースコードで[確認](/glossary/確認/)できます）。この場合、[エラーメッセージ](/glossary/エラーメッセージ/)には「Error response from daemon: 」に続けて、起きたことの具体的な文言が含まれるのが普通です。対処はこの文言が示す内容に従います。代表例として、[イメージ](/glossary/イメージ/)などの保存先のディスクが満杯になると no space left on device という文言が含まれます。この場合の対処は次のとおりです。
 
 ```bash
 # 保存先パーティションの空きを確認（既定の保存先は /var/lib/docker）

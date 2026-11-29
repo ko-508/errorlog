@@ -135,7 +135,7 @@ curl -X PUT https://api.bitbucket.org/2.0/repositories/<workspace>/<repository> 
 
 ## それでも解決しない場合
 
-1. **権限状態を再確認する：** Bitbucket Web [UI](/glossary/ui/) のリポジトリアクセス管理ページを開き、[ブラウザ](/glossary/ブラウザ/)の[キャッシュ](/glossary/キャッシュ/)をクリアして再度アクセスしてください。権限変更が反映されるまで数分かかる場合があります。
+1. **権限状態を再確認する：** Bitbucket Web [UI](/glossary/ui/) のリポジトリアクセス管理ページを開き、[ブラウザ](/glossary/ブラウザ/)の[キャッシュ](/glossary/キャッシュ/)を[クリア](/glossary/クリア/)して再度アクセスしてください。権限変更が反映されるまで数分かかる場合があります。
 
 2. **[キャッシュ](/glossary/キャッシュ/)された認証情報を[リセット](/glossary/リセット/)する：** [Git](/glossary/git/) の認証情報マネージャーが古いアクセストークンを[キャッシュ](/glossary/キャッシュ/)していないか[確認](/glossary/確認/)します。
 
@@ -146,7 +146,7 @@ curl -X PUT https://api.bitbucket.org/2.0/repositories/<workspace>/<repository> 
    # macOS（Keychain）
    security delete-internet-password -s bitbucket.org
    
-   # [Linux](/glossary/linux/)（[キャッシュ](/glossary/キャッシュ/)をクリア）
+   # [Linux](/glossary/linux/)（[キャッシュ](/glossary/キャッシュ/)を[クリア](/glossary/クリア/)）
    git credential reject https://bitbucket.org
    ```
 

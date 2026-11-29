@@ -339,7 +339,7 @@ terraform providers lock \
   tf.example.com/example/internal
 ```
 
-公式資料は、公開元だけが配布者の署名で保護された公式の検査値を提供できると注意しています。ミラーを指定した場合は、そのミラーが返す配布物の検査値になります。出力に表示される署名者を[確認](/glossary/確認/)してから、ロックファイルを[登録](/glossary/登録/)します。
+公式資料は、公開元だけが配布者の署名で保護された公式の検査値を提供できると注意しています。ミラーを指定した場合は、そのミラーが[返す](/glossary/返す/)配布物の検査値になります。出力に表示される署名者を[確認](/glossary/確認/)してから、ロックファイルを[登録](/glossary/登録/)します。
 
 共有[キャッシュ](/glossary/キャッシュ/)を使う場合も、検査を無効にする[設定](/glossary/設定/)を安易に追加しないでください。[CLI設定の公式資料](https://developer.hashicorp.com/terraform/cli/config/config-file#allowing-the-provider-plugin-cache-to-break-the-dependency-lock-file)は、`plugin_cache_may_break_dependency_lock_file` を例外的な[設定](/glossary/設定/)とし、異なる[OS](/glossary/os/)や[CPU](/glossary/cpu/)では使えない不完全な項目を作る可能性を警告しています。
 

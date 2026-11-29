@@ -117,7 +117,7 @@ if (error) {
 
 ### 原因3：Supabase AuthのカスタムSMTP設定またはメールテンプレート設定に問題がある
 
-Supabase Dashboardでカスタムメールプロバイダー（SendGrid、Mailgun等）を[設定](/glossary/設定/)した場合、認証情報の誤り、[テンプレート](/glossary/テンプレート/)[変数](/glossary/変数/)の不一致、またはメール送信設定の検証ルール違反で422[エラー](/glossary/エラー/)が発生することがあります。特に[環境変数](/glossary/環境変数/)の値が不完全であったり、[テンプレート](/glossary/テンプレート/)内の[変数](/glossary/変数/)が不正な形式である場合に顕著です。
+Supabase Dashboardでカスタムメールプロバイダー（SendGrid、Mailgun等）を[設定](/glossary/設定/)した場合、認証情報の誤り、[テンプレート](/glossary/テンプレート/)[変数](/glossary/変数/)の不一致、または[メール](/glossary/メール/)送信設定の検証ルール違反で422[エラー](/glossary/エラー/)が発生することがあります。特に[環境変数](/glossary/環境変数/)の値が不完全であったり、[テンプレート](/glossary/テンプレート/)内の[変数](/glossary/変数/)が不正な形式である場合に顕著です。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -155,7 +155,7 @@ SMTP_FROM_NAME: MyApp
 <a href="{{ .ConfirmationURL }}">認証リンク</a>
 ```
 
-またはJavaScriptでメール検証設定を[確認](/glossary/確認/)する場合：
+またはJavaScriptで[メール](/glossary/メール/)検証設定を[確認](/glossary/確認/)する場合：
 
 ```javascript
 // Supabaseクライアント初期化時に認証設定を確認
@@ -183,13 +183,13 @@ const { data, error } = await supabase.auth.signUp({
 
 Supabaseの422[エラー](/glossary/エラー/)は**[プロジェクト](/glossary/プロジェクト/)[設定](/glossary/設定/)の違いで挙動が異なります**。以下の点を[確認](/glossary/確認/)してください。
 
-**Authentication > Providers > メール[設定](/glossary/設定/)の[確認](/glossary/確認/)：**
+**Authentication > Providers > [メール](/glossary/メール/)[設定](/glossary/設定/)の[確認](/glossary/確認/)：**
 Supabase Dashboardの「Authentication」→「Providers」→「Email」で、以下の項目を[確認](/glossary/確認/)しましょう。
 - 「Confirm email」が有効になっている場合、メールアドレス形式の検証がより厳密になります。
-- 「Double confirm change」を有効にしている場合、メール変更時の追加検証が動作します。
+- 「Double confirm change」を有効にしている場合、[メール](/glossary/メール/)変更時の追加検証が動作します。
 
-**カスタムSMTP vs Supabase[標準](/glossary/標準/)メール：**
-Supabaseの[標準](/glossary/標準/)メール機能を使用している場合、制限が異なります。SendGridやMailgunなどを統合している場合は、各プロバイダー側の検証ルールも[確認](/glossary/確認/)が必要です。
+**カスタムSMTP vs Supabase[標準](/glossary/標準/)[メール](/glossary/メール/)：**
+Supabaseの[標準](/glossary/標準/)[メール](/glossary/メール/)機能を使用している場合、制限が異なります。SendGridやMailgunなどを統合している場合は、各プロバイダー側の検証ルールも[確認](/glossary/確認/)が必要です。
 
 **パスワードポリシーの[設定](/glossary/設定/)：**
 Supabase Dashboardの「Authentication」→「Policies」で、[パスワード](/glossary/パスワード/)の最小文字数、複雑性要件、有効期限などを[カスタマイズ](/glossary/カスタマイズ/)できます。[デフォルト](/glossary/デフォルト/)より厳しい[設定](/glossary/設定/)にしている場合は、そのルールに合わせた[バリデーション](/glossary/バリデーション/)を[フロントエンド](/glossary/フロントエンド/)に実装してください。

@@ -195,7 +195,7 @@ resource "example_resource" "this" {
 
 `.tf.json` を使っている場合の混同です。[JSON](/glossary/json/) 構文では別の Summary（`Extraneous JSON object property` と `No argument or block type is named "..."`）が出ます。[エラー](/glossary/エラー/)が [JSON](/glossary/json/) の1行目を指すことがあり、[行番号](/glossary/行番号/)から場所を絞れません。
 
-apply 時に[クラウド](/glossary/クラウド/) [API](/glossary/api/) が返す `UnsupportedArgument` との混同です。こちらは `status code: 400` などを伴い、`plan` は通って `apply` で失敗します。[設定](/glossary/設定/)の[スキーマ](/glossary/スキーマ/)ではなく、[送信](/glossary/送信/)された[リクエスト](/glossary/リクエスト/)が拒否されています。
+apply 時に[クラウド](/glossary/クラウド/) [API](/glossary/api/) が[返す](/glossary/返す/) `UnsupportedArgument` との混同です。こちらは `status code: 400` などを伴い、`plan` は通って `apply` で失敗します。[設定](/glossary/設定/)の[スキーマ](/glossary/スキーマ/)ではなく、[送信](/glossary/送信/)された[リクエスト](/glossary/リクエスト/)が拒否されています。
 
 Terraform 以外の HCL [ツール](/glossary/ツール/)との混同です。同じ文言は TFLint の `.tflint.hcl`、Packer の `.pkr.hcl`、Nomad のジョブ定義でも出ます。[スキーマ](/glossary/スキーマ/)の持ち主がそれぞれ別なので、Terraform provider の版を調べても解決しません。[エラー](/glossary/エラー/)が指す[ファイル](/glossary/ファイル/)の[拡張子](/glossary/拡張子/)を最初に見てください。
 

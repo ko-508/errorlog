@@ -14,7 +14,7 @@ related_services: []
 
 ## エラーの概要
 
-Stripe [API](/glossary/api/)への[リクエスト](/glossary/リクエスト/)が**400 Bad Request**を返す場合、[リクエスト](/glossary/リクエスト/)の形式または[パラメータ](/glossary/パラメータ/)に問題があることを意味します。この[エラー](/glossary/エラー/)はStripe[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解できなかったか、ビジネスルール上受け入れられない値が含まれていることを示しています。決済処理・顧客管理・[サブスクリプション](/glossary/サブスクリプション/)操作など、ほぼすべてのStripe [API](/glossary/api/)操作で発生する可能性があります。
+Stripe [API](/glossary/api/)への[リクエスト](/glossary/リクエスト/)が**400 Bad Request**を[返す](/glossary/返す/)場合、[リクエスト](/glossary/リクエスト/)の形式または[パラメータ](/glossary/パラメータ/)に問題があることを意味します。この[エラー](/glossary/エラー/)はStripe[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解できなかったか、ビジネスルール上受け入れられない値が含まれていることを示しています。決済処理・顧客管理・[サブスクリプション](/glossary/サブスクリプション/)操作など、ほぼすべてのStripe [API](/glossary/api/)操作で発生する可能性があります。
 
 ## 実際のエラーメッセージ例
 

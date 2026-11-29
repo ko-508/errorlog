@@ -173,7 +173,7 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST \
 
 ## Editor's Note
 
-原因5の実例として、[GitHub](/glossary/github/) 自身の [API](/glossary/api/) 定義[リポジトリ](/glossary/リポジトリ/)に残る報告があります（["Create a reference" API call fails with HTTP 422 without meaningful message](https://github.com/github/rest-api-description/issues/4887)）。2025年6月、参照作成 [API](/glossary/api/) が意味のあるメッセージを伴わない422を返すケースについての報告で、公式トラブルシューティング文書に挙げられた422の類型のどれにも当てはまらないこと、そして公式リファレンスの422の要約「Validation failed, or the endpoint has been spammed」のうちスパム判定側の挙動が詳しく文書化されていないことが指摘されています。この記録が示すのは、errors 配列の読み方は公式の設計であり最初に試すべき手段である一方、万能ではないという現実です。読めない422に当たったときの次の一手が、リファレンスの[パラメータ](/glossary/パラメータ/)表との突き合わせと、[リクエスト](/glossary/リクエスト/)の最小化です。執筆時点から約1年前の報告で、現行のトラブルシューティング文書と公式リファレンスの記述も本文で述べたとおりのままです。
+原因5の実例として、[GitHub](/glossary/github/) 自身の [API](/glossary/api/) 定義[リポジトリ](/glossary/リポジトリ/)に残る報告があります（["Create a reference" API call fails with HTTP 422 without meaningful message](https://github.com/github/rest-api-description/issues/4887)）。2025年6月、参照作成 [API](/glossary/api/) が意味のあるメッセージを伴わない422を[返す](/glossary/返す/)ケースについての報告で、公式トラブルシューティング文書に挙げられた422の類型のどれにも当てはまらないこと、そして公式リファレンスの422の要約「Validation failed, or the endpoint has been spammed」のうちスパム判定側の挙動が詳しく文書化されていないことが指摘されています。この記録が示すのは、errors 配列の読み方は公式の設計であり最初に試すべき手段である一方、万能ではないという現実です。読めない422に当たったときの次の一手が、リファレンスの[パラメータ](/glossary/パラメータ/)表との突き合わせと、[リクエスト](/glossary/リクエスト/)の最小化です。執筆時点から約1年前の報告で、現行のトラブルシューティング文書と公式リファレンスの記述も本文で述べたとおりのままです。
 
 422は、[GitHub](/glossary/github/) が「どこが悪いか」を構造化して返してくれる、最も親切な部類の[エラー](/glossary/エラー/)です。再送する前に errors 配列を読む。code と field を見る。それだけで、308の[エンドポイント](/glossary/エンドポイント/)に共通する調査の入口に立てます。
 

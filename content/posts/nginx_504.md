@@ -23,7 +23,7 @@ Nginx の 504 Gateway Time-out は、リバースプロキシとして上流（p
 
 ## エラーの概要
 
-Nginx が自身の既定ページで504を返す場合、[ブラウザ](/glossary/ブラウザ/)には「504 Gateway Time-out」（Time-out はハイフン入り）という見出しだけが表示されます。[エラーログ](/glossary/エラーログ/)には次のように記録されます。
+Nginx が自身の既定ページで504を[返す](/glossary/返す/)場合、[ブラウザ](/glossary/ブラウザ/)には「504 Gateway Time-out」（Time-out はハイフン入り）という見出しだけが表示されます。[エラーログ](/glossary/エラーログ/)には次のように記録されます。
 
 ```text
 2026/07/14 14:32:10 [error] 1234#1234: *567 upstream timed out (110: Connection timed out)

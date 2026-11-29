@@ -69,7 +69,7 @@ GitLab.com を利用している場合は、[GitLab の稼働状況ページ](ht
 
 ### 前段の部品による負荷制御
 
-Gitaly や保守モードの文言が見えない場合もあります。例えば GitLab の [Webservice chart の資料](https://docs.gitlab.com/charts/charts/gitlab/webservice/)には、Workhorse が Puma の待機中の要求数に応じて 503 を返す[設定](/glossary/設定/)が記載されています。この[設定](/glossary/設定/)は既定では無効です。
+Gitaly や保守モードの文言が見えない場合もあります。例えば GitLab の [Webservice chart の資料](https://docs.gitlab.com/charts/charts/gitlab/webservice/)には、Workhorse が Puma の待機中の要求数に応じて 503 を[返す](/glossary/返す/)[設定](/glossary/設定/)が記載されています。この[設定](/glossary/設定/)は既定では無効です。
 
 503 の本文だけで応答元を決められない場合は、構成に応じて GitLab の前段にある部品や中継先の[ログ](/glossary/ログ/)も[確認](/glossary/確認/)します。
 

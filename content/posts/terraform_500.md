@@ -88,7 +88,7 @@ terraform plan
 
 state の取得・保存先や、リモート実行の基盤（HCP Terraform、自営の Terraform Enterprise、その他の[バックエンド](/glossary/バックエンド/)）側の[障害](/glossary/障害/)でも500が返ります。冒頭に示した Error downloading state: 500 Internal Server Error はこの系統で、HashiCorp 自身が障害復旧の公式文書の中で、[バックエンド](/glossary/バックエンド/)障害時に現れる[ログ](/glossary/ログ/)として例示しているものです。
 
-この[エラー](/glossary/エラー/)は「state の[ダウンロード](/glossary/ダウンロード/)に失敗した」ことを示すだけで、state そのものが壊れたことを意味しません。手元で plan や apply を繰り返す前に、相手の[復旧](/glossary/復旧/)を[確認](/glossary/確認/)します。HCP Terraform（app.terraform.io）が相手なら、HashiCorp の稼働状況ページ（https://status.hashicorp.com）を確認し、インシデント中なら復旧を待って再実行します。自営の Terraform Enterprise が相手なら、調査の場所は[サーバー](/glossary/サーバー/)側（アプリケーションログ、[データベース](/glossary/データベース/)、オブジェクトストレージ）に移ります。掲載が遅れることもあるため、稼働状況ページに掲載がないことは[障害](/glossary/障害/)でないことの証明にはなりません。
+この[エラー](/glossary/エラー/)は「state の[ダウンロード](/glossary/ダウンロード/)に失敗した」ことを示すだけで、state そのものが壊れたことを意味しません。手元で plan や apply を繰り[返す](/glossary/返す/)前に、相手の[復旧](/glossary/復旧/)を[確認](/glossary/確認/)します。HCP Terraform（app.terraform.io）が相手なら、HashiCorp の稼働状況ページ（https://status.hashicorp.com）を確認し、インシデント中なら復旧を待って再実行します。自営の Terraform Enterprise が相手なら、調査の場所は[サーバー](/glossary/サーバー/)側（アプリケーションログ、[データベース](/glossary/データベース/)、オブジェクトストレージ）に移ります。掲載が遅れることもあるため、稼働状況ページに掲載がないことは[障害](/glossary/障害/)でないことの証明にはなりません。
 
 ### 原因3：Terraform Registry が内部エラーを返している（terraform init）
 
@@ -119,7 +119,7 @@ steps:
 
 ## 補足：500ではない類似エラー
 
-500の原因として語られがちですが、仕様上は別の形で現れる問題があります。実行[アカウント](/glossary/アカウント/)の権限不足は、[AWS](/glossary/aws/) なら AccessDenied や UnauthorizedOperation を含む 403 系の[エラー](/glossary/エラー/)として返り、調査の場所は [IAM](/glossary/iam/) です。[API](/glossary/api/) の[スロットリング](/glossary/スロットリング/)は ThrottlingException（[HTTP](/glossary/http/) では 400 のこともあります）や 429 で、プロバイダーの自動再試行の対象です。再試行を使い切るほどの規模なら、並列度（terraform apply の -parallelism）や対象の分割を検討します（[AWS](/glossary/aws/) 側の[スロットリング](/glossary/スロットリング/)の仕組みは [AWS の 429 の記事](/posts/aws_429/)を参照）。Terraform で構築した ALB や [API](/glossary/api/) Gateway が返す 503・504 は、Terraform ではなく構築した[インフラ](/glossary/インフラ/)自体の問題です（[AWS の 503 の記事](/posts/aws_503/)、[AWS の 504 の記事](/posts/aws_504/)）。TERRAFORM CRASH という見出しとスタックトレースを伴う異常終了は、[HTTP](/glossary/http/) の500ではなく Terraform 本体の[バグ](/glossary/バグ/)で、出力に現れるスタックトレースを添えて公式[リポジトリ](/glossary/リポジトリ/)に報告する対象です（[Terraform の crash の記事](/posts/terraform_crash/)）。state のロック取得失敗（Error acquiring the state lock）も別系統で、他の実行との競合か、前回の実行の異常終了によるロック残りの調査に切り替えます（[Terraform の state lock の記事](/posts/terraform_state_lock/)）。
+500の原因として語られがちですが、仕様上は別の形で現れる問題があります。実行[アカウント](/glossary/アカウント/)の権限不足は、[AWS](/glossary/aws/) なら AccessDenied や UnauthorizedOperation を含む 403 系の[エラー](/glossary/エラー/)として返り、調査の場所は [IAM](/glossary/iam/) です。[API](/glossary/api/) の[スロットリング](/glossary/スロットリング/)は ThrottlingException（[HTTP](/glossary/http/) では 400 のこともあります）や 429 で、プロバイダーの自動再試行の対象です。再試行を使い切るほどの規模なら、並列度（terraform apply の -parallelism）や対象の分割を検討します（[AWS](/glossary/aws/) 側の[スロットリング](/glossary/スロットリング/)の仕組みは [AWS の 429 の記事](/posts/aws_429/)を参照）。Terraform で構築した ALB や [API](/glossary/api/) Gateway が[返す](/glossary/返す/) 503・504 は、Terraform ではなく構築した[インフラ](/glossary/インフラ/)自体の問題です（[AWS の 503 の記事](/posts/aws_503/)、[AWS の 504 の記事](/posts/aws_504/)）。TERRAFORM CRASH という見出しとスタックトレースを伴う異常終了は、[HTTP](/glossary/http/) の500ではなく Terraform 本体の[バグ](/glossary/バグ/)で、出力に現れるスタックトレースを添えて公式[リポジトリ](/glossary/リポジトリ/)に報告する対象です（[Terraform の crash の記事](/posts/terraform_crash/)）。state のロック取得失敗（Error acquiring the state lock）も別系統で、他の実行との競合か、前回の実行の異常終了によるロック残りの調査に切り替えます（[Terraform の state lock の記事](/posts/terraform_state_lock/)）。
 
 ## 切り分けの順序
 
@@ -151,7 +151,7 @@ ls .terraform/providers/registry.terraform.io/hashicorp/ 2>/dev/null
 
 ## Editor's Note
 
-原因3の実例として、HashiCorp 自身が公開した稼働状況の記録があります（[Terraform Registry Degraded](https://status.hashicorp.com/incidents/01KV60Z6KMP2TGHVJYC87MK4CM)）。2026年6月、Terraform Registry が高い割合で[エラー](/glossary/エラー/)を返す状態になり、公式の告知に terraform init の[ワークフロー](/glossary/ワークフロー/)と[ドキュメント](/glossary/ドキュメント/)閲覧への影響が明記されました。原因は[レジストリ](/glossary/レジストリ/)の一部機能を支える[データベース](/glossary/データベース/)で、[データベース](/glossary/データベース/)のスケールアップにより解消されています。執筆時点から約1か月前の直近の事例であり、「手元の[設定](/glossary/設定/)を何も変えていないのに init が失敗する」という症状の裏に[レジストリ](/glossary/レジストリ/)側の[障害](/glossary/障害/)があるという、原因3の構図をそのまま示す記録です。あわせて、init の失敗文言にある please try again later（後でやり直してください）が現行ソースコードの再試行実装（既定1回で諦める）に由来することもソースから[確認](/glossary/確認/)でき、「待って再実行」が Terraform 自身の想定する一次対処であることが分かります。
+原因3の実例として、HashiCorp 自身が公開した稼働状況の記録があります（[Terraform Registry Degraded](https://status.hashicorp.com/incidents/01KV60Z6KMP2TGHVJYC87MK4CM)）。2026年6月、Terraform Registry が高い割合で[エラー](/glossary/エラー/)を[返す](/glossary/返す/)状態になり、公式の告知に terraform init の[ワークフロー](/glossary/ワークフロー/)と[ドキュメント](/glossary/ドキュメント/)閲覧への影響が明記されました。原因は[レジストリ](/glossary/レジストリ/)の一部機能を支える[データベース](/glossary/データベース/)で、[データベース](/glossary/データベース/)のスケールアップにより解消されています。執筆時点から約1か月前の直近の事例であり、「手元の[設定](/glossary/設定/)を何も変えていないのに init が失敗する」という症状の裏に[レジストリ](/glossary/レジストリ/)側の[障害](/glossary/障害/)があるという、原因3の構図をそのまま示す記録です。あわせて、init の失敗文言にある please try again later（後でやり直してください）が現行ソースコードの再試行実装（既定1回で諦める）に由来することもソースから[確認](/glossary/確認/)でき、「待って再実行」が Terraform 自身の想定する一次対処であることが分かります。
 
 Terraform の500は、Terraform が「どこかの[サーバー](/glossary/サーバー/)の調子が悪い」と伝えているだけで、悪いのがどこかはメッセージの中の [URL](/glossary/url/) が教えてくれます。HCL や手元の[設定](/glossary/設定/)を疑い始める前に、まず相手を特定することが確実な近道です。
 

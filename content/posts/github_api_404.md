@@ -16,7 +16,7 @@ top_queries:
 
 ## 冒頭まとめ
 
-[GitHub](/glossary/github/) [API](/glossary/api/) の 404 Not Found には、二重の意味があります。指定した[リソース](/glossary/リソース/)が本当に存在しない場合と、存在するが[権限](/glossary/権限/)がなくて見せてもらえない場合です。公式[ドキュメント](/glossary/ドキュメント/)に明記されているとおり、[GitHub](/glossary/github/) は非公開[リポジトリ](/glossary/リポジトリ/)の存在を外部に[確認](/glossary/確認/)させないために、[認証](/glossary/認証/)や[権限](/glossary/権限/)の不備に対して 403 Forbidden ではなく 404 を返す設計を採っています。つまり、[リソース](/glossary/リソース/)があるはずなのに404が出たら、まず疑うべきは [URL](/glossary/url/) ではなく[認証](/glossary/認証/)と[権限](/glossary/権限/)です。
+[GitHub](/glossary/github/) [API](/glossary/api/) の 404 Not Found には、二重の意味があります。指定した[リソース](/glossary/リソース/)が本当に存在しない場合と、存在するが[権限](/glossary/権限/)がなくて見せてもらえない場合です。公式[ドキュメント](/glossary/ドキュメント/)に明記されているとおり、[GitHub](/glossary/github/) は非公開[リポジトリ](/glossary/リポジトリ/)の存在を外部に[確認](/glossary/確認/)させないために、[認証](/glossary/認証/)や[権限](/glossary/権限/)の不備に対して 403 Forbidden ではなく 404 を[返す](/glossary/返す/)設計を採っています。つまり、[リソース](/glossary/リソース/)があるはずなのに404が出たら、まず疑うべきは [URL](/glossary/url/) ではなく[認証](/glossary/認証/)と[権限](/glossary/権限/)です。
 
 原因は3系統に整理できます。[URL](/glossary/url/) の指定誤り（タイポ・末尾スラッシュ・[エンコード](/glossary/エンコード/)漏れ）、[認証](/glossary/認証/)の不備（[トークン](/glossary/トークン/)未指定・期限切れ・失効）、そして[認証](/glossary/認証/)は通っているが[トークン](/glossary/トークン/)の[権限](/glossary/権限/)が足りない場合です。切り分けの起点は、同じ形の[リクエスト](/glossary/リクエスト/)を条件を変えて比べることです。
 
@@ -40,7 +40,7 @@ documentation_url は、[GitHub](/glossary/github/) がその[リクエスト](/
 
 404の原因を推測する前に、2つの比較で範囲を絞れます。
 
-第一に、[トークン](/glossary/トークン/)自体の生死を[確認](/glossary/確認/)します。認証済み[ユーザー](/glossary/ユーザー/)自身の情報を返す[エンドポイント](/glossary/エンドポイント/)を叩きます。
+第一に、[トークン](/glossary/トークン/)自体の生死を[確認](/glossary/確認/)します。認証済み[ユーザー](/glossary/ユーザー/)自身の情報を[返す](/glossary/返す/)[エンドポイント](/glossary/エンドポイント/)を叩きます。
 
 ```bash
 curl -i -H "Authorization: Bearer <your-github-token>" https://api.github.com/user
@@ -140,7 +140,7 @@ curl -H "Authorization: Bearer <your-github-token>" \
 
 ## Editor's Note
 
-[権限](/glossary/権限/)の問題が404として現れることの実例として、[GitHub](/glossary/github/) 公式コミュニティの議論があります（[REST API GET /repos/{owner}/{repo}/pages 404s](https://github.com/orgs/community/discussions/24604)）。[GitHub](/glossary/github/) Pages の情報を返す[エンドポイント](/glossary/エンドポイント/)で404が出続けるという報告に対し、repo scope を持つ[トークン](/glossary/トークン/)で[認証](/glossary/認証/)したら取得できたという検証結果が寄せられています。当時のリファレンスには追加の[権限](/glossary/権限/)が不要と読める記載があり、[認証](/glossary/認証/)すれば通るという事実に報告者たちがなかなか到達できなかった経過が記録されています。また、組織で SSO（シングルサインオン）を使っている[環境](/glossary/環境/)では、[トークン](/glossary/トークン/)を組織に対して[承認](/glossary/承認/)することで解決したという報告も含まれています。2024年時点でも同様の報告が続いており、404の正体が[権限](/glossary/権限/)だったという本記事の原因3の典型例です。
+[権限](/glossary/権限/)の問題が404として現れることの実例として、[GitHub](/glossary/github/) 公式コミュニティの議論があります（[REST API GET /repos/{owner}/{repo}/pages 404s](https://github.com/orgs/community/discussions/24604)）。[GitHub](/glossary/github/) Pages の情報を[返す](/glossary/返す/)[エンドポイント](/glossary/エンドポイント/)で404が出続けるという報告に対し、repo scope を持つ[トークン](/glossary/トークン/)で[認証](/glossary/認証/)したら取得できたという検証結果が寄せられています。当時のリファレンスには追加の[権限](/glossary/権限/)が不要と読める記載があり、[認証](/glossary/認証/)すれば通るという事実に報告者たちがなかなか到達できなかった経過が記録されています。また、組織で SSO（シングルサインオン）を使っている[環境](/glossary/環境/)では、[トークン](/glossary/トークン/)を組織に対して[承認](/glossary/承認/)することで解決したという報告も含まれています。2024年時点でも同様の報告が続いており、404の正体が[権限](/glossary/権限/)だったという本記事の原因3の典型例です。
 
 [GitHub](/glossary/github/) [API](/glossary/api/) の404は、存在と[権限](/glossary/権限/)を意図的に区別しない設計であるぶん、調査する側の手順が重要になります。[URL](/glossary/url/) の綴りを何度も見直す前に、[トークン](/glossary/トークン/)の生死と[権限](/glossary/権限/)を先に確かめることが確実な近道です。
 

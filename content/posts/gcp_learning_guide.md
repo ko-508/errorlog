@@ -60,7 +60,7 @@ gcloud config list
 
 **なぜ[エラー](/glossary/エラー/)解決に必要か**：`gcloud` では通るのに[コード](/glossary/コード/)では拒否される、という症状の大半はここです。
 
-**最低限覚える概念**：[アプリケーション](/glossary/アプリケーション/)の[デフォルト](/glossary/デフォルト/)認証情報（ADC）は、[認証](/glossary/認証/)[ライブラリ](/glossary/ライブラリ/)が実行環境に応じて自動的に認証情報を探す仕組みです。公式[ドキュメント](/glossary/ドキュメント/)によれば、ADCは次の場所を順に探します。`GOOGLE_APPLICATION_CREDENTIALS` [環境変数](/glossary/環境変数/)、`gcloud auth application-default login` [コマンド](/glossary/コマンド/)で作られた認証情報[ファイル](/glossary/ファイル/)、そしてメタデータサーバーが返す接続済みの[サービスアカウント](/glossary/サービスアカウント/)です（[How Application Default Credentials works](https://cloud.google.com/docs/authentication/application-default-credentials)）。
+**最低限覚える概念**：[アプリケーション](/glossary/アプリケーション/)の[デフォルト](/glossary/デフォルト/)認証情報（ADC）は、[認証](/glossary/認証/)[ライブラリ](/glossary/ライブラリ/)が実行環境に応じて自動的に認証情報を探す仕組みです。公式[ドキュメント](/glossary/ドキュメント/)によれば、ADCは次の場所を順に探します。`GOOGLE_APPLICATION_CREDENTIALS` [環境変数](/glossary/環境変数/)、`gcloud auth application-default login` [コマンド](/glossary/コマンド/)で作られた認証情報[ファイル](/glossary/ファイル/)、そしてメタデータサーバーが[返す](/glossary/返す/)接続済みの[サービスアカウント](/glossary/サービスアカウント/)です（[How Application Default Credentials works](https://cloud.google.com/docs/authentication/application-default-credentials)）。
 
 ここに重要な注意があります。公式[ドキュメント](/glossary/ドキュメント/)は、gcloud [CLI](/glossary/cli/)自体はGoogle Cloudの資源へアクセスするためにADCを使わないと明記しています（[Set up Application Default Credentials](https://cloud.google.com/docs/authentication/provide-credentials-adc)）。つまり `gcloud auth login` で入れた認証情報と、[ライブラリ](/glossary/ライブラリ/)が使う認証情報は別管理です。
 
@@ -173,7 +173,7 @@ gcloud iam policies list --attachment-point=cloudresourcemanager.googleapis.com/
 
 **なぜ[エラー](/glossary/エラー/)解決に必要か**：自分は所有者なのに、動かした[処理](/glossary/処理/)が拒否される。この状況はこの層の理解不足で起きます。
 
-**最低限覚える概念**：Cloud RunやCompute Engineのような[環境](/glossary/環境/)では、あなたの認証情報ではなく、その資源に紐づいた[サービスアカウント](/glossary/サービスアカウント/)の[権限](/glossary/権限/)で動きます。前の段階で見たADCの探索順序の3番目、メタデータサーバーが返す接続済みの[サービスアカウント](/glossary/サービスアカウント/)がこれに当たります。
+**最低限覚える概念**：Cloud RunやCompute Engineのような[環境](/glossary/環境/)では、あなたの認証情報ではなく、その資源に紐づいた[サービスアカウント](/glossary/サービスアカウント/)の[権限](/glossary/権限/)で動きます。前の段階で見たADCの探索順序の3番目、メタデータサーバーが[返す](/glossary/返す/)接続済みの[サービスアカウント](/glossary/サービスアカウント/)がこれに当たります。
 
 したがって[確認](/glossary/確認/)すべき対象は2つあります。あなたがその資源を作ったり動かしたりできるか、そしてその資源に紐づいた[サービスアカウント](/glossary/サービスアカウント/)が目的の[API](/glossary/api/)を呼べるかです。
 

@@ -84,7 +84,7 @@ ssh -T git@github.com
 Hi USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-「shell accessを提供しない」は失敗の説明ではありません。[GitHub](/glossary/github/)のSSH接続は[Git](/glossary/git/)操作用で、対話型[シェル](/glossary/シェル/)を開かないという意味です。[公式の接続テスト](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)には、**この成功時にも[コマンド](/glossary/コマンド/)は終了[コード](/glossary/コード/)1を返す**と明記されています。CIや[スクリプト](/glossary/スクリプト/)で終了[コード](/glossary/コード/)だけを見ると、成功を失敗と判定するため注意してください。
+「shell accessを提供しない」は失敗の説明ではありません。[GitHub](/glossary/github/)のSSH接続は[Git](/glossary/git/)操作用で、対話型[シェル](/glossary/シェル/)を開かないという意味です。[公式の接続テスト](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)には、**この成功時にも[コマンド](/glossary/コマンド/)は終了[コード](/glossary/コード/)1を[返す](/glossary/返す/)**と明記されています。CIや[スクリプト](/glossary/スクリプト/)で終了[コード](/glossary/コード/)だけを見ると、成功を失敗と判定するため注意してください。
 
 ## まず最初に：失敗した経路で提示した鍵を確認する
 

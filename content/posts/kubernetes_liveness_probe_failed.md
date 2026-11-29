@@ -75,8 +75,8 @@ probeは、kubeletが[コンテナ](/glossary/コンテナ/)へ定期的に行�
 |---|---|
 | `httpGet` | [HTTP](/glossary/http/) statusが200以上400未満 |
 | `tcpSocket` | 指定したportへTCP接続できる |
-| `exec` | [コンテナ](/glossary/コンテナ/)内で実行したcommandが終了[コード](/glossary/コード/)0を返す |
-| `grpc` | [gRPC](/glossary/grpc/) Health Checking Protocolが成功を返す |
+| `exec` | [コンテナ](/glossary/コンテナ/)内で実行したcommandが終了[コード](/glossary/コード/)0を[返す](/glossary/返す/) |
+| `grpc` | [gRPC](/glossary/grpc/) Health Checking Protocolが成功を[返す](/glossary/返す/) |
 
 [HTTP](/glossary/http/) probeの代表例は次のとおりです。
 

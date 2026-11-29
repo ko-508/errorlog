@@ -171,7 +171,7 @@ SELECT pg_reload_conf();
 
 ## 内部動作または公式仕様
 
-`auth_failed()` は、一致した行の方式ごとに返す文言を選びます。`password`・`md5`・`scram-sha-256` の3つは同じ分岐に入り、いずれも `password authentication failed for user "%s"` になります。状態[コード](/glossary/コード/)だけは他と分けられており、この3つのときは 28P01、それ以外は 28000 です。
+`auth_failed()` は、一致した行の方式ごとに[返す](/glossary/返す/)文言を選びます。`password`・`md5`・`scram-sha-256` の3つは同じ分岐に入り、いずれも `password authentication failed for user "%s"` になります。状態[コード](/glossary/コード/)だけは他と分けられており、この3つのときは 28P01、それ以外は 28000 です。
 
 詳細は `errdetail_log()` で付けられます。この[関数](/glossary/関数/)はサーバーログにだけ出力し、[クライアント](/glossary/クライアント/)には送りません。実装のコメントは、失敗の理由を「利用者の情報を渡してしまわないよう」[クライアント](/glossary/クライアント/)へ送るべきでないと明記しています。
 

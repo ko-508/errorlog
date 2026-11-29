@@ -36,7 +36,7 @@ botocore.exceptions.NoCredentialsError: Unable to locate credentials
 
 [botocoreの例外定義](https://github.com/boto/botocore/blob/develop/botocore/exceptions.py)では、`NoCredentialsError`の本文を`Unable to locate credentials`としています。[要求に署名する処理](https://github.com/boto/botocore/blob/develop/botocore/auth.py)は、認証情報が`None`ならこの例外を送出します。
 
-これは[AWS](/glossary/aws/)サービスが返す`AccessDenied`とは異なります。署名付きの要求を送るための認証情報を、[クライアント](/glossary/クライアント/)側で取得できていない状態です。boto3の[クライアント](/glossary/クライアント/)を作成できても、実際に[API](/glossary/api/)を呼ぶときに初めて[エラー](/glossary/エラー/)が出ることがあります。
+これは[AWS](/glossary/aws/)サービスが[返す](/glossary/返す/)`AccessDenied`とは異なります。署名付きの要求を送るための認証情報を、[クライアント](/glossary/クライアント/)側で取得できていない状態です。boto3の[クライアント](/glossary/クライアント/)を作成できても、実際に[API](/glossary/api/)を呼ぶときに初めて[エラー](/glossary/エラー/)が出ることがあります。
 
 [AWS](/glossary/aws/) [CLI](/glossary/cli/)に表示される`aws configure`の案内は、設定方法の一例です。組織が[IAM](/glossary/iam/) Identity Centerを使っている場合や、EC2・ECSの[ロール](/glossary/ロール/)を利用する場合まで、アクセスキーを手入力する必要があるわけではありません。
 

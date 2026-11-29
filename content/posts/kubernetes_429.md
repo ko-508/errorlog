@@ -16,7 +16,7 @@ trend_incident: false
 
 [Kubernetes](/glossary/kubernetes/) の 429 Too Many Requests には、出どころの違う3つの系統があります。
 
-1つ目は、[API](/glossary/api/) [サーバー](/glossary/サーバー/)の過負荷保護です。優先度と公平性の仕組み（[API](/glossary/api/) Priority and Fairness）が、混雑時に要求を落とします。2つ目は、Pod の退避が PodDisruptionBudget に阻まれた場合です。**これは過負荷とは無関係で、「今は許可できない」という意味の拒否です**。3つ目は、[API](/glossary/api/) [サーバー](/glossary/サーバー/)以外、たとえば[イメージ](/glossary/イメージ/)の取得元が返す制限です。
+1つ目は、[API](/glossary/api/) [サーバー](/glossary/サーバー/)の過負荷保護です。優先度と公平性の仕組み（[API](/glossary/api/) Priority and Fairness）が、混雑時に要求を落とします。2つ目は、Pod の退避が PodDisruptionBudget に阻まれた場合です。**これは過負荷とは無関係で、「今は許可できない」という意味の拒否です**。3つ目は、[API](/glossary/api/) [サーバー](/glossary/サーバー/)以外、たとえば[イメージ](/glossary/イメージ/)の取得元が[返す](/glossary/返す/)制限です。
 
 さらに厄介なのが、429 に見えて 429 ではないものです。[ログ](/glossary/ログ/)に「client-side throttling, not priority and fairness」と出ている場合、要求は[サーバー](/glossary/サーバー/)にまだ送られていません。[クライアント](/glossary/クライアント/)側が自分で待っているだけです。この文言は、[ソフトウェア](/glossary/ソフトウェア/)側の実装で「優先度と公平性の仕組みではない」と明示的に書かれています。ここを取り違えると、[サーバー](/glossary/サーバー/)側をいくら調べても何も出てきません。
 
@@ -55,7 +55,7 @@ Too many requests, please try again later.
 
 同じ 429 でも、`details.causes` の有無で系統が分かれます。`DisruptionBudget` が入っていれば退避の拒否であり、混雑とは関係ありません。
 
-[イメージ](/glossary/イメージ/)の取得元が返す 429 は、そもそも [API](/glossary/api/) [サーバー](/glossary/サーバー/)を経由していません。Pod の出来事として現れます。
+[イメージ](/glossary/イメージ/)の取得元が[返す](/glossary/返す/) 429 は、そもそも [API](/glossary/api/) [サーバー](/glossary/サーバー/)を経由していません。Pod の出来事として現れます。
 
 ```text
 Warning  Failed   kubelet  Failed to pull image "example/app:latest":
@@ -154,7 +154,7 @@ Pod の出来事として現れる 429 です。取得元が返した文言は�
 
 自分で FlowSchema を定義している場合の落とし穴です。どの FlowSchema にも当てはまらない要求は、必須の予備の枠に割り当てられます。公式文書には、この枠は**並行シェアが非常に小さく、キューイングもしない**と明記されています。通常は使われない前提の[設定](/glossary/設定/)だからです。
 
-つまり、分類から漏れた要求は少量でも拒否されます。応答の[ヘッダー](/glossary/ヘッダー/) `X-Kubernetes-PF-FlowSchema-UID` と `X-Kubernetes-PF-PriorityLevel-UID` で、実際にどこへ割り当てられたかを[確認](/glossary/確認/)できます。[クライアント](/glossary/クライアント/)側でこの[ヘッダー](/glossary/ヘッダー/)を見るには、`-v=8` 以上の詳細表示が必要です。
+つまり、[分類](/glossary/分類/)から漏れた要求は少量でも拒否されます。応答の[ヘッダー](/glossary/ヘッダー/) `X-Kubernetes-PF-FlowSchema-UID` と `X-Kubernetes-PF-PriorityLevel-UID` で、実際にどこへ割り当てられたかを[確認](/glossary/確認/)できます。[クライアント](/glossary/クライアント/)側でこの[ヘッダー](/glossary/ヘッダー/)を見るには、`-v=8` 以上の詳細表示が必要です。
 
 ## 補足：似ているが別のもの
 
@@ -176,7 +176,7 @@ Pod の出来事として現れる 429 です。取得元が返した文言は�
 4. 退避の拒否なら `kubectl get pdb` で空きを[確認](/glossary/確認/)する。0なら Pod を増やすか budget を見直す。
 5. 過負荷なら拒否の指標を理由ごとに見る。枠不足・キュー満杯・時間切れで対処が変わる。
 6. `Retry-After` の値が動いているかを見る。固定で1なら仕組みが無効になっている可能性がある。
-7. 応答の[ヘッダー](/glossary/ヘッダー/)で割り当て先を[確認](/glossary/確認/)する。予備の枠に落ちていれば分類の設定漏れ。
+7. 応答の[ヘッダー](/glossary/ヘッダー/)で割り当て先を[確認](/glossary/確認/)する。予備の枠に落ちていれば[分類](/glossary/分類/)の設定漏れ。
 8. 複数の優先度レベルで同時に拒否が出ているなら、制御系そのものの性能を疑う。
 
 ## 確認コマンド集

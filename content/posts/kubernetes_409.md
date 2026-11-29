@@ -14,7 +14,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-[Kubernetes](/glossary/kubernetes/) の 409 Conflict は、1つの意味を持つ[エラー](/glossary/エラー/)ではありません。実装を読むと、409 を返す構築関数が3つあります。
+[Kubernetes](/glossary/kubernetes/) の 409 Conflict は、1つの意味を持つ[エラー](/glossary/エラー/)ではありません。実装を読むと、409 を[返す](/glossary/返す/)構築関数が3つあります。
 
 1つ目は、同じ名前のものが既に存在する場合です。区分は `AlreadyExists`、文言は対象の名前に「already exists」を付けた形になります。
 
@@ -92,7 +92,7 @@ kubectl create configmap app-config --from-file=./conf
 kubectl apply -f configmap.yaml
 ```
 
-`apply` は存在すれば[更新](/glossary/更新/)、無ければ作成なので、繰り返し実行できます。作成の[コマンド](/glossary/コマンド/)をそのまま繰り返す設計自体を見直すのが本筋です。
+`apply` は存在すれば[更新](/glossary/更新/)、無ければ作成なので、繰り返し実行できます。作成の[コマンド](/glossary/コマンド/)をそのまま繰り[返す](/glossary/返す/)設計自体を見直すのが本筋です。
 
 ただし例外があります。規約には、`metadata.generateName` で名前を生成させた場合、生成された名前が既に存在すれば区分 `AlreadyExists` の 409 を返し、**[クライアント](/glossary/クライアント/)は再試行すべき**だ（応答に待ち時間の指定があればその時間だけ待つ）と書かれています。名前を明示した場合と違い、こちらは再試行が正しい対処です。生成される名前が変わるためです。
 

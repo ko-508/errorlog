@@ -100,7 +100,7 @@ for i in range(50):
 
 ### 原因2：Retry-After ヘッダーを無視している
 
-Azure [API](/glossary/api/) が 429 を返す際、必ず `Retry-After` レスポンスヘッダーに推奨される再試行待機時間を含めます。この[ヘッダー](/glossary/ヘッダー/)を無視して即座に[リトライ](/glossary/リトライ/)すると、さらに[スロットリング](/glossary/スロットリング/)が重くなります。
+Azure [API](/glossary/api/) が 429 を[返す](/glossary/返す/)際、必ず `Retry-After` レスポンスヘッダーに推奨される再試行待機時間を含めます。この[ヘッダー](/glossary/ヘッダー/)を無視して即座に[リトライ](/glossary/リトライ/)すると、さらに[スロットリング](/glossary/スロットリング/)が重くなります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

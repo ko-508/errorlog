@@ -20,7 +20,7 @@ trend_incident: true
 
 ## エラーの概要
 
-docker [コマンド](/glossary/コマンド/)は、裏側で [Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)の [API](/glossary/api/) に [HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)を[送る](/glossary/送る/)[クライアント](/glossary/クライアント/)です。Error response from daemon: で始まる[エラー](/glossary/エラー/)は、[リクエスト](/glossary/リクエスト/)が[デーモン](/glossary/デーモン/)まで届いたことを意味します。[デーモン](/glossary/デーモン/)は、不正な[パラメータ](/glossary/パラメータ/)に分類される[エラー](/glossary/エラー/)を 400 として応答する実装になっており（[Docker](/glossary/docker/) のソースコードで[確認](/glossary/確認/)できます）、[API](/glossary/api/) [バージョン](/glossary/バージョン/)の範囲外もこの分類に含まれます。実際の報告に共通する文言は次の2種です。
+docker [コマンド](/glossary/コマンド/)は、裏側で [Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)の [API](/glossary/api/) に [HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)を[送る](/glossary/送る/)[クライアント](/glossary/クライアント/)です。Error response from daemon: で始まる[エラー](/glossary/エラー/)は、[リクエスト](/glossary/リクエスト/)が[デーモン](/glossary/デーモン/)まで届いたことを意味します。[デーモン](/glossary/デーモン/)は、不正な[パラメータ](/glossary/パラメータ/)に[分類](/glossary/分類/)される[エラー](/glossary/エラー/)を 400 として応答する実装になっており（[Docker](/glossary/docker/) のソースコードで[確認](/glossary/確認/)できます）、[API](/glossary/api/) [バージョン](/glossary/バージョン/)の範囲外もこの[分類](/glossary/分類/)に含まれます。実際の報告に共通する文言は次の2種です。
 
 ```text
 Error response from daemon: client version 1.52 is too new.

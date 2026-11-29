@@ -15,7 +15,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-PVC（PersistentVolumeClaim、[ストレージ](/glossary/ストレージ/)の割り当てを求める[オブジェクト](/glossary/オブジェクト/)）が Pending のままになったとき、まず[容量](/glossary/容量/)や[設定ファイル](/glossary/設定ファイル/)を読み返す人が多くいます。順序としては後回しでかまいません。先に読むべきなのは `kubectl describe pvc` の Events に出る Reason の1語です。
+PVC（PersistentVolumeClaim、[ストレージ](/glossary/ストレージ/)の割り当てを求める[オブジェクト](/glossary/オブジェクト/)）が Pending のままになったとき、まず[容量](/glossary/容量/)や[設定ファイル](/glossary/設定ファイル/)を読み[返す](/glossary/返す/)人が多くいます。順序としては後回しでかまいません。先に読むべきなのは `kubectl describe pvc` の Events に出る Reason の1語です。
 
 理由は実装にあります。[Kubernetes](/glossary/kubernetes/) の制御側は、未結合の要求を1か所で3つの経路に振り分けています。結合を遅らせる[設定](/glossary/設定/)で誰も使っていない場合、[クラス](/glossary/クラス/)名が指定されていて動的な作成に進む場合、そのどちらでもない場合です。この3分岐がそのまま Reason になるため、Reason を見れば自分がどの経路にいるかが確定します。
 

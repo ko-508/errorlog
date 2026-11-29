@@ -16,7 +16,7 @@ top_queries:
 
 ## エラーの概要
 
-429 Too Many Requests は、Firebase の[レート制限](/glossary/レート制限/)に達したことを示す [HTTP](/glossary/http/) [ステータスコード](/glossary/ステータスコード/)です。Firestore の[データベース](/glossary/データベース/)操作、Cloud Functions の実行、Authentication メール[送信](/glossary/送信/)、Realtime Database へのアクセスなど、様々な Firebase サービスで発生します。無料プランでは特に厳しい制限があり、[本番環境](/glossary/本番環境/)への移行時やトラフィック増加時に顕著になります。
+429 Too Many Requests は、Firebase の[レート制限](/glossary/レート制限/)に達したことを示す [HTTP](/glossary/http/) [ステータスコード](/glossary/ステータスコード/)です。Firestore の[データベース](/glossary/データベース/)操作、Cloud Functions の実行、Authentication [メール](/glossary/メール/)[送信](/glossary/送信/)、Realtime Database へのアクセスなど、様々な Firebase サービスで発生します。無料プランでは特に厳しい制限があり、[本番環境](/glossary/本番環境/)への移行時やトラフィック増加時に顕著になります。
 
 ## 実際のエラーメッセージ例
 
@@ -141,7 +141,7 @@ exports.optimizedFunction = functions.https.onCall(async (data, context) => {
 
 ### 原因 3: Authentication メール送信の上限超過
 
-Spark プラン では Authentication メール送信数が 100 件/日に制限されています。パスワードリセットやメール[確認](/glossary/確認/)の実装で短時間に大量送信すると制限に達します。
+Spark プラン では Authentication [メール](/glossary/メール/)送信数が 100 件/日に制限されています。パスワードリセットや[メール](/glossary/メール/)[確認](/glossary/確認/)の実装で短時間に大量送信すると制限に達します。
 
 **Before（制限を受ける実装）**
 

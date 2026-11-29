@@ -22,7 +22,7 @@ top_queries:
 
 ## エラーの概要
 
-[Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)は、[エラー](/glossary/エラー/)の種類ごとに返す [HTTP](/glossary/http/) ステータスを割り当てます。この割り当てはソースコード（moby の daemon/server/httpstatus/status.go）で[確認](/glossary/確認/)でき、404・400・409・503・500 などへの割り当てはあっても、504への割り当ては存在しません。つまり Error response from daemon: で始まる[エラー](/glossary/エラー/)の中に504の数字が現れた場合も、その504は[デーモン](/glossary/デーモン/)が作ったものではなく、[デーモン](/glossary/デーモン/)が[レジストリ](/glossary/レジストリ/)などの通信相手から受け取ったものの転記です。
+[Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)は、[エラー](/glossary/エラー/)の種類ごとに[返す](/glossary/返す/) [HTTP](/glossary/http/) ステータスを割り当てます。この割り当てはソースコード（moby の daemon/server/httpstatus/status.go）で[確認](/glossary/確認/)でき、404・400・409・503・500 などへの割り当てはあっても、504への割り当ては存在しません。つまり Error response from daemon: で始まる[エラー](/glossary/エラー/)の中に504の数字が現れた場合も、その504は[デーモン](/glossary/デーモン/)が作ったものではなく、[デーモン](/glossary/デーモン/)が[レジストリ](/glossary/レジストリ/)などの通信相手から受け取ったものの転記です。
 
 pull / push で504を受け取ったときの文言は、レジストリクライアントの実装（docker/distribution の registry/client/errors.go）で決まっており、2種類あります。
 
@@ -34,7 +34,7 @@ Error response from daemon: received unexpected HTTP status: 504 Gateway Time-ou
 Error response from daemon: error parsing HTTP 504 response body: invalid character '<' looking for beginning of value: "<html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n..."
 ```
 
-前者は、[レジストリ](/glossary/レジストリ/) [API](/glossary/api/) として想定外のステータスを受け取ったことを示します。後者はさらに手がかりが濃く、応答の本文が[レジストリ](/glossary/レジストリ/)の返す [JSON](/glossary/json/) ではなく [HTML](/glossary/html/) だったことを示します。[レジストリ](/glossary/レジストリ/)本体は [HTML](/glossary/html/) のエラーページを返さないため、この文言は「応答したのは[レジストリ](/glossary/レジストリ/)ではなく、その手前にいる何か（Nginx や[ロードバランサー](/glossary/ロードバランサー/)）だ」という強い証拠になります。
+前者は、[レジストリ](/glossary/レジストリ/) [API](/glossary/api/) として想定外のステータスを受け取ったことを示します。後者はさらに手がかりが濃く、応答の本文が[レジストリ](/glossary/レジストリ/)の[返す](/glossary/返す/) [JSON](/glossary/json/) ではなく [HTML](/glossary/html/) だったことを示します。[レジストリ](/glossary/レジストリ/)本体は [HTML](/glossary/html/) のエラーページを返さないため、この文言は「応答したのは[レジストリ](/glossary/レジストリ/)ではなく、その手前にいる何か（Nginx や[ロードバランサー](/glossary/ロードバランサー/)）だ」という強い証拠になります。
 
 ## まず最初に：どの操作の504かで3つに分岐する
 

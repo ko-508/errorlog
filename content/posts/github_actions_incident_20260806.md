@@ -32,7 +32,7 @@ trend_incident: true
 | ジョブのキュー | `queued` のまま長時間開始しない、時間切れになる |
 | ランナーの割り当て | 既に無効になったジョブがランナーへ割り当てられる |
 | ジョブの実行 | 起動に失敗する、途中で失敗する |
-| Actions [API](/glossary/api/) | [REST](/glossary/rest/) [API](/glossary/api/) が[エラー](/glossary/エラー/)を返す、想定外の利用制限がかかる |
+| Actions [API](/glossary/api/) | [REST](/glossary/rest/) [API](/glossary/api/) が[エラー](/glossary/エラー/)を[返す](/glossary/返す/)、想定外の利用制限がかかる |
 | 関連サービス | Pages、Copilot の[レビュー](/glossary/レビュー/)とエージェント、Enterprise Importer の[遅延](/glossary/遅延/)や失敗 |
 
 とくに重要なのが**1行目**です。公式の説明によれば、[復旧](/glossary/復旧/)を助けるために **webhook の起点が意図的に絞られていました**。一時は全体の約15%しか[処理](/glossary/処理/)されていない状態です。
@@ -141,7 +141,7 @@ Pages や[リリース](/glossary/リリース/)など、成果物が実際に�
 
 特定の [API](/glossary/api/) 操作だけが[権限](/glossary/権限/)の[エラー](/glossary/エラー/)で失敗する場合は、今回の[障害](/glossary/障害/)とは別です。発生する段階も対処もまったく違います（[GitHub の Resource not accessible by integration の記事](/posts/github_resource_not_accessible_by_integration/)）。
 
-[API](/glossary/api/) が特定の状態[コード](/glossary/コード/)を返す場合も、恒常的な原因と障害由来を区別する必要があります（[GitHub API の 503 の記事](/posts/github_api_503/)）。**今回の[障害](/glossary/障害/)を「503 の[障害](/glossary/障害/)」「409 の[障害](/glossary/障害/)」と要約するのは正確ではありません**。症状は複数の段階にまたがっており、単一の状態[コード](/glossary/コード/)には収まらないためです。
+[API](/glossary/api/) が特定の状態[コード](/glossary/コード/)を[返す](/glossary/返す/)場合も、恒常的な原因と障害由来を区別する必要があります（[GitHub API の 503 の記事](/posts/github_api_503/)）。**今回の[障害](/glossary/障害/)を「503 の[障害](/glossary/障害/)」「409 の[障害](/glossary/障害/)」と要約するのは正確ではありません**。症状は複数の段階にまたがっており、単一の状態[コード](/glossary/コード/)には収まらないためです。
 
 なお、同じ8月6日には Pages の配信遅延が**別のインシデントとして**記録され、日本時間 8月7日 1:22（UTC 16:22）に解決しています。Pages の症状には、こちらに由来するものが混在している可能性があります。
 

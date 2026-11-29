@@ -164,7 +164,7 @@ docker compose pull --policy missing
 
 同じ回数制限でも、[Kubernetes](/glossary/kubernetes/) 経由では Pod の出来事として現れ、調べる場所が変わります（[Kubernetes の 429 の記事](/posts/kubernetes_429/)）。
 
-構成内のサービスが返す 429 は、これらとは無関係です。[コンテナ](/glossary/コンテナ/)の中の[アプリケーション](/glossary/アプリケーション/)が自分で[レート制限](/glossary/レート制限/)を実装している場合、原因はその[アプリケーション](/glossary/アプリケーション/)側にあります。応答が[レジストリ](/glossary/レジストリ/)からなのか、[コンテナ](/glossary/コンテナ/)からなのかを最初に分けてください。
+構成内のサービスが[返す](/glossary/返す/) 429 は、これらとは無関係です。[コンテナ](/glossary/コンテナ/)の中の[アプリケーション](/glossary/アプリケーション/)が自分で[レート制限](/glossary/レート制限/)を実装している場合、原因はその[アプリケーション](/glossary/アプリケーション/)側にあります。応答が[レジストリ](/glossary/レジストリ/)からなのか、[コンテナ](/glossary/コンテナ/)からなのかを最初に分けてください。
 
 起動後の応答が返らない場合は 500 や 503 の系統です（[Docker Compose の 500 の記事](/posts/docker_compose_500/)、[503 の記事](/posts/docker_compose_503/)）。
 

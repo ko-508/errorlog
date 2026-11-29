@@ -205,7 +205,7 @@ kubectl get pods -A -o wide --field-selector spec.nodeName=<ノード名>
 
 ## Editor's Note
 
-`NotReady` の中でも、**行き来を繰り返す**形は原因の特定が難しくなります。落ちた瞬間には調査できず、調べたときには復帰しているためです。
+`NotReady` の中でも、**行き来を繰り[返す](/glossary/返す/)**形は原因の特定が難しくなります。落ちた瞬間には調査できず、調べたときには復帰しているためです。
 
 その典型を長期間にわたって記録した報告があります（[Node flapping between Ready/NotReady with PLEG issues](https://github.com/kubernetes/kubernetes/issues/45419)）。2017年5月に[登録](/glossary/登録/)され、題名のとおり、ノードが `Ready` と `NotReady` を行き来する現象を扱っています。共通して現れていたのが、あの文言です。**最後に動作したのが3分と少し前、閾値は3分**。
 

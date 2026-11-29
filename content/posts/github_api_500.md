@@ -86,7 +86,7 @@ def get_with_retry(url, headers, max_retries=3):
 
 やり方は最小化です。失敗する[リクエスト](/glossary/リクエスト/)から、[パラメータ](/glossary/パラメータ/)や[フィールド](/glossary/フィールド/)を1つずつ削って通るかを試し、どの要素が500を引き起こすかを絞り込みます。
 
-**Before（失敗する呼び出しをそのまま繰り返す）：**
+**Before（失敗する呼び出しをそのまま繰り[返す](/glossary/返す/)）：**
 
 ```bash
 curl -i -H "Authorization: Bearer <your-github-token>" \

@@ -29,7 +29,7 @@ npm error errno CERT_HAS_EXPIRED
 
 ## CERT_HAS_EXPIREDの意味
 
-`CERT_HAS_EXPIRED`は、Node.jsの[TLS](/glossary/tls/)[処理](/glossary/処理/)が返すX.509[証明書](/glossary/証明書/)[エラー](/glossary/エラー/)です。Node.js公式文書では「[証明書](/glossary/証明書/)の有効期限が切れている」状態として定義されています。
+`CERT_HAS_EXPIRED`は、Node.jsの[TLS](/glossary/tls/)[処理](/glossary/処理/)が[返す](/glossary/返す/)X.509[証明書](/glossary/証明書/)[エラー](/glossary/エラー/)です。Node.js公式文書では「[証明書](/glossary/証明書/)の有効期限が切れている」状態として定義されています。
 
 npmは[パッケージ](/glossary/パッケージ/)や[メタデータ](/glossary/メタデータ/)を[HTTPS](/glossary/https/)で取得するとき、接続先から提示された[証明書](/glossary/証明書/)をNode.jsで検証します。[証明書](/glossary/証明書/)チェーンの検証対象に期限切れの[証明書](/glossary/証明書/)が含まれていると、npmは[通信](/glossary/通信/)を中止し、この[コード](/glossary/コード/)を表示します。
 

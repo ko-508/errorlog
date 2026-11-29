@@ -51,7 +51,7 @@ Content-Type: application/json
 
 ### 1. Cloud Functionsの処理時間がタイムアウト制限を超えている
 
-Cloud Functionsの実行時間が[タイムアウト](/glossary/タイムアウト/)値を超えると504[エラー](/glossary/エラー/)が発生します。Firebase Hostingからの[リクエスト](/glossary/リクエスト/)は[デフォルト](/glossary/デフォルト/)でHosting側の60秒制限があり、この間にCloud Functionsが応答を返す必要があります。データベースクエリの[遅延](/glossary/遅延/)、外部[API](/glossary/api/)の呼び出し[遅延](/glossary/遅延/)、[処理](/glossary/処理/)の複雑さが原因となります。
+Cloud Functionsの実行時間が[タイムアウト](/glossary/タイムアウト/)値を超えると504[エラー](/glossary/エラー/)が発生します。Firebase Hostingからの[リクエスト](/glossary/リクエスト/)は[デフォルト](/glossary/デフォルト/)でHosting側の60秒制限があり、この間にCloud Functionsが応答を[返す](/glossary/返す/)必要があります。データベースクエリの[遅延](/glossary/遅延/)、外部[API](/glossary/api/)の呼び出し[遅延](/glossary/遅延/)、[処理](/glossary/処理/)の複雑さが原因となります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

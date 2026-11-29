@@ -100,7 +100,7 @@ curl -X GET "https://circleci.com/api/v2/project/github/myorg/my-repo" \
   -H "Circle-Token: <your-circleci-api-token>"
 ```
 
-この[リクエスト](/glossary/リクエスト/)が 401（Unauthorized）や 404 を返す場合、VCS 連携の問題が疑われます。
+この[リクエスト](/glossary/リクエスト/)が 401（Unauthorized）や 404 を[返す](/glossary/返す/)場合、VCS 連携の問題が疑われます。
 
 **After（修正後）：**
 

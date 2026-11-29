@@ -14,7 +14,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-`exec format error` は [Docker](/glossary/docker/) が作った文言ではありません。[Linux](/glossary/linux/) が[プログラム](/glossary/プログラム/)を起動する際に返す `ENOEXEC` という結果を、そのまま表示したものです。
+`exec format error` は [Docker](/glossary/docker/) が作った文言ではありません。[Linux](/glossary/linux/) が[プログラム](/glossary/プログラム/)を起動する際に[返す](/glossary/返す/) `ENOEXEC` という結果を、そのまま表示したものです。
 
 公式のマニュアルには、この結果の意味が1文で書かれています。実行可能[ファイル](/glossary/ファイル/)が**認識できる形式でない**、**アーキテクチャが違う**、あるいは実行できない何らかの形式上の問題がある、という3つが並記されています。
 
@@ -166,7 +166,7 @@ ENTRYPOINT ["/bin/sh", "/entrypoint.sh"]
 
 [イメージ](/glossary/イメージ/)そのものが取得できない場合は、起動以前の段階です（[Docker の 404 の記事](/posts/docker_404/)）。名前の書式が不正な場合は、[レジストリ](/glossary/レジストリ/)へ問い合わせる前に手元で弾かれます（[Docker の invalid reference format の記事](/posts/docker_invalid_reference_format/)）。
 
-[Kubernetes](/glossary/kubernetes/) 上で同じことが起きた場合、[コンテナ](/glossary/コンテナ/)は起動に失敗して再起動を繰り返す状態になります（[Kubernetes の CrashLoopBackOff の記事](/posts/kubernetes_crashloopbackoff/)）。文言自体は[ログ](/glossary/ログ/)や出来事の欄に同じ形で現れます。
+[Kubernetes](/glossary/kubernetes/) 上で同じことが起きた場合、[コンテナ](/glossary/コンテナ/)は起動に失敗して再起動を繰り[返す](/glossary/返す/)状態になります（[Kubernetes の CrashLoopBackOff の記事](/posts/kubernetes_crashloopbackoff/)）。文言自体は[ログ](/glossary/ログ/)や出来事の欄に同じ形で現れます。
 
 [権限](/glossary/権限/)が足りずに実行できない場合は、また別の文言になります。実行の許可が無いのか、形式が認識できないのかは区別されます。
 

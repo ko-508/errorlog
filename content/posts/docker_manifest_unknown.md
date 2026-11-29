@@ -26,7 +26,7 @@ related_services: []
 
 `manifest unknown` は、[レジストリ](/glossary/レジストリ/)が「その[リポジトリ](/glossary/リポジトリ/)に、要求された manifest がない」と応答している状態です。名前解決や [TLS](/glossary/tls/) の失敗とは違い、[リクエスト](/glossary/リクエスト/)は[レジストリ](/glossary/レジストリ/)まで届いています。[認証](/glossary/認証/)[エラー](/glossary/エラー/)とも異なり、[レジストリ](/glossary/レジストリ/)は[リクエスト](/glossary/リクエスト/)を受け付けたうえで「該当なし」を返しています。
 
-近い[エラー](/glossary/エラー/)との違いを整理すると、次のように分類できます。
+近い[エラー](/glossary/エラー/)との違いを整理すると、次のように[分類](/glossary/分類/)できます。
 
 | 出力の傾向 | 意味するもの | 最初に見る場所 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ related_services: []
 | 接続[タイムアウト](/glossary/タイムアウト/)、名前解決失敗、[証明書](/glossary/証明書/)[エラー](/glossary/エラー/) | [レジストリ](/glossary/レジストリ/)まで到達できていない | [ネットワーク](/glossary/ネットワーク/)、[プロキシ](/glossary/プロキシ/)、[TLS](/glossary/tls/) [設定](/glossary/設定/) |
 | 500・502・503・504 | [レジストリ](/glossary/レジストリ/)側の[障害](/glossary/障害/) | [レジストリ](/glossary/レジストリ/)の稼働状況 |
 
-なお、非公開[リポジトリ](/glossary/リポジトリ/)に対して存在を隠すために「見つからない」相当の応答を返す[レジストリ](/glossary/レジストリ/)もあります。権限系と参照先不在の切り分けで迷う場合は、対象[レジストリ](/glossary/レジストリ/)の公式[ドキュメント](/glossary/ドキュメント/)で応答の[仕様](/glossary/仕様/)を[確認](/glossary/確認/)してください。
+なお、非公開[リポジトリ](/glossary/リポジトリ/)に対して存在を隠すために「見つからない」相当の応答を[返す](/glossary/返す/)[レジストリ](/glossary/レジストリ/)もあります。権限系と参照先不在の切り分けで迷う場合は、対象[レジストリ](/glossary/レジストリ/)の公式[ドキュメント](/glossary/ドキュメント/)で応答の[仕様](/glossary/仕様/)を[確認](/glossary/確認/)してください。
 
 本記事が扱う範囲は、`docker pull` や `docker push` の時点で発生する、[レジストリ](/glossary/レジストリ/)上の manifest 解決失敗です。[認証](/glossary/認証/)・[認可](/glossary/認可/)[エラー](/glossary/エラー/)、[レジストリ](/glossary/レジストリ/)への到達性そのものの問題、および [Kubernetes](/glossary/kubernetes/) の Pod sandbox 作成段階の[イベント](/glossary/イベント/)（`FailedCreatePodSandbox` など）は、発生する層が異なるため本記事の対象外とします。
 
@@ -134,7 +134,7 @@ docker manifest inspect <your-registry>/<your-namespace>/<your-image>:<your-tag>
     docker pull <your-registry>/<your-namespace>/<your-image>:<your-tag>
     ```
 
-2. **[エラー](/glossary/エラー/)の種類を分類する**：`manifest unknown` なのか、権限系の文言なのか、接続[エラー](/glossary/エラー/)なのか、5xx なのかを[確認](/glossary/確認/)します。権限系や接続系であれば、本記事ではなくそれぞれの原因を追います。
+2. **[エラー](/glossary/エラー/)の種類を[分類](/glossary/分類/)する**：`manifest unknown` なのか、権限系の文言なのか、接続[エラー](/glossary/エラー/)なのか、5xx なのかを[確認](/glossary/確認/)します。権限系や接続系であれば、本記事ではなくそれぞれの原因を追います。
 
 3. **reference を完全な形にして再試行する**：レジストリホスト、名前空間、[リポジトリ](/glossary/リポジトリ/)名、[タグ](/glossary/タグ/)をすべて明示します。ここで成功した場合、原因は省略時の既定値（`latest` や既定[レジストリ](/glossary/レジストリ/)）でした。
 

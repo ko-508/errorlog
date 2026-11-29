@@ -17,7 +17,7 @@ top_queries:
 
 ## 冒頭まとめ
 
-Nginx の 403 Forbidden は、[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解したうえで、アクセスを拒否したときに返されます。原因はほぼ次の6つのいずれかです。[ファイル](/glossary/ファイル/)[権限](/glossary/権限/)の不足、[パス](/glossary/パス/)の途中の親[ディレクトリ](/glossary/ディレクトリ/)に実行権限がない、index [ファイル](/glossary/ファイル/)がなく autoindex も無効、[設定](/glossary/設定/)の deny ルール、SELinux/AppArmor、そして upstream(PHP-FPM など)自身が 403 を返すケースです。調査は、[設定](/glossary/設定/)をいじる前に、まず `/var/log/nginx/error.log` を読むことから始めます。[ログ](/glossary/ログ/)の文言が、どの原因なのかの手がかりになります。
+Nginx の 403 Forbidden は、[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解したうえで、アクセスを拒否したときに返されます。原因はほぼ次の6つのいずれかです。[ファイル](/glossary/ファイル/)[権限](/glossary/権限/)の不足、[パス](/glossary/パス/)の途中の親[ディレクトリ](/glossary/ディレクトリ/)に実行権限がない、index [ファイル](/glossary/ファイル/)がなく autoindex も無効、[設定](/glossary/設定/)の deny ルール、SELinux/AppArmor、そして upstream(PHP-FPM など)自身が 403 を[返す](/glossary/返す/)ケースです。調査は、[設定](/glossary/設定/)をいじる前に、まず `/var/log/nginx/error.log` を読むことから始めます。[ログ](/glossary/ログ/)の文言が、どの原因なのかの手がかりになります。
 
 ## エラーの概要
 

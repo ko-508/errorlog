@@ -34,7 +34,7 @@ connect() failed (111: Connection refused) while connecting to upstream,
 upstream: "http://unix:/var/opt/gitlab/gitlab-rails/sockets/gitlab.socket:/"
 ```
 
-転送先として、[ファイル](/glossary/ファイル/)を経由した接続先が記録されているのが特徴です。この経路で繋がらないということは、応用処理が待ち受けていないか、応答を返す前に落ちているということです。
+転送先として、[ファイル](/glossary/ファイル/)を経由した接続先が記録されているのが特徴です。この経路で繋がらないということは、応用処理が待ち受けていないか、応答を[返す](/glossary/返す/)前に落ちているということです。
 
 各段の稼働状況は、まとめて[確認](/glossary/確認/)できます。
 

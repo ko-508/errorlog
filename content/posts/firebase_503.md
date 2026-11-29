@@ -186,7 +186,7 @@ firebase emulators:start
 firebase functions:log
 ```
 
-Cloud Console の「Cloud Logging」で該当時刻の[エラーログ](/glossary/エラーログ/)を[検索](/glossary/検索/)します。フィルター条件を以下のように[設定](/glossary/設定/)してください：
+Cloud Console の「Cloud Logging」で該当時刻の[エラーログ](/glossary/エラーログ/)を[検索](/glossary/検索/)します。[フィルター](/glossary/フィルター/)条件を以下のように[設定](/glossary/設定/)してください：
 
 ```
 resource.type="cloud_function"

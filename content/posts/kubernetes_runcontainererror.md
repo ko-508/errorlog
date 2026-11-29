@@ -76,7 +76,7 @@ kubectl get pod <Pod名> -n <名前空間> \
 | `CreateContainerConfigError` | kubeletが[コンテナ](/glossary/コンテナ/)[設定](/glossary/設定/)を解決できない | 対象外 |
 | `FailedCreatePodSandbox` | sandbox作成、CNI、pause container付近 | 対象外 |
 | `ImagePullBackOff` / `ErrImagePull` | [イメージ](/glossary/イメージ/)取得 | 対象外 |
-| `CrashLoopBackOff` | 起動後に[プロセス](/glossary/プロセス/)が終了し再起動を繰り返す | 対象外 |
+| `CrashLoopBackOff` | 起動後に[プロセス](/glossary/プロセス/)が終了し再起動を繰り[返す](/glossary/返す/) | 対象外 |
 
 [Kubernetes](/glossary/kubernetes/)公式のPod[デバッグ](/glossary/デバッグ/)手順でも、まずPodを[確認](/glossary/確認/)し、`kubectl describe` で状態と最近のEventsを見る流れが示されています（[Debug Pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/)）。
 
