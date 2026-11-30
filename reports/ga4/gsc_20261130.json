@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-11-30",
+  "site_url": "https://errorlog.jp/",
+  "period_days": 7,
+  "date_range": {
+    "startDate": "2026-11-21",
+    "endDate": "2026-11-27"
+  },
+  "fetch_status": {
+    "status": "ok",
+    "checked_at": "2026-11-30T03:14:51.756105Z",
+    "raw_rows": 7,
+    "posts_rows": 2,
+    "permission": "siteOwner"
+  },
+  "ctr_threshold": 0.015,
+  "pos_range": [
+    11.0,
+    20.0
+  ],
+  "total_pages": 2,
+  "bottlenecks": []
+}

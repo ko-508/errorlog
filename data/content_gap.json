@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-11-23",
+  "generated_at": "2026-11-30",
   "uncovered": [
     {
-      "query": "yaml ファイルとは",
-      "impressions": 1,
-      "ctr": 0.0,
-      "position": 97.0,
-      "coverage": "uncovered",
-      "best_match_slug": "docker_compose_400",
-      "match_score": 0.034,
-      "opportunity_score": 0.0
-    },
-    {
       "query": "yamlとは",
-      "impressions": 3,
+      "impressions": 8,
       "ctr": 0.0,
-      "position": 88.0,
+      "position": 91.88,
       "coverage": "uncovered",
       "best_match_slug": "tool_docker_compose",
       "match_score": 0.103,
+      "opportunity_score": 0.0
+    },
+    {
+      "query": "yaml形式とは",
+      "impressions": 1,
+      "ctr": 0.0,
+      "position": 91.0,
+      "coverage": "uncovered",
+      "best_match_slug": "docker_compose_400",
+      "match_score": 0.034,
       "opportunity_score": 0.0
     }
   ],

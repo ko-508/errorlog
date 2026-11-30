@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-11-30",
+  "period_days": 7,
+  "threshold_pv": 10,
+  "top_n": 10,
+  "pages": [
+    {
+      "pagePath": "/posts/github_api_429/",
+      "pageTitle": "GitHub API の 429 エラー：原因と解決策 | ErrorLog - エラーコード解決ガイド",
+      "screenPageViews": 12.0,
+      "averageSessionDuration": 118.54313584615385,
+      "engagementRate": 0.46153846153846156,
+      "bounceRate": 0.5384615384615384
+    }
+  ]
+}
