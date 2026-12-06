@@ -95,7 +95,7 @@ docker manifest inspect --help
 docker manifest inspect <your-registry>/<your-namespace>/<your-image>:<your-tag>
 ```
 
-`docker manifest inspect` の出力で、対象が manifest list（マルチアーキテクチャ）である場合は、含まれるプラットフォームの一覧を[確認](/glossary/確認/)できます。目的のプラットフォームが含まれていなければ、pull 側の指定を変えるより、公開側に必要なアーキテクチャを追加するのが本筋の対処です。
+`docker manifest inspect` の出力で、対象が manifest list（マルチアーキテクチャ）である場合は、含まれるプラットフォームの一覧を[確認](/glossary/確認/)できます。目的のプラットフォームが含まれていなければ、pull 側の指定を変えるより、公開側に必要な[アーキテクチャ](/glossary/アーキテクチャ/)を追加するのが本筋の対処です。
 
 また、対象が非公開の場合は、認証済みの[アカウント](/glossary/アカウント/)がその[リポジトリ](/glossary/リポジトリ/)を参照できるかどうかも切り分け対象になります。
 
@@ -122,7 +122,7 @@ docker push <your-registry>/<your-namespace>/<your-image>:<your-tag>
 docker manifest inspect <your-registry>/<your-namespace>/<your-image>:<your-tag>
 ```
 
-マルチアーキテクチャで配布する場合は、各アーキテクチャの[イメージ](/glossary/イメージ/)を push したうえで、manifest の作成と公開まで終える必要があります。構文は版により異なるため、`docker manifest create --help` と `docker manifest push --help` で[確認](/glossary/確認/)してから実行してください。[CI/CD](/glossary/ci-cd/) では、build → tag → push → manifest 作成 → manifest 公開の順序と、各[ステップ](/glossary/ステップ/)の終了[コード](/glossary/コード/)をパイプラインの[ログ](/glossary/ログ/)で[確認](/glossary/確認/)します。前段が失敗しているのに後段が走っている構成では、この[エラー](/glossary/エラー/)が再発します。
+マルチアーキテクチャで配布する場合は、各[アーキテクチャ](/glossary/アーキテクチャ/)の[イメージ](/glossary/イメージ/)を push したうえで、manifest の作成と公開まで終える必要があります。構文は版により異なるため、`docker manifest create --help` と `docker manifest push --help` で[確認](/glossary/確認/)してから実行してください。[CI/CD](/glossary/ci-cd/) では、build → tag → push → manifest 作成 → manifest 公開の順序と、各[ステップ](/glossary/ステップ/)の終了[コード](/glossary/コード/)をパイプラインの[ログ](/glossary/ログ/)で[確認](/glossary/確認/)します。前段が失敗しているのに後段が走っている構成では、この[エラー](/glossary/エラー/)が再発します。
 
 ## 確認・切り分け手順
 

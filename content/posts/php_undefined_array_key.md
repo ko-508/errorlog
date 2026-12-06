@@ -48,7 +48,7 @@ PHP Warning:  Undefined array key "email" in /var/www/app/form.php on line 8
 
 警告の行で参照している配列をたどり、想定した名前の[キー](/glossary/キー/)が作られているか[確認](/glossary/確認/)します。フォームなら入力欄の `name` と送信内容、[データベース](/glossary/データベース/)の結果なら取得した列名や別名、[API](/glossary/api/) の結果なら受け取ったデータの形を調べます。
 
-例えば、フォーム側が `name="mail"` なのに、PHP 側で `$_POST['email']` を読めば一致しません。[キー](/glossary/キー/)名を意図した名前にそろえてください。[ログ](/glossary/ログ/)に配列を記録するときは、個人情報や[パスワード](/glossary/パスワード/)を含めないよう注意します。
+例えば、フォーム側が `name="mail"` なのに、PHP 側で `$_POST['email']` を読めば一致しません。[キー](/glossary/キー/)名を意図した名前にそろえてください。[ログ](/glossary/ログ/)に配列を記録するときは、[個人情報](/glossary/個人情報/)や[パスワード](/glossary/パスワード/)を含めないよう注意します。
 
 配列そのものが `null` である場合は、`Trying to access array offset on null` など別の警告になることがあります。その場合は[キー](/glossary/キー/)の前に、配列を取得する[処理](/glossary/処理/)の結果を[確認](/glossary/確認/)します。
 

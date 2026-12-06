@@ -130,7 +130,7 @@ CNI [設定](/glossary/設定/)[ディレクトリ](/glossary/ディレクトリ
 container runtime は sandbox [コンテナ](/glossary/コンテナ/)を起動するために sandbox image（pause image）を必要とします。この取得や起動に失敗すると、CNI が正常でも sandbox は作れません。
 
 - **エアギャップ[環境](/glossary/環境/)・制限された[ネットワーク](/glossary/ネットワーク/)で pause image を取得できない**：ノードから公開[レジストリ](/glossary/レジストリ/)へ到達できない、[プロキシ](/glossary/プロキシ/)[設定](/glossary/設定/)が runtime に反映されていない、[DNS](/glossary/dns/) が引けない、といった状況です。
-- **ランタイム[設定](/glossary/設定/)の sandbox image 指定が誤っている**：存在しない[タグ](/glossary/タグ/)、到達できないミラー、アーキテクチャの異なる[イメージ](/glossary/イメージ/)を指定している場合です。
+- **ランタイム[設定](/glossary/設定/)の sandbox image 指定が誤っている**：存在しない[タグ](/glossary/タグ/)、到達できないミラー、[アーキテクチャ](/glossary/アーキテクチャ/)の異なる[イメージ](/glossary/イメージ/)を指定している場合です。
 - **[プライベートレジストリ](/glossary/プライベートレジストリ/)の[認証](/glossary/認証/)**：sandbox image の取得は container runtime 自身の[設定](/glossary/設定/)と認証情報で行われるため、Pod の `imagePullSecrets` を追加しても解決しない場合があります。ランタイム側の[レジストリ](/glossary/レジストリ/)認証設定を公式[ドキュメント](/glossary/ドキュメント/)で[確認](/glossary/確認/)してください。
 - **container runtime 本体の異常**：[プロセス](/glossary/プロセス/)が停止している、CRI ソケットが応答しない、設定変更後に再起動していない、cgroup [ドライバ](/glossary/ドライバ/)の[設定](/glossary/設定/)が kubelet と食い違っている、といった状態です。
 

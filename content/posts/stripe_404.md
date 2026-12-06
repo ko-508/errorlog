@@ -216,7 +216,7 @@ Stripe[ダッシュボード](/glossary/ダッシュボード/)の「Developers�
 解決しない場合は、Stripe[サポート](/glossary/サポート/)に以下の情報を提供してください：
 - 問題が発生した正確な日時（タイムゾーン付き）
 - 使用した[API](/glossary/api/)[キー](/glossary/キー/)（テストキーか本番[キー](/glossary/キー/)か）
-- 実際の[リクエスト](/glossary/リクエスト/)内容（個人情報を除外）
+- 実際の[リクエスト](/glossary/リクエスト/)内容（[個人情報](/glossary/個人情報/)を除外）
 - [Webhook](/glossary/webhook/) [ID](/glossary/id/)（該当する場合）
 
 [GitHub](/glossary/github/)のstripe-nodeやstripe-pythonリポジトリーのIssuesセクションで、類似の問題が報告されていないか[確認](/glossary/確認/)することも有効です。
