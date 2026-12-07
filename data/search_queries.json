@@ -1,1 +1,9 @@
-{}
+{
+  "aws_401": {
+    "top_queries": [
+      "aws authentication failed · refresh your aws credentials (sso sign-in, access keys, api key or proxy token) and retry · if credentials are current, check aws permissions and model access · api error: 401 your api key is invalid or no longer active. [notice] if your key was created before november 22, 2026 at 00:00 utc, it may have been suspended as a precaution following microsoft's recommendation in response to the azure api management security advisory. create a new coding agent configuration or api usage key at https://developer.ai.public.rakuten-it.com/ and update your tool or application to use it."
+    ],
+    "avg_ctr": 0.0,
+    "avg_position": 6.0
+  }
+}

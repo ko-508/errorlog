@@ -1,33 +1,23 @@
 {
-  "generated_at": "2026-12-01",
+  "generated_at": "2026-12-07",
   "uncovered": [
     {
       "query": "yamlとは",
-      "impressions": 11,
+      "impressions": 4,
       "ctr": 0.0,
-      "position": 91.36,
+      "position": 90.5,
       "coverage": "uncovered",
       "best_match_slug": "tool_docker_compose",
       "match_score": 0.103,
-      "opportunity_score": 0.0
-    },
-    {
-      "query": "yaml形式とは",
-      "impressions": 1,
-      "ctr": 0.0,
-      "position": 91.0,
-      "coverage": "uncovered",
-      "best_match_slug": "docker_compose_400",
-      "match_score": 0.034,
       "opportunity_score": 0.0
     }
   ],
   "partial": [],
   "summary": {
     "total_queries": 2,
-    "covered": 0,
+    "covered": 1,
     "partial": 0,
-    "uncovered": 2,
-    "coverage_rate": 0.0
+    "uncovered": 1,
+    "coverage_rate": 0.5
   }
 }
