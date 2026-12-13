@@ -108,7 +108,7 @@ grep -rn 'variable "' <module ディレクトリ>
 
 [ドキュメント](/glossary/ドキュメント/)に書かれているとおりに[引数](/glossary/引数/)を書いたのに拒否される場合です。この状態は珍しくなく、`aws_elasticache_replication_group` で「[ドキュメント](/glossary/ドキュメント/)に載っている[引数](/glossary/引数/)が not expected と言われる」という報告が上がっています。
 
-構成の検証に使われるのは、[レジストリ](/glossary/レジストリ/)の[ドキュメント](/glossary/ドキュメント/)ではなく、**実際に[初期化](/glossary/初期化/)されて手元に置かれた provider が持つ[スキーマ](/glossary/スキーマ/)**です。[レジストリ](/glossary/レジストリ/)の[ドキュメント](/glossary/ドキュメント/)は既定で最新版を表示するため、手元の版が古ければ、まだ存在しない[引数](/glossary/引数/)を読んでいることになります。逆に、手元の版が新しければ、[削除](/glossary/削除/)された[引数](/glossary/引数/)の[ドキュメント](/glossary/ドキュメント/)を読んでいる可能性があります。
+構成の[検証](/glossary/検証/)に使われるのは、[レジストリ](/glossary/レジストリ/)の[ドキュメント](/glossary/ドキュメント/)ではなく、**実際に[初期化](/glossary/初期化/)されて手元に置かれた provider が持つ[スキーマ](/glossary/スキーマ/)**です。[レジストリ](/glossary/レジストリ/)の[ドキュメント](/glossary/ドキュメント/)は既定で最新版を表示するため、手元の版が古ければ、まだ存在しない[引数](/glossary/引数/)を読んでいることになります。逆に、手元の版が新しければ、[削除](/glossary/削除/)された[引数](/glossary/引数/)の[ドキュメント](/glossary/ドキュメント/)を読んでいる可能性があります。
 
 判断材料は、実際に使われている版です。
 
@@ -207,7 +207,7 @@ Terraform 以外の HCL [ツール](/glossary/ツール/)との混同です。�
 
 `Extraneous JSON object property`（`No argument or block type is named "..."`）は、`.tf.json` を使っているときに出ます。判別材料は対象[ファイル](/glossary/ファイル/)の[拡張子](/glossary/拡張子/)です。[JSON](/glossary/json/) 構文では、[エラー](/glossary/エラー/)箇所が `on main.tf.json line 1` のように示されることがあります。
 
-`UnsupportedArgument: The request contained an unsupported argument. status code: 400` は、provider が[送信](/glossary/送信/)した[リクエスト](/glossary/リクエスト/)に対する[クラウド](/glossary/クラウド/) [API](/glossary/api/) の応答です。`status code` と `request id` を伴い、`plan` の段階では現れません。[設定](/glossary/設定/)の検証を疑うのではなく、provider が組み立てた[リクエスト](/glossary/リクエスト/)と [API](/glossary/api/) の受け付け条件を照合します。
+`UnsupportedArgument: The request contained an unsupported argument. status code: 400` は、provider が[送信](/glossary/送信/)した[リクエスト](/glossary/リクエスト/)に対する[クラウド](/glossary/クラウド/) [API](/glossary/api/) の応答です。`status code` と `request id` を伴い、`plan` の段階では現れません。[設定](/glossary/設定/)の[検証](/glossary/検証/)を疑うのではなく、provider が組み立てた[リクエスト](/glossary/リクエスト/)と [API](/glossary/api/) の受け付け条件を照合します。
 
 ## 危険な対応を行う前の確認
 

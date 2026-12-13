@@ -44,7 +44,7 @@ error: failed to push some refs to 'https://bitbucket.org/<your-workspace>/<your
 
 ### 原因 1：Bitbucket インフラの一時的な障害
 
-Bitbucket のサーバーシステムやクラウドインフラで一時的な[障害](/glossary/障害/)が発生している状態です。Atlassian のシステムメンテナンス中、[ネットワーク](/glossary/ネットワーク/)[障害](/glossary/障害/)、または[データベース](/glossary/データベース/)接続の問題が原因となります。このような[障害](/glossary/障害/)は通常、Atlassian 側で自動的に[復旧](/glossary/復旧/)されますが、[復旧](/glossary/復旧/)までの間はすべての[ユーザー](/glossary/ユーザー/)に影響します。
+Bitbucket のサーバーシステムやクラウドインフラで一時的な[障害](/glossary/障害/)が発生している状態です。Atlassian のシステムメンテナンス中、[ネットワーク](/glossary/ネットワーク/)[障害](/glossary/障害/)、または[データベース](/glossary/データベース/)[接続](/glossary/接続/)の問題が原因となります。このような[障害](/glossary/障害/)は通常、Atlassian 側で自動的に[復旧](/glossary/復旧/)されますが、[復旧](/glossary/復旧/)までの間はすべての[ユーザー](/glossary/ユーザー/)に影響します。
 
 **復旧方法：**
 
@@ -93,7 +93,7 @@ $ for f in part_*; do
 
 ### 原因 3：ネットワーク接続またはプロキシの問題
 
-ローカル[環境](/glossary/環境/)からの接続、企業[ファイアウォール](/glossary/ファイアウォール/)経由の接続、または VPN 接続時に、中間[プロキシ](/glossary/プロキシ/)やゲートウェイが Bitbucket との[通信](/glossary/通信/)を正しく[処理](/glossary/処理/)できず、[サーバー](/glossary/サーバー/)から 500 [エラー](/glossary/エラー/)が返される場合があります。リトライロジックの不備や [TLS](/glossary/tls/) ハンドシェイク（暗号化通信開始時の[処理](/glossary/処理/)）の失敗も原因となります。
+ローカル[環境](/glossary/環境/)からの[接続](/glossary/接続/)、企業[ファイアウォール](/glossary/ファイアウォール/)経由の[接続](/glossary/接続/)、または VPN 接続時に、中間[プロキシ](/glossary/プロキシ/)やゲートウェイが Bitbucket との[通信](/glossary/通信/)を正しく[処理](/glossary/処理/)できず、[サーバー](/glossary/サーバー/)から 500 [エラー](/glossary/エラー/)が返される場合があります。リトライロジックの不備や [TLS](/glossary/tls/) ハンドシェイク（暗号化通信開始時の[処理](/glossary/処理/)）の失敗も原因となります。
 
 **復旧方法：**
 

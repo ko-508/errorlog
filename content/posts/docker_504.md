@@ -38,7 +38,7 @@ Error response from daemon: error parsing HTTP 504 response body: invalid charac
 
 ## まず最初に：どの操作の504かで3つに分岐する
 
-docker pull・docker push・docker build の中の[イメージ](/glossary/イメージ/)取得で失敗し、上記のいずれかの文言が出ているなら、[レジストリ](/glossary/レジストリ/)経路の504です（原因1）。DOCKER_HOST や docker context でリモートの[デーモン](/glossary/デーモン/)に接続していて、pull に限らず操作全般が504になるなら、[デーモン](/glossary/デーモン/)の前に置いた[プロキシ](/glossary/プロキシ/)の504です（原因2）。docker [コマンド](/glossary/コマンド/)は成功していて、[コンテナ](/glossary/コンテナ/)で動く[アプリ](/glossary/アプリ/)への [HTTP](/glossary/http/) アクセスが504を返すなら、返しているのは前段の[プロキシ](/glossary/プロキシ/)であり、調査対象は[プロキシ](/glossary/プロキシ/)の時間設定と[アプリ](/glossary/アプリ/)の応答時間です（原因3）。
+docker pull・docker push・docker build の中の[イメージ](/glossary/イメージ/)取得で失敗し、上記のいずれかの文言が出ているなら、[レジストリ](/glossary/レジストリ/)経路の504です（原因1）。DOCKER_HOST や docker context でリモートの[デーモン](/glossary/デーモン/)に[接続](/glossary/接続/)していて、pull に限らず操作全般が504になるなら、[デーモン](/glossary/デーモン/)の前に置いた[プロキシ](/glossary/プロキシ/)の504です（原因2）。docker [コマンド](/glossary/コマンド/)は成功していて、[コンテナ](/glossary/コンテナ/)で動く[アプリ](/glossary/アプリ/)への [HTTP](/glossary/http/) アクセスが504を返すなら、返しているのは前段の[プロキシ](/glossary/プロキシ/)であり、調査対象は[プロキシ](/glossary/プロキシ/)の時間設定と[アプリ](/glossary/アプリ/)の応答時間です（原因3）。
 
 ## よくある原因と解決手順
 
@@ -113,11 +113,11 @@ location / {
 
 docker [コマンド](/glossary/コマンド/)は正常で、[コンテナ](/glossary/コンテナ/)で動かしている[アプリ](/glossary/アプリ/)への [HTTP](/glossary/http/) アクセスが504になる場合、その504を作っているのは前段の[プロキシ](/glossary/プロキシ/)（Nginx など）で、原因は[アプリ](/glossary/アプリ/)の応答が時間内に完成しないことです。[コンテナ](/glossary/コンテナ/)で動いていることは本質ではなく、調査の手順は [Nginx の 504 の記事](/posts/nginx_504/)がそのまま使えます。[プロキシ](/glossary/プロキシ/)の[エラーログ](/glossary/エラーログ/)の upstream timed out の行を起点に、[プロキシ](/glossary/プロキシ/)の時間設定と[アプリ](/glossary/アプリ/)の処理時間を突き合わせてください。
 
-[Docker](/glossary/docker/) 固有の落とし穴として1つだけ区別しておくと、Compose 構成で上流の[コンテナ](/glossary/コンテナ/)が停止している場合、[プロキシ](/glossary/プロキシ/)から見れば接続の失敗なので、返るのは504ではなく502です。504が出ているなら接続自体はできており、「[コンテナ](/glossary/コンテナ/)に届いていない」のではなく「[コンテナ](/glossary/コンテナ/)の中の[処理](/glossary/処理/)が遅い」方向を調べるのが近道です（この境界は [Nginx の 502 の記事](/posts/nginx_502/)で扱っています）。
+[Docker](/glossary/docker/) 固有の落とし穴として1つだけ区別しておくと、Compose 構成で上流の[コンテナ](/glossary/コンテナ/)が停止している場合、[プロキシ](/glossary/プロキシ/)から見れば[接続](/glossary/接続/)の失敗なので、返るのは504ではなく502です。504が出ているなら接続自体はできており、「[コンテナ](/glossary/コンテナ/)に届いていない」のではなく「[コンテナ](/glossary/コンテナ/)の中の[処理](/glossary/処理/)が遅い」方向を調べるのが近道です（この境界は [Nginx の 502 の記事](/posts/nginx_502/)で扱っています）。
 
 ## 補足：このコードではない類似エラー
 
-Cannot connect to the [Docker](/glossary/docker/) daemon は、[デーモン](/glossary/デーモン/)に到達できていない状態で、[HTTP](/glossary/http/) のやり取り自体が成立していません（[docker_500 の記事](/posts/docker_500/)の補足を参照）。context deadline exceeded や Client.Timeout exceeded、net/http: [TLS](/glossary/tls/) handshake timeout を含む[エラー](/glossary/エラー/)は、手元の[クライアント](/glossary/クライアント/)側が時間切れで接続を打ち切ったもので、[サーバー](/glossary/サーバー/)から504が返ったのとは別の事象です（[Docker の context deadline exceeded の記事](/posts/docker_context_deadline_exceeded/)）。Error response from daemon: の直後に具体的な[処理](/glossary/処理/)の失敗が書かれた500系は、[デーモン](/glossary/デーモン/)または[レジストリ](/glossary/レジストリ/)の内部[エラー](/glossary/エラー/)です（[docker_500 の記事](/posts/docker_500/)）。[Docker](/glossary/docker/) Hub の利用回数の制限は toomanyrequests の文言を伴う 429 で、時間切れではありません（[docker_429 の記事](/posts/docker_429/)）。pull access denied は[認証](/glossary/認証/)・権限系で、対象の存在と[権限](/glossary/権限/)を区別しない設計の[エラー](/glossary/エラー/)です（[docker_404 の記事](/posts/docker_404/)の補足を参照）。
+Cannot connect to the [Docker](/glossary/docker/) daemon は、[デーモン](/glossary/デーモン/)に到達できていない状態で、[HTTP](/glossary/http/) のやり取り自体が成立していません（[docker_500 の記事](/posts/docker_500/)の補足を参照）。context deadline exceeded や Client.Timeout exceeded、net/http: [TLS](/glossary/tls/) handshake timeout を含む[エラー](/glossary/エラー/)は、手元の[クライアント](/glossary/クライアント/)側が時間切れで[接続](/glossary/接続/)を打ち切ったもので、[サーバー](/glossary/サーバー/)から504が返ったのとは別の事象です（[Docker の context deadline exceeded の記事](/posts/docker_context_deadline_exceeded/)）。Error response from daemon: の直後に具体的な[処理](/glossary/処理/)の失敗が書かれた500系は、[デーモン](/glossary/デーモン/)または[レジストリ](/glossary/レジストリ/)の内部[エラー](/glossary/エラー/)です（[docker_500 の記事](/posts/docker_500/)）。[Docker](/glossary/docker/) Hub の利用回数の制限は toomanyrequests の文言を伴う 429 で、時間切れではありません（[docker_429 の記事](/posts/docker_429/)）。pull access denied は[認証](/glossary/認証/)・権限系で、対象の存在と[権限](/glossary/権限/)を区別しない設計の[エラー](/glossary/エラー/)です（[docker_404 の記事](/posts/docker_404/)の補足を参照）。
 
 ## 切り分けの順序
 

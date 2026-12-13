@@ -13,7 +13,7 @@ trend_incident: true
 ---
 ## エラーの概要
 
-Ansible の 503 [エラー](/glossary/エラー/)は、ターゲットホスト上のサービスまたはシステムが一時的に利用できない状態を示します。SSH 接続は確立されているものの、実行対象のサービス（Web [サーバー](/glossary/サーバー/)、[データベース](/glossary/データベース/)、[API](/glossary/api/) 等）が停止中・起動中・リスタート中であるために、[タスク](/glossary/タスク/)の実行に失敗します。特にサービス再起動やローリング[更新](/glossary/更新/)の際に頻出する[エラー](/glossary/エラー/)です。
+Ansible の 503 [エラー](/glossary/エラー/)は、ターゲットホスト上のサービスまたはシステムが一時的に利用できない状態を示します。SSH [接続](/glossary/接続/)は確立されているものの、実行対象のサービス（Web [サーバー](/glossary/サーバー/)、[データベース](/glossary/データベース/)、[API](/glossary/api/) 等）が停止中・起動中・リスタート中であるために、[タスク](/glossary/タスク/)の実行に失敗します。特にサービス再起動やローリング[更新](/glossary/更新/)の際に頻出する[エラー](/glossary/エラー/)です。
 
 ## 実際のエラーメッセージ例
 
@@ -156,13 +156,13 @@ ansible_ssh_timeout=60
       when: ping_result is succeeded
 ```
 
-`ping` [モジュール](/glossary/モジュール/)で基本接続を[確認](/glossary/確認/)し、[DNS](/glossary/dns/) 解決と[ポート](/glossary/ポート/)到達可能性を事前チェックしてから[タスク](/glossary/タスク/)実行に進みます。条件付き実行（`when`）で失敗時の安全性も確保します。
+`ping` [モジュール](/glossary/モジュール/)で基本接続を[確認](/glossary/確認/)し、[DNS](/glossary/dns/) 解決と[ポート](/glossary/ポート/)到達可能性を事前[チェック](/glossary/チェック/)してから[タスク](/glossary/タスク/)実行に進みます。条件付き実行（`when`）で失敗時の安全性も確保します。
 
 ## ツール固有の注意点
 
 **wait_for [モジュール](/glossary/モジュール/)のパラメーター設計**
 
-`wait_for` で[ポート](/glossary/ポート/)のリッスン[確認](/glossary/確認/)をする際、`state: started` は TCP [コネクション](/glossary/コネクション/)試行で判定するため、サービスが [HTTP](/glossary/http/) [レスポンス](/glossary/レスポンス/)を返せるまでの時間は含みません。より堅牢なチェックには、URI [モジュール](/glossary/モジュール/)にリトライロジックを組み合わせます：
+`wait_for` で[ポート](/glossary/ポート/)のリッスン[確認](/glossary/確認/)をする際、`state: started` は TCP [コネクション](/glossary/コネクション/)試行で判定するため、サービスが [HTTP](/glossary/http/) [レスポンス](/glossary/レスポンス/)を返せるまでの時間は含みません。より堅牢な[チェック](/glossary/チェック/)には、URI [モジュール](/glossary/モジュール/)にリトライロジックを組み合わせます：
 
 ```yaml
 - name: Wait for HTTP endpoint to be healthy
@@ -207,7 +207,7 @@ ansible_ssh_timeout=60
 
 **1. 接続確認[コマンド](/glossary/コマンド/)実行**
 
-まず基本的な接続[テスト](/glossary/テスト/)を実施します：
+まず基本的な[接続](/glossary/接続/)[テスト](/glossary/テスト/)を実施します：
 
 ```bash
 ansible <ホスト名> -m ping

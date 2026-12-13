@@ -32,7 +32,7 @@ related_services: []
 | --- | --- | --- |
 | `manifest unknown`（manifest が見つからない） | 参照先の[タグ](/glossary/タグ/)・ダイジェストが存在しない | image reference と[タグ](/glossary/タグ/)一覧 |
 | `denied` / `unauthorized` などの権限系の文言 | [認証](/glossary/認証/)・[認可](/glossary/認可/)が足りない、または対象が非公開 | [ログイン](/glossary/ログイン/)状態と[アクセス権](/glossary/アクセス権/) |
-| 接続[タイムアウト](/glossary/タイムアウト/)、名前解決失敗、[証明書](/glossary/証明書/)[エラー](/glossary/エラー/) | [レジストリ](/glossary/レジストリ/)まで到達できていない | [ネットワーク](/glossary/ネットワーク/)、[プロキシ](/glossary/プロキシ/)、[TLS](/glossary/tls/) [設定](/glossary/設定/) |
+| [接続](/glossary/接続/)[タイムアウト](/glossary/タイムアウト/)、名前解決失敗、[証明書](/glossary/証明書/)[エラー](/glossary/エラー/) | [レジストリ](/glossary/レジストリ/)まで到達できていない | [ネットワーク](/glossary/ネットワーク/)、[プロキシ](/glossary/プロキシ/)、[TLS](/glossary/tls/) [設定](/glossary/設定/) |
 | 500・502・503・504 | [レジストリ](/glossary/レジストリ/)側の[障害](/glossary/障害/) | [レジストリ](/glossary/レジストリ/)の稼働状況 |
 
 なお、非公開[リポジトリ](/glossary/リポジトリ/)に対して存在を隠すために「見つからない」相当の応答を[返す](/glossary/返す/)[レジストリ](/glossary/レジストリ/)もあります。権限系と参照先不在の切り分けで迷う場合は、対象[レジストリ](/glossary/レジストリ/)の公式[ドキュメント](/glossary/ドキュメント/)で応答の[仕様](/glossary/仕様/)を[確認](/glossary/確認/)してください。
@@ -134,7 +134,7 @@ docker manifest inspect <your-registry>/<your-namespace>/<your-image>:<your-tag>
     docker pull <your-registry>/<your-namespace>/<your-image>:<your-tag>
     ```
 
-2. **[エラー](/glossary/エラー/)の種類を[分類](/glossary/分類/)する**：`manifest unknown` なのか、権限系の文言なのか、接続[エラー](/glossary/エラー/)なのか、5xx なのかを[確認](/glossary/確認/)します。権限系や接続系であれば、本記事ではなくそれぞれの原因を追います。
+2. **[エラー](/glossary/エラー/)の種類を[分類](/glossary/分類/)する**：`manifest unknown` なのか、権限系の文言なのか、[接続](/glossary/接続/)[エラー](/glossary/エラー/)なのか、5xx なのかを[確認](/glossary/確認/)します。権限系や接続系であれば、本記事ではなくそれぞれの原因を追います。
 
 3. **reference を完全な形にして再試行する**：レジストリホスト、名前空間、[リポジトリ](/glossary/リポジトリ/)名、[タグ](/glossary/タグ/)をすべて明示します。ここで成功した場合、原因は省略時の既定値（`latest` や既定[レジストリ](/glossary/レジストリ/)）でした。
 
@@ -183,7 +183,7 @@ docker manifest inspect <your-registry>/<your-namespace>/<your-image>:<your-tag>
 - **[クライアント](/glossary/クライアント/)と[レジストリ](/glossary/レジストリ/)の応答仕様**：manifest や[タグ](/glossary/タグ/)の取得 [API](/glossary/api/) の挙動は [OCI Distribution Specification](https://github.com/opencontainers/distribution-spec/blob/main/spec.md) が基準です。レジジストリ固有の挙動は、各[レジストリ](/glossary/レジストリ/)の公式[ドキュメント](/glossary/ドキュメント/)で[確認](/glossary/確認/)します。
 - **[レジストリ](/glossary/レジストリ/)側の稼働状況**：応答が 5xx に変わっている場合は、参照先の問題ではなく[レジストリ](/glossary/レジストリ/)側の[障害](/glossary/障害/)です。
 
-なお、[認証](/glossary/認証/)を外す、[TLS](/glossary/tls/) 検証を無効にする、意図しない[タグ](/glossary/タグ/)を `latest` として上書きするといった操作は、原因の解消ではなく別の問題を持ち込みます。切り分けの主手段にはしないでください。
+なお、[認証](/glossary/認証/)を外す、[TLS](/glossary/tls/) [検証](/glossary/検証/)を無効にする、意図しない[タグ](/glossary/タグ/)を `latest` として上書きするといった操作は、原因の解消ではなく別の問題を持ち込みます。切り分けの主手段にはしないでください。
 
 ---
 

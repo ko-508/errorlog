@@ -32,7 +32,7 @@ PHPに[設定](/glossary/設定/)された実行時間の上限に達したこ�
 
 一般的な `setitimer(ITIMER_PROF)` を使う[環境](/glossary/環境/)では[CPU](/glossary/cpu/)時間を計ります。この場合、[データベース](/glossary/データベース/)の問い合わせや入出力などで待っている時間は、経過した実時間と同じようには加算されません。
 
-一方、[Windows](/glossary/windows/)や、`--enable-zend-max-execution-timers` を有効にして組み立てたPHPでは実時間を計ります。後者はPHP 8.3以降のスレッド[対応](/glossary/対応/)の組み立てで既定です。[PHP 8.5.12の実装](https://github.com/php/php-src/blob/php-8.5.12/Zend/zend_execute_API.c)には、Apple SiliconのmacOSなどで実時間のタイマーを使う分岐もあります。
+一方、[Windows](/glossary/windows/)や、`--enable-zend-max-execution-timers` を有効にして組み立てたPHPでは実時間を計ります。後者はPHP 8.3以降の[スレッド](/glossary/スレッド/)[対応](/glossary/対応/)の組み立てで既定です。[PHP 8.5.12の実装](https://github.com/php/php-src/blob/php-8.5.12/Zend/zend_execute_API.c)には、Apple SiliconのmacOSなどで実時間のタイマーを使う分岐もあります。
 
 したがって、[Linux](/glossary/linux/)なら待ち時間は必ず除外される、[Windows](/glossary/windows/)以外なら同じ結果になる、とも言い切れません。利用している[OS](/glossary/os/)とPHPの構成を合わせて[確認](/glossary/確認/)してください。
 
@@ -137,7 +137,7 @@ PHP側の値を増やした後もWebで[処理](/glossary/処理/)が切れる�
 
 [PHP-FPMのrequest_terminate_timeout](https://www.php.net/manual/en/install.fpm.configuration.php#request-terminate-timeout)は、1件の[リクエスト](/glossary/リクエスト/)の時間が上限を超えた場合にワーカーを終了させる[設定](/glossary/設定/)です。既定の0では無効です。PHPの `max_execution_time` と同じ[設定](/glossary/設定/)ではありません。
 
-nginxからPHP-FPMへ接続している場合は、[fastcgi_read_timeout](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_read_timeout)も関わります。これは応答全体の総時間ではなく、連続する読み取りの間の待ち時間です。PHPの120秒と同じ意味の120秒として扱わないでください。
+nginxからPHP-FPMへ[接続](/glossary/接続/)している場合は、[fastcgi_read_timeout](https://nginx.org/en/docs/http/ngx_http_fastcgi_module.html#fastcgi_read_timeout)も関わります。これは応答全体の総時間ではなく、連続する読み取りの間の待ち時間です。PHPの120秒と同じ意味の120秒として扱わないでください。
 
 利用者に[nginxの504](/posts/nginx_504/)が表示されても、それだけでPHPが本件の[エラー](/glossary/エラー/)で終了したとは分かりません。nginxが待つのをやめたのか、PHPが実行時間超過で停止したのかを[ログ](/glossary/ログ/)で区別します。
 

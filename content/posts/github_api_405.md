@@ -124,16 +124,16 @@ done
 
 ### 原因3：必須ステータスチェックが未完了
 
-[ブランチ](/glossary/ブランチ/)保護で必須にしたチェックが、まだ結果を報告していない状態です。この場合の文言として記録されているのは `Required status check "foo" is expected.` と `N of N required status checks have not succeeded: N expected.` の2つです。チェックがすべて成功したように見えても、報告が遅れて届くチェックが1つでもあれば、この 405 になります。
+[ブランチ](/glossary/ブランチ/)保護で必須にした[チェック](/glossary/チェック/)が、まだ結果を報告していない状態です。この場合の文言として記録されているのは `Required status check "foo" is expected.` と `N of N required status checks have not succeeded: N expected.` の2つです。[チェック](/glossary/チェック/)がすべて成功したように見えても、報告が遅れて届く[チェック](/glossary/チェック/)が1つでもあれば、この 405 になります。
 
-対処は2段階です。まず、必須チェックの名前を事前に取得して、その全部が最新の[コミット](/glossary/コミット/)に対して結果を出したことを[確認](/glossary/確認/)してから[マージ](/glossary/マージ/)します。必須チェックの一覧は保護設定の取得で分かります。
+対処は2段階です。まず、必須[チェック](/glossary/チェック/)の名前を事前に取得して、その全部が最新の[コミット](/glossary/コミット/)に対して結果を出したことを[確認](/glossary/確認/)してから[マージ](/glossary/マージ/)します。必須[チェック](/glossary/チェック/)の一覧は保護設定の取得で分かります。
 
 ```bash
 curl -s -H "Authorization: Bearer <your-github-token>" \
   https://api.github.com/repos/<owner>/<repo>/branches/<branch>/protection/required_status_checks
 ```
 
-次に、チェックの成否は最新の[コミット](/glossary/コミット/) SHA に対して見ます。公式のトラブルシューティング文書に、必須チェックは最新の[コミット](/glossary/コミット/) SHA で成功している必要があり、それより前の[コミット](/glossary/コミット/)での成功は条件を満たさないと明記されています。[プルリクエスト](/glossary/プルリクエスト/)に追加の[コミット](/glossary/コミット/)を積んだ直後に[マージ](/glossary/マージ/)すると、この条件で引っかかります。
+次に、[チェック](/glossary/チェック/)の成否は最新の[コミット](/glossary/コミット/) SHA に対して見ます。公式のトラブルシューティング文書に、必須[チェック](/glossary/チェック/)は最新の[コミット](/glossary/コミット/) SHA で成功している必要があり、それより前の[コミット](/glossary/コミット/)での成功は条件を満たさないと明記されています。[プルリクエスト](/glossary/プルリクエスト/)に追加の[コミット](/glossary/コミット/)を積んだ直後に[マージ](/glossary/マージ/)すると、この条件で引っかかります。
 
 ### 原因4：必要なレビューが足りない（At least 1 approving review is required by reviewers with write access）
 
@@ -158,7 +158,7 @@ curl -s -H "Authorization: Bearer <your-github-token>" \
 
 [マージ](/glossary/マージ/)要求に sha を渡し、head がその値と一致しなかった場合は 409 で、message は Head branch was modified. Review and try the merge again. です。405 の Base branch was modified と1語しか違いませんが、意味は逆向きです。405 は「取り込む先が動いた」ので待って再試行、409 は「取り込む中身が動いた」ので[レビュー](/glossary/レビュー/)済みの内容と実際の内容がずれていないかの[確認](/glossary/確認/)が先です（[GitHub API の 409 の記事](/posts/github_api_409/)）。
 
-[リクエスト](/glossary/リクエスト/)の本文が [JSON](/glossary/json/) として壊れている場合は 400、[パラメータ](/glossary/パラメータ/)の検証に落ちた場合は 422 です（[GitHub API の 400 の記事](/posts/github_api_400/)、[422 の記事](/posts/github_api_422/)）。[リポジトリ](/glossary/リポジトリ/)や対象そのものが見えない・[権限](/glossary/権限/)がない場合は 404、[GitHub](/glossary/github/) App や細かい[権限](/glossary/権限/)の[トークン](/glossary/トークン/)での[権限](/glossary/権限/)不足は 403 です（[404 の記事](/posts/github_api_404/)、[403 の記事](/posts/github_api_403/)）。
+[リクエスト](/glossary/リクエスト/)の本文が [JSON](/glossary/json/) として壊れている場合は 400、[パラメータ](/glossary/パラメータ/)の[検証](/glossary/検証/)に落ちた場合は 422 です（[GitHub API の 400 の記事](/posts/github_api_400/)、[422 の記事](/posts/github_api_422/)）。[リポジトリ](/glossary/リポジトリ/)や対象そのものが見えない・[権限](/glossary/権限/)がない場合は 404、[GitHub](/glossary/github/) App や細かい[権限](/glossary/権限/)の[トークン](/glossary/トークン/)での[権限](/glossary/権限/)不足は 403 です（[404 の記事](/posts/github_api_404/)、[403 の記事](/posts/github_api_403/)）。
 
 gh [コマンド](/glossary/コマンド/)を使っている場合は、[HTTP](/glossary/http/) の 405 が出ないことがあります。`gh pr merge` は [GraphQL](/glossary/graphql/) の mergePullRequest を呼ぶため、同じ原因でも `GraphQL: Base branch was modified. Review and try the merge again.` のように、[HTTP](/glossary/http/) の[ステータスコード](/glossary/ステータスコード/)を伴わない形で表示されます。文言が同じであれば、本記事の原因2と同じ扱いで構いません。
 
@@ -170,7 +170,7 @@ gh [コマンド](/glossary/コマンド/)を使っている場合は、[HTTP](/
 2. message を読む。文言で原因1〜5に振り分ける。errors 配列は無いので、文言以外の手がかりは無いと考えてよい。
 3. Base branch was modified のときだけ、待って再試行する。他の文言での再送は結果が変わらない。
 4. Pull Request is not mergeable のときは、[プルリクエスト](/glossary/プルリクエスト/)を取得して mergeable と draft を見る。mergeable が null なら計算中なので待つ。false なら競合、draft が true なら下書き。
-5. チェック・[レビュー](/glossary/レビュー/)・push [権限](/glossary/権限/)の文言なら、対象[ブランチ](/glossary/ブランチ/)の保護設定を取得して、満たしていない条件を特定する。
+5. [チェック](/glossary/チェック/)・[レビュー](/glossary/レビュー/)・push [権限](/glossary/権限/)の文言なら、対象[ブランチ](/glossary/ブランチ/)の保護設定を取得して、満たしていない条件を特定する。
 6. [自動化](/glossary/自動化/)に組み込む場合は、405 を一律の失敗にせず、文言で「待つ」と「止める」に分ける。
 
 ## 確認コマンド集
@@ -207,7 +207,7 @@ curl -s -H "Authorization: Bearer <your-github-token>" \
 
 この記録が示唆に富むのは、開発者側の返答です。「[マージ](/glossary/マージ/)を実行する前に[マージ](/glossary/マージ/)可否の[確認](/glossary/確認/)をしているはずなのに、その[確認](/glossary/確認/)を通過して、なお実際の[マージ](/glossary/マージ/)で405になるのはなぜか分からない」と書かれています。これは、[確認](/glossary/確認/)してから[マージ](/glossary/マージ/)するという素直な作り方では、この405を無くせないということです。[確認](/glossary/確認/)と[マージ](/glossary/マージ/)の間に他の[マージ](/glossary/マージ/)が割り込む余地は必ず残るためです。つまり原因2への対処は、[確認](/glossary/確認/)の精度を上げることではなく、この文言に対する[リトライ](/glossary/リトライ/)を最初から設計に入れることです。
 
-もう1つ、原因3については、2021年3月30日に [GitHub](/glossary/github/) のコミュニティに投稿された質問があります（[How to deal with late required status checks?](https://github.com/orgs/community/discussions/24695)）。[マージ](/glossary/マージ/)を代行するボットの作者が、必須チェックの報告が遅れて届くために405を受ける問題を挙げ、文言の文字列一致で判定するのは将来変更されうるので不安だとして、安定した識別子を応答に付けてほしいと要望しています。同年10月に投稿者自身が、必須チェックの名前は保護設定の取得で事前に分かる、と結論を書き残しています。本記事の原因3の対処が「文言で判定する」ではなく「事前に必須チェック名を取得する」である理由は、ここにあります。
+もう1つ、原因3については、2021年3月30日に [GitHub](/glossary/github/) のコミュニティに投稿された質問があります（[How to deal with late required status checks?](https://github.com/orgs/community/discussions/24695)）。[マージ](/glossary/マージ/)を代行するボットの作者が、必須[チェック](/glossary/チェック/)の報告が遅れて届くために405を受ける問題を挙げ、文言の文字列一致で判定するのは将来変更されうるので不安だとして、安定した識別子を応答に付けてほしいと要望しています。同年10月に投稿者自身が、必須[チェック](/glossary/チェック/)の名前は保護設定の取得で事前に分かる、と結論を書き残しています。本記事の原因3の対処が「文言で判定する」ではなく「事前に必須[チェック](/glossary/チェック/)名を取得する」である理由は、ここにあります。
 
 405 の応答は、[GitHub](/glossary/github/) が[返す](/glossary/返す/)[エラー](/glossary/エラー/)の中では情報が少ない部類です。errors 配列も、機械が読める識別子もありません。だからこそ、文言で5系統に分け、[リトライ](/glossary/リトライ/)してよい1つとそうでない4つを見分けるところまでを、あらかじめ決めておく価値があります。
 

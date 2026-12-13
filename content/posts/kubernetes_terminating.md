@@ -22,7 +22,7 @@ NAME                   READY   STATUS        RESTARTS   AGE
 app-7d8f767544-pk4ch   1/1     Terminating   0          3d
 ```
 
-削除要求が[API](/glossary/api/) Serverに受理されても、Podはすぐには消えません。[Kubernetes公式のPod終了処理](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination-flow)では、既定で30秒の猶予期間が設けられ、その間に `preStop`、終了シグナル、接続の退避、[コンテナ](/glossary/コンテナ/)停止などが進みます。finalizerがある場合は、そのfinalizerを管理するコントローラーの後処理が終わるまで、[API](/glossary/api/)上の[オブジェクト](/glossary/オブジェクト/)も残ります。
+削除要求が[API](/glossary/api/) Serverに受理されても、Podはすぐには消えません。[Kubernetes公式のPod終了処理](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-termination-flow)では、既定で30秒の猶予期間が設けられ、その間に `preStop`、終了シグナル、[接続](/glossary/接続/)の退避、[コンテナ](/glossary/コンテナ/)停止などが進みます。finalizerがある場合は、そのfinalizerを管理するコントローラーの後処理が終わるまで、[API](/glossary/api/)上の[オブジェクト](/glossary/オブジェクト/)も残ります。
 
 したがって、数十秒の `Terminating` は異常とは限りません。長時間変わらない場合は、次の4つを分けて[確認](/glossary/確認/)します。
 
@@ -39,7 +39,7 @@ kubectl delete pod <Pod名> -n <名前空間> --grace-period=0 --force
 
 この強制削除は、**ノード上の[プロセス](/glossary/プロセス/)を確実に停止してからPodを消す操作ではありません**。[`kubectl delete` の公式リファレンス](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_delete/)は、[API](/glossary/api/) Serverがkubeletによる終了確認を待たず、同じ識別情報を持つ[処理](/glossary/処理/)が別のマシンで動き続け、データの不整合や損失につながる可能性を警告しています。
 
-強制削除は一覧をきれいにする操作ではありません。古い[処理](/glossary/処理/)が停止済み、または二度と共有資源へ接続できないと[確認](/glossary/確認/)した後に限る、最後の手段です。
+強制削除は一覧をきれいにする操作ではありません。古い[処理](/glossary/処理/)が停止済み、または二度と共有資源へ[接続](/glossary/接続/)できないと[確認](/glossary/確認/)した後に限る、最後の手段です。
 
 ## エラーの概要
 
@@ -184,7 +184,7 @@ kubectl get pod <Pod名> -n <名前空間> \
   -o jsonpath='{.metadata.ownerReferences}{"\n"}'
 ```
 
-独自OperatorやCSI関連のfinalizerなら、そのコントローラーのPod、[ログ](/glossary/ログ/)、[権限](/glossary/権限/)、外部[API](/glossary/api/)への接続を調べます。
+独自OperatorやCSI関連のfinalizerなら、そのコントローラーのPod、[ログ](/glossary/ログ/)、[権限](/glossary/権限/)、外部[API](/glossary/api/)への[接続](/glossary/接続/)を調べます。
 
 ```bash
 kubectl get pods -A | grep -i <コントローラー名>

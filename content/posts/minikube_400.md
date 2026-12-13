@@ -14,7 +14,7 @@ lastmod: 2026-06-14
 
 ## エラーの概要
 
-Minikubeクラスターへの[リクエスト](/glossary/リクエスト/)形式が不正な場合に発生する400[エラー](/glossary/エラー/)です。[マニフェスト](/glossary/マニフェスト/)の[YAML](/glossary/yaml/)構文[エラー](/glossary/エラー/)、必須[フィールド](/glossary/フィールド/)の欠落、[API](/glossary/api/)[バージョン](/glossary/バージョン/)の不一致、[リソース](/glossary/リソース/)定義の型違反などが主な原因となります。Minikubeは受け取った[マニフェスト](/glossary/マニフェスト/)を[Kubernetes](/glossary/kubernetes/) [API](/glossary/api/)[サーバー](/glossary/サーバー/)に[送信](/glossary/送信/)する際に検証を行うため、この段階で不正な形式が検出されると即座に400[エラー](/glossary/エラー/)が返されます。
+Minikubeクラスターへの[リクエスト](/glossary/リクエスト/)形式が不正な場合に発生する400[エラー](/glossary/エラー/)です。[マニフェスト](/glossary/マニフェスト/)の[YAML](/glossary/yaml/)構文[エラー](/glossary/エラー/)、必須[フィールド](/glossary/フィールド/)の欠落、[API](/glossary/api/)[バージョン](/glossary/バージョン/)の不一致、[リソース](/glossary/リソース/)定義の型違反などが主な原因となります。Minikubeは受け取った[マニフェスト](/glossary/マニフェスト/)を[Kubernetes](/glossary/kubernetes/) [API](/glossary/api/)[サーバー](/glossary/サーバー/)に[送信](/glossary/送信/)する際に[検証](/glossary/検証/)を行うため、この段階で不正な形式が検出されると即座に400[エラー](/glossary/エラー/)が返されます。
 
 ## 実際のエラーメッセージ例
 
@@ -202,7 +202,7 @@ Minikubeでは、ローカル[開発環境](/glossary/開発環境/)での[Kuber
 
 ## それでも解決しない場合
 
-[マニフェスト](/glossary/マニフェスト/)を[YAML](/glossary/yaml/)検証[ツール](/glossary/ツール/)（オンラインの [YAML](/glossary/yaml/) Lint や `yamllint` [コマンド](/glossary/コマンド/)）で事前チェックを行ってください。構文[エラー](/glossary/エラー/)はここで検出できます。
+[マニフェスト](/glossary/マニフェスト/)を[YAML](/glossary/yaml/)[検証](/glossary/検証/)[ツール](/glossary/ツール/)（オンラインの [YAML](/glossary/yaml/) Lint や `yamllint` [コマンド](/glossary/コマンド/)）で事前[チェック](/glossary/チェック/)を行ってください。構文[エラー](/glossary/エラー/)はここで検出できます。
 
 ```bash
 minikube kubectl -- apply -f deployment.yaml --dry-run=client -o yaml

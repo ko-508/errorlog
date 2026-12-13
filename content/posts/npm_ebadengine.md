@@ -134,7 +134,7 @@ npm install --no-engine-strict
 | `npm error code EBADENGINE` | 要件不一致に加え、`engine-strict`など停止する条件を[確認](/glossary/確認/) |
 | `EBADPLATFORM` | [OS](/glossary/os/)・[CPU](/glossary/cpu/)などの対象環境に関する条件を[確認](/glossary/確認/) |
 | `devEngines` | 開発に使う[環境](/glossary/環境/)を検査する別の[フィールド](/glossary/フィールド/)。`engines`と区別する |
-| `ERESOLVE` | 依存関係の解決ができない問題。Node.jsの版チェックとは区別する |
+| `ERESOLVE` | 依存関係の解決ができない問題。Node.jsの版[チェック](/glossary/チェック/)とは区別する |
 
 `devEngines`は`engines.devEngines`ではなく、`package.json`の別のトップレベル項目です。[公式文書](https://docs.npmjs.com/cli/v11/configuring-npm/package-json/#devengines)では、`engines`とは形式も目的も異なる仕組みとして説明されています。
 

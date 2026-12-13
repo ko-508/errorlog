@@ -71,7 +71,7 @@ curl -X POST "https://api.datadoghq.com/api/v1/dashboard" \
 
 ✅ 修正後の[確認](/glossary/確認/)：
 
-Datadog の Organization Settings → Application Keys で該当[キー](/glossary/キー/)を選択し、必要な[スコープ](/glossary/スコープ/)（例：`dashboards_write`、`monitors_write`）にチェックマークが付いているか[確認](/glossary/確認/)してください。チェックが入っていれば、[スコープ](/glossary/スコープ/)割り当てが成功しています。
+Datadog の Organization Settings → Application Keys で該当[キー](/glossary/キー/)を選択し、必要な[スコープ](/glossary/スコープ/)（例：`dashboards_write`、`monitors_write`）にチェックマークが付いているか[確認](/glossary/確認/)してください。[チェック](/glossary/チェック/)が入っていれば、[スコープ](/glossary/スコープ/)割り当てが成功しています。
 
 ### 原因2：ユーザーロールに対象リソースへのアクセス権限がない
 

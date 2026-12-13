@@ -43,7 +43,7 @@ Please make sure you have the correct access rights
 and the repository exists.
 ```
 
-1行目の `ERROR:` は [GitHub](/glossary/github/) の SSH [サーバー](/glossary/サーバー/)が出したものです。2行目以降は [git](/glossary/git/) の `connect.c` にある `die_initial_contact()` の文言で、相手が[プロトコル](/glossary/プロトコル/)の応答を1つも返さずに接続を閉じると出ます。SSH に [HTTP](/glossary/http/) の[ステータスコード](/glossary/ステータスコード/)はないため、判断材料はこの1行だけです。
+1行目の `ERROR:` は [GitHub](/glossary/github/) の SSH [サーバー](/glossary/サーバー/)が出したものです。2行目以降は [git](/glossary/git/) の `connect.c` にある `die_initial_contact()` の文言で、相手が[プロトコル](/glossary/プロトコル/)の応答を1つも返さずに[接続](/glossary/接続/)を閉じると出ます。SSH に [HTTP](/glossary/http/) の[ステータスコード](/glossary/ステータスコード/)はないため、判断材料はこの1行だけです。
 
 [HTTPS](/glossary/https/) 側は実測で確かめられます。2026年8月7日に探索[エンドポイント](/glossary/エンドポイント/)へ直接送ったところ、存在しない[リポジトリ](/glossary/リポジトリ/)への未[認証](/glossary/認証/)[リクエスト](/glossary/リクエスト/)に返ってきたのは 401 でした。
 

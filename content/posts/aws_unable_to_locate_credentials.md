@@ -158,7 +158,7 @@ Lambdaでは、実行[ロール](/glossary/ロール/)から得た認証情報�
 | `InvalidClientTokenId` | 渡したアクセスキーや[トークン](/glossary/トークン/)の有効性 |
 | `AccessDenied` | 対象操作を許可する[ポリシー](/glossary/ポリシー/) |
 
-アクセスキー[ID](/glossary/id/)が[設定](/glossary/設定/)されていてシークレットアクセスキーが欠けている場合などは、`PartialCredentialsError`になります。取得元への接続が失敗した場合は、その取得元の扱いによって結果が異なり、必ず`CredentialRetrievalError`になるとは限りません。
+アクセスキー[ID](/glossary/id/)が[設定](/glossary/設定/)されていてシークレットアクセスキーが欠けている場合などは、`PartialCredentialsError`になります。取得元への[接続](/glossary/接続/)が失敗した場合は、その取得元の扱いによって結果が異なり、必ず`CredentialRetrievalError`になるとは限りません。
 
 期限切れの場合は[ExpiredTokenの対処法](/posts/aws_expiredtoken/)、権限拒否の場合は[AWSの403エラー](/posts/aws_403/)も[確認](/glossary/確認/)してください。
 

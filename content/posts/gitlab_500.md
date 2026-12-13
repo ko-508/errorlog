@@ -47,7 +47,7 @@ fatal: unable to access 'https://gitlab.example.com/project.git/': The requested
 
 ### 原因1：GitLabインフラの一時的な障害
 
-GitLabのサーバーインフラストラクチャ側で一時的な[障害](/glossary/障害/)が発生している場合、[リクエスト](/glossary/リクエスト/)を[処理](/glossary/処理/)できず500[エラー](/glossary/エラー/)が返却されます。これは[データベース](/glossary/データベース/)接続の喪失、[メモリ](/glossary/メモリ/)不足、ディスク[容量](/glossary/容量/)の枯渇、または主要サービス（Sidekiq、Puma等）のクラッシュなど、複数の要因が考えられます。
+GitLabのサーバーインフラストラクチャ側で一時的な[障害](/glossary/障害/)が発生している場合、[リクエスト](/glossary/リクエスト/)を[処理](/glossary/処理/)できず500[エラー](/glossary/エラー/)が返却されます。これは[データベース](/glossary/データベース/)[接続](/glossary/接続/)の喪失、[メモリ](/glossary/メモリ/)不足、ディスク[容量](/glossary/容量/)の枯渇、または主要サービス（Sidekiq、Puma等）のクラッシュなど、複数の要因が考えられます。
 
 **解決手順：**
 

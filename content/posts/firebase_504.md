@@ -84,7 +84,7 @@ exports.fastFunction = functions.https.onRequest(async (req, res) => {
 
 ### 2. コールドスタート時の初期化処理に時間がかかっている
 
-Cloud Functionsの[関数](/glossary/関数/)が一定期間実行されていない場合、起動時に[メモリ](/glossary/メモリ/)確保や[ライブラリ](/glossary/ライブラリ/)の読み込みが必要になります。大規模な[ライブラリ](/glossary/ライブラリ/)の読み込みや[データベース](/glossary/データベース/)接続の[初期化](/glossary/初期化/)が[コールドスタート](/glossary/コールドスタート/)中に実行されると、[タイムアウト](/glossary/タイムアウト/)に達しやすくなります。
+Cloud Functionsの[関数](/glossary/関数/)が一定期間実行されていない場合、起動時に[メモリ](/glossary/メモリ/)確保や[ライブラリ](/glossary/ライブラリ/)の読み込みが必要になります。大規模な[ライブラリ](/glossary/ライブラリ/)の読み込みや[データベース](/glossary/データベース/)[接続](/glossary/接続/)の[初期化](/glossary/初期化/)が[コールドスタート](/glossary/コールドスタート/)中に実行されると、[タイムアウト](/glossary/タイムアウト/)に達しやすくなります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

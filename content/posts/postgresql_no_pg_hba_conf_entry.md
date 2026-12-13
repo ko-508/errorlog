@@ -24,13 +24,13 @@ FATAL:  no pg_hba.conf entry for host "192.168.1.10", user "app", database "mydb
 
 [エラー](/glossary/エラー/)に表示された接続元IP、利用者名、[データベース](/glossary/データベース/)名、暗号化状態を[確認](/glossary/確認/)し、この4つに合う規則を探してください。規則を追加する場合は、接続元を必要な範囲に絞り、`scram-sha-256`など適切な認証方式を指定します。
 
-[Linux](/glossary/linux/)などでは、[ファイル](/glossary/ファイル/)の保存後に[設定](/glossary/設定/)の再読み込みが必要です。Microsoft [Windows](/glossary/windows/)では、変更内容がその後の新しい接続へ直ちに適用されます。
+[Linux](/glossary/linux/)などでは、[ファイル](/glossary/ファイル/)の保存後に[設定](/glossary/設定/)の再読み込みが必要です。Microsoft [Windows](/glossary/windows/)では、変更内容がその後の新しい[接続](/glossary/接続/)へ直ちに適用されます。
 
 ## no pg_hba.conf entry for hostの意味
 
-`pg_hba.conf`は、PostgreSQLへ接続できる利用者、[データベース](/glossary/データベース/)、接続元、認証方式を定める[ファイル](/glossary/ファイル/)です。HBAはhost-based authenticationの略で、接続元に基づく認証設定を指します。
+`pg_hba.conf`は、PostgreSQLへ[接続](/glossary/接続/)できる利用者、[データベース](/glossary/データベース/)、接続元、認証方式を定める[ファイル](/glossary/ファイル/)です。HBAはhost-based authenticationの略で、接続元に基づく認証設定を指します。
 
-PostgreSQLは、接続種別、接続元アドレス、要求された[データベース](/glossary/データベース/)、利用者名の4つを上から順に照合します。一致する規則が1つもなければ、接続を拒否して`no pg_hba.conf entry for host`を返します。
+PostgreSQLは、接続種別、接続元アドレス、要求された[データベース](/glossary/データベース/)、利用者名の4つを上から順に照合します。一致する規則が1つもなければ、[接続](/glossary/接続/)を拒否して`no pg_hba.conf entry for host`を返します。
 
 この[エラー](/glossary/エラー/)のSQLSTATEは`28000`、条件名は`invalid_authorization_specification`です。[パスワード](/glossary/パスワード/)が違う場合の`28P01`とは別の[エラー](/glossary/エラー/)です。[PostgreSQL公式のエラーコード一覧](https://www.postgresql.org/docs/current/errcodes-appendix.html)で[確認](/glossary/確認/)できます。
 
@@ -47,9 +47,9 @@ no encryption
 
 `host`の値は、PostgreSQLから見た接続元IPです。利用者が想定していたIPではなく、[エラー](/glossary/エラー/)に表示された値を基準にしてください。
 
-`user`と`database`は、接続時に指定されたPostgreSQLの利用者名と[データベース](/glossary/データベース/)名です。似た名前の別環境へ接続していないかも[確認](/glossary/確認/)します。
+`user`と`database`は、接続時に指定されたPostgreSQLの利用者名と[データベース](/glossary/データベース/)名です。似た名前の別環境へ[接続](/glossary/接続/)していないかも[確認](/glossary/確認/)します。
 
-末尾の`no encryption`は[暗号化](/glossary/暗号化/)されていない接続です。[環境](/glossary/環境/)によっては`SSL encryption`または`GSS encryption`と表示されます。これは単なる補足ではなく、`hostssl`などの接続種別と照合する条件です。
+末尾の`no encryption`は[暗号化](/glossary/暗号化/)されていない[接続](/glossary/接続/)です。[環境](/glossary/環境/)によっては`SSL encryption`または`GSS encryption`と表示されます。これは単なる補足ではなく、`hostssl`などの接続種別と照合する条件です。
 
 ## pg_hba.confの場所を確認する
 
@@ -61,7 +61,7 @@ SHOW hba_file;
 
 PostgreSQLは認証設定[ファイル](/glossary/ファイル/)を別の場所へ移せるため、想像した場所の[ファイル](/glossary/ファイル/)を編集すると反映されないことがあります。必ず実際に使用されている[パス](/glossary/パス/)を[確認](/glossary/確認/)してください。
 
-接続できる管理用[セッション](/glossary/セッション/)がない場合は、[サーバー](/glossary/サーバー/)の設定管理、[コンテナ](/glossary/コンテナ/)のマウント[設定](/glossary/設定/)、[クラウドサービス](/glossary/クラウドサービス/)の管理画面などで使用中の認証設定を[確認](/glossary/確認/)します。管理サービスでは`pg_hba.conf`を直接編集できない場合があります。
+[接続](/glossary/接続/)できる管理用[セッション](/glossary/セッション/)がない場合は、[サーバー](/glossary/サーバー/)の設定管理、[コンテナ](/glossary/コンテナ/)のマウント[設定](/glossary/設定/)、[クラウドサービス](/glossary/クラウドサービス/)の管理画面などで使用中の認証設定を[確認](/glossary/確認/)します。管理サービスでは`pg_hba.conf`を直接編集できない場合があります。
 
 ## 読み込める規則と書式エラーを調べる
 
@@ -88,7 +88,7 @@ ORDER BY file_name, line_number;
 
 ## 接続元IPの範囲を合わせる
 
-接続元IPが規則の範囲外なら、その接続に一致する行は見つかりません。たとえば、次の規則は`192.168.1.0`から`192.168.1.255`までのIPv4アドレスを対象にします。
+接続元IPが規則の範囲外なら、その[接続](/glossary/接続/)に一致する行は見つかりません。たとえば、次の規則は`192.168.1.0`から`192.168.1.255`までのIPv4アドレスを対象にします。
 
 ```text
 host    mydb    app    192.168.1.0/24    scram-sha-256
@@ -100,17 +100,17 @@ host    mydb    app    192.168.1.0/24    scram-sha-256
 host    mydb    app    192.168.1.10/32    scram-sha-256
 ```
 
-IPv4形式の規則はIPv4接続だけに一致し、IPv6形式の規則はIPv6接続だけに一致します。`127.0.0.1/32`と`::1/128`は別の規則です。公式文書でも、IPv4とIPv6の規則は互いの接続に一致しないと説明されています。
+IPv4形式の規則はIPv4[接続](/glossary/接続/)だけに一致し、IPv6形式の規則はIPv6[接続](/glossary/接続/)だけに一致します。`127.0.0.1/32`と`::1/128`は別の規則です。公式文書でも、IPv4とIPv6の規則は互いの[接続](/glossary/接続/)に一致しないと説明されています。
 
-接続を許可する範囲は、実際に必要なIPまたは[ネットワーク](/glossary/ネットワーク/)へ絞ってください。原因確認のために`0.0.0.0/0`へ広げたまま運用すると、すべてのIPv4アドレスが対象になります。
+[接続](/glossary/接続/)を許可する範囲は、実際に必要なIPまたは[ネットワーク](/glossary/ネットワーク/)へ絞ってください。原因確認のために`0.0.0.0/0`へ広げたまま運用すると、すべてのIPv4アドレスが対象になります。
 
 ## hostとhostsslを使い分ける
 
 `pg_hba.conf`の先頭列は接続種別です。
 
-`host`はTCP/IP接続に一致し、[SSL](/glossary/ssl/)の有無を問いません。`hostssl`は[SSL](/glossary/ssl/)で[暗号化](/glossary/暗号化/)されたTCP/IP接続だけに一致します。`hostnossl`は[SSL](/glossary/ssl/)を使わないTCP/IP接続だけが対象です。
+`host`はTCP/IP[接続](/glossary/接続/)に一致し、[SSL](/glossary/ssl/)の有無を問いません。`hostssl`は[SSL](/glossary/ssl/)で[暗号化](/glossary/暗号化/)されたTCP/IP[接続](/glossary/接続/)だけに一致します。`hostnossl`は[SSL](/glossary/ssl/)を使わないTCP/IP[接続](/glossary/接続/)だけが対象です。
 
-たとえば、[設定](/glossary/設定/)が次の行だけなら、末尾が`no encryption`の接続には一致しません。
+たとえば、[設定](/glossary/設定/)が次の行だけなら、末尾が`no encryption`の[接続](/glossary/接続/)には一致しません。
 
 ```text
 hostssl    mydb    app    192.168.1.0/24    scram-sha-256
@@ -122,13 +122,13 @@ hostssl    mydb    app    192.168.1.0/24    scram-sha-256
 postgresql://app@example.com/mydb?sslmode=require
 ```
 
-[暗号化](/glossary/暗号化/)なしの接続も意図的に許可する場合は、接続元を狭く限定したうえで`host`または`hostnossl`を使います。ただし、`scram-sha-256`は[パスワード](/glossary/パスワード/)[認証](/glossary/認証/)の方式であり、通信全体を[暗号化](/glossary/暗号化/)する[設定](/glossary/設定/)ではありません。
+[暗号化](/glossary/暗号化/)なしの[接続](/glossary/接続/)も意図的に許可する場合は、接続元を狭く限定したうえで`host`または`hostnossl`を使います。ただし、`scram-sha-256`は[パスワード](/glossary/パスワード/)[認証](/glossary/認証/)の方式であり、通信全体を[暗号化](/glossary/暗号化/)する[設定](/glossary/設定/)ではありません。
 
 接続種別の[仕様](/glossary/仕様/)は[PostgreSQL公式のpg_hba.conf文書](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)に記載されています。
 
 ## データベース名と利用者名を合わせる
 
-次の規則は、`mydb`へ`app`として接続するときだけ一致します。
+次の規則は、`mydb`へ`app`として[接続](/glossary/接続/)するときだけ一致します。
 
 ```text
 host    mydb    app    192.168.1.0/24    scram-sha-256
@@ -147,7 +147,7 @@ host    mydb    app    192.168.1.10/32    reject
 host    mydb    app    192.168.1.0/24     scram-sha-256
 ```
 
-この例では、`192.168.1.10`からの接続は1行目で明示的に拒否されます。2行目の範囲にも含まれますが、後続の規則へ進みません。
+この例では、`192.168.1.10`からの[接続](/glossary/接続/)は1行目で明示的に拒否されます。2行目の範囲にも含まれますが、後続の規則へ進みません。
 
 明示的な`reject`に一致した場合は、次のように文言が変わります。
 
@@ -173,7 +173,7 @@ pg_ctl reload -D /var/lib/postgresql/data
 
 実際のデータディレクトリやサービスの管理方法は[環境](/glossary/環境/)によって異なります。[コンテナ](/glossary/コンテナ/)や[クラウドサービス](/glossary/クラウドサービス/)では、提供されている再読み込み方法を使ってください。
 
-Microsoft [Windows](/glossary/windows/)では例外として、[ファイル](/glossary/ファイル/)変更後の新しい接続へ直ちに適用されます。この違いは[PostgreSQL公式文書](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)に明記されています。
+Microsoft [Windows](/glossary/windows/)では例外として、[ファイル](/glossary/ファイル/)変更後の新しい[接続](/glossary/接続/)へ直ちに適用されます。この違いは[PostgreSQL公式文書](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html)に明記されています。
 
 ## trustや全アドレス許可を避ける
 
@@ -183,15 +183,15 @@ Microsoft [Windows](/glossary/windows/)では例外として、[ファイル](/g
 host    all    all    0.0.0.0/0    trust
 ```
 
-`0.0.0.0/0`はすべてのIPv4アドレスに一致します。さらに`trust`は、接続できる相手を[パスワード](/glossary/パスワード/)などで[認証](/glossary/認証/)せず、指定されたPostgreSQL利用者として[ログイン](/glossary/ログイン/)させます。
+`0.0.0.0/0`はすべてのIPv4アドレスに一致します。さらに`trust`は、[接続](/glossary/接続/)できる相手を[パスワード](/glossary/パスワード/)などで[認証](/glossary/認証/)せず、指定されたPostgreSQL利用者として[ログイン](/glossary/ログイン/)させます。
 
-接続を許可する場合は、[データベース](/glossary/データベース/)、利用者、接続元を必要な範囲に限定し、`scram-sha-256`などの認証方式を使ってください。外部[ネットワーク](/glossary/ネットワーク/)を通る場合は、`hostssl`で[暗号化](/glossary/暗号化/)も要求します。
+[接続](/glossary/接続/)を許可する場合は、[データベース](/glossary/データベース/)、利用者、接続元を必要な範囲に限定し、`scram-sha-256`などの認証方式を使ってください。外部[ネットワーク](/glossary/ネットワーク/)を通る場合は、`hostssl`で[暗号化](/glossary/暗号化/)も要求します。
 
 ## 近い接続エラーとの違い
 
-`could not connect to server: Connection refused`は、PostgreSQLの待ち受け先まで接続できていない状態です。[サーバー](/glossary/サーバー/)停止、[ポート](/glossary/ポート/)、`listen_addresses`、通信経路などを調べます。
+`could not connect to server: Connection refused`は、PostgreSQLの待ち受け先まで[接続](/glossary/接続/)できていない状態です。[サーバー](/glossary/サーバー/)停止、[ポート](/glossary/ポート/)、`listen_addresses`、通信経路などを調べます。
 
-`no pg_hba.conf entry for host`は、PostgreSQLまで到達したうえで、接続を許可する規則が見つからなかった状態です。
+`no pg_hba.conf entry for host`は、PostgreSQLまで到達したうえで、[接続](/glossary/接続/)を許可する規則が見つからなかった状態です。
 
 `password authentication failed for user`は、一致する規則が見つかり、その規則が指定した[認証](/glossary/認証/)に失敗した状態です。利用者名、[パスワード](/glossary/パスワード/)、[保存](/glossary/保存/)されている認証情報を[確認](/glossary/確認/)してください。
 
@@ -201,6 +201,6 @@ host    all    all    0.0.0.0/0    trust
 
 接続種別、接続元、[データベース](/glossary/データベース/)、利用者の4つに一致する規則を、必要な範囲だけ許可する形で追加または[修正](/glossary/修正/)します。規則の順序と[SSL](/glossary/ssl/)条件も[確認](/glossary/確認/)してください。
 
-[Linux](/glossary/linux/)などでは最後に[設定](/glossary/設定/)を再読み込みします。広すぎる接続元や`trust`を一時的な回避策として使わず、必要な接続だけを許可することが重要です。
+[Linux](/glossary/linux/)などでは最後に[設定](/glossary/設定/)を再読み込みします。広すぎる接続元や`trust`を一時的な回避策として使わず、必要な[接続](/glossary/接続/)だけを許可することが重要です。
 
 免責事項：本記事の内容は一般的なPostgreSQL[環境](/glossary/環境/)を前提としています。[本番環境](/glossary/本番環境/)で`pg_hba.conf`を変更する前に、現在の[設定](/glossary/設定/)を[保存](/glossary/保存/)し、管理用接続を維持した状態で書式、適用範囲、[暗号化](/glossary/暗号化/)、認証方式を[確認](/glossary/確認/)してください。

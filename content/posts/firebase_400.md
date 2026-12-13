@@ -274,7 +274,7 @@ db = firestore.client()
    - Firebase Console → [プロジェクト](/glossary/プロジェクト/)[設定](/glossary/設定/) → [API](/glossary/api/) [キー](/glossary/キー/)
    - 該当する[キー](/glossary/キー/)が有効化されているか、制限が適切に[設定](/glossary/設定/)されているかを[確認](/glossary/確認/)してください。
 
-3. **ローカルでの[リクエスト](/glossary/リクエスト/)検証**：`curl` [コマンド](/glossary/コマンド/)や Postman を使用して[リクエスト](/glossary/リクエスト/)を再現し、[JSON](/glossary/json/) の妥当性を[確認](/glossary/確認/)してください。
+3. **ローカルでの[リクエスト](/glossary/リクエスト/)[検証](/glossary/検証/)**：`curl` [コマンド](/glossary/コマンド/)や Postman を使用して[リクエスト](/glossary/リクエスト/)を再現し、[JSON](/glossary/json/) の妥当性を[確認](/glossary/確認/)してください。
 
 4. **Firebase ルール（Security Rules）を[確認](/glossary/確認/)**：Firestore/Realtime Database のセキュリティルールが正しく[設定](/glossary/設定/)されているか[確認](/glossary/確認/)してください。ルール違反は 401/403 [エラー](/glossary/エラー/)ですが、ルール構文[エラー](/glossary/エラー/)が 400 を返すことがあります。
 

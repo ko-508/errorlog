@@ -83,7 +83,7 @@ Postmanで[修正](/glossary/修正/)するには、Bodyタブを開き、以下
 
 1. Body内の「Code beautifier」または「format」[ボタン](/glossary/ボタン/)を[クリック](/glossary/クリック/)して[JSON](/glossary/json/)形式を自動整形する
 2. 右側に表示される「Error」メッセージを[確認](/glossary/確認/)する
-3. [API](/glossary/api/)[ドキュメント](/glossary/ドキュメント/)で必須[フィールド](/glossary/フィールド/)を[確認](/glossary/確認/)し、すべて揃っているか検証する
+3. [API](/glossary/api/)[ドキュメント](/glossary/ドキュメント/)で必須[フィールド](/glossary/フィールド/)を[確認](/glossary/確認/)し、すべて揃っているか[検証](/glossary/検証/)する
 
 ### 原因2：Content-Typeヘッダーがボディのデータフォーマットと一致していない
 
@@ -165,7 +165,7 @@ View [メニュー](/glossary/メニュー/) → Show Postman Console を選択�
 
 Postmanで[環境変数](/glossary/環境変数/)やコレクション[変数](/glossary/変数/)を使用している場合、[変数](/glossary/変数/)の値が意図しない形式で解決されていないか[確認](/glossary/確認/)が必要です。例えば、{{api_key}} という[変数](/glossary/変数/)が空文字列に解決された場合、[ヘッダー](/glossary/ヘッダー/)が不完全になり400[エラー](/glossary/エラー/)が発生する可能性があります。左上の「Environments」セクションで変数値を[確認](/glossary/確認/)してください。
 
-**Pre-request Scriptでの自動生成値の検証**
+**Pre-request Scriptでの自動生成値の[検証](/glossary/検証/)**
 
 Pre-request Scriptで動的にボディや[ヘッダー](/glossary/ヘッダー/)を生成している場合、その[スクリプト](/glossary/スクリプト/)が正確な[JSON](/glossary/json/)や[ヘッダー](/glossary/ヘッダー/)値を生成しているか[確認](/glossary/確認/)してください。JavaScriptの文法[エラー](/glossary/エラー/)があれば、生成される値が不正となり400[エラー](/glossary/エラー/)の原因になります。
 
@@ -181,7 +181,7 @@ Postman Consoleを開き、以下の情報を[確認](/glossary/確認/)しま�
 リクエストURL、メソッド、すべてのヘッダー、ボディの完全な内容、サーバーから返されたレスポンスボディの全文を記録してください。
 ```
 
-**cURL[コマンド](/glossary/コマンド/)での検証**
+**cURL[コマンド](/glossary/コマンド/)での[検証](/glossary/検証/)**
 
 Postmanの[リクエスト](/glossary/リクエスト/)右側にある「</> Code」[ボタン](/glossary/ボタン/)を[クリック](/glossary/クリック/)し、cURL[コマンド](/glossary/コマンド/)をコピーして[ターミナル](/glossary/ターミナル/)で実行してみてください。もし同じ[エラー](/glossary/エラー/)がcURLでも発生すれば、Postmanではなく[リクエスト](/glossary/リクエスト/)自体が不正です。反対に、cURLでは成功する場合、Postman固有の[設定](/glossary/設定/)に問題がある可能性があります。
 

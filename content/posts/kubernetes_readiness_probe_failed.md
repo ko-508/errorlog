@@ -230,11 +230,11 @@ readinessProbe:
     port: http
 ```
 
-[HTTP](/glossary/http/) 404ならportへの接続は成功しています。`/readyz` のpath、base path、[アプリ](/glossary/アプリ/)のroute[登録](/glossary/登録/)を[確認](/glossary/確認/)します。[HTTP](/glossary/http/) 401または403なら、[認証](/glossary/認証/)が必要なendpointをprobeしていないか[確認](/glossary/確認/)します。
+[HTTP](/glossary/http/) 404ならportへの[接続](/glossary/接続/)は成功しています。`/readyz` のpath、base path、[アプリ](/glossary/アプリ/)のroute[登録](/glossary/登録/)を[確認](/glossary/確認/)します。[HTTP](/glossary/http/) 401または403なら、[認証](/glossary/認証/)が必要なendpointをprobeしていないか[確認](/glossary/確認/)します。
 
 ### 原因2：アプリがlocalhostだけで待ち受けている
 
-[HTTP](/glossary/http/)とTCPのprobeは、Node側のkubeletからPod IPへ接続します。[コンテナ](/glossary/コンテナ/)内の次の接続だけで成功しても不十分です。
+[HTTP](/glossary/http/)とTCPのprobeは、Node側のkubeletからPod IPへ[接続](/glossary/接続/)します。[コンテナ](/glossary/コンテナ/)内の次の[接続](/glossary/接続/)だけで成功しても不十分です。
 
 ```bash
 curl http://127.0.0.1:8080/readyz
@@ -253,7 +253,7 @@ kubectl exec -n <名前空間> <Pod名> -c <コンテナ名> -- \
 0.0.0.0:8080
 ```
 
-実際の利用者がPod network経由で接続する[アプリ](/glossary/アプリ/)なら、readinessも同じ到達性を[確認](/glossary/確認/)する必要があります。
+実際の利用者がPod network経由で[接続](/glossary/接続/)する[アプリ](/glossary/アプリ/)なら、readinessも同じ到達性を[確認](/glossary/確認/)する必要があります。
 
 ### 原因3：起動処理が終わる前にreadinessを確認している
 

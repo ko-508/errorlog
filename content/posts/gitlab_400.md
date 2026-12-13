@@ -159,7 +159,7 @@ print(response.json())
 
 ## ツール固有の注意点
 
-**GitLab CI Lint を活用した検証：**
+**GitLab CI Lint を活用した[検証](/glossary/検証/)：**
 
 `.gitlab-ci.yml` の構文[エラー](/glossary/エラー/)は、GitLab の公式 CI Lint [ツール](/glossary/ツール/)（`Settings` → `CI/CD` → `CI Lint`）を使用すると、[エラー](/glossary/エラー/)行と理由を詳細に[確認](/glossary/確認/)できます。ローカルでパイプラインを[テスト](/glossary/テスト/)したい場合は、GitLab Runner に `--debug` フラグを付けて実行すると、詳細な[デバッグ](/glossary/デバッグ/)（問題調査）情報が出力されます。
 

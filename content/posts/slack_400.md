@@ -180,7 +180,7 @@ Incoming [Webhook](/glossary/webhook/)を使用する場合、[ペイロード](
 
 ### リクエスト署名の検証（ボット受信側）
 
-Slackからの[リクエスト](/glossary/リクエスト/)がボット側に到達する際、署名検証が必要です。署名が無効な場合、ボットが400を返すことがあります。リクエストヘッダの「X-Slack-Request-Timestamp」と「X-Slack-Signature」を正確に検証してください。
+Slackからの[リクエスト](/glossary/リクエスト/)がボット側に到達する際、署名検証が必要です。署名が無効な場合、ボットが400を返すことがあります。リクエストヘッダの「X-Slack-Request-Timestamp」と「X-Slack-Signature」を正確に[検証](/glossary/検証/)してください。
 
 ## それでも解決しない場合
 

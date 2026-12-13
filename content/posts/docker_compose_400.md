@@ -13,7 +13,7 @@ related_services: ["Docker", "yamllint", "YAML"]
 
 ## エラーの概要
 
-[Docker](/glossary/docker/) Composeで400[エラー](/glossary/エラー/)が発生する場合、`compose.yml`（または`docker-compose.yml`）の[設定](/glossary/設定/)に問題があるか、[コマンド](/glossary/コマンド/)のオプション指定が誤っている可能性があります。この[エラー](/glossary/エラー/)はCompose自体が[設定ファイル](/glossary/設定ファイル/)を正しくパースできないことを示しており、[設定ファイル](/glossary/設定ファイル/)の検証と[コマンド](/glossary/コマンド/)構文の[確認](/glossary/確認/)により、ほぼすべてのケースで解決します。
+[Docker](/glossary/docker/) Composeで400[エラー](/glossary/エラー/)が発生する場合、`compose.yml`（または`docker-compose.yml`）の[設定](/glossary/設定/)に問題があるか、[コマンド](/glossary/コマンド/)のオプション指定が誤っている可能性があります。この[エラー](/glossary/エラー/)はCompose自体が[設定ファイル](/glossary/設定ファイル/)を正しくパースできないことを示しており、[設定ファイル](/glossary/設定ファイル/)の[検証](/glossary/検証/)と[コマンド](/glossary/コマンド/)構文の[確認](/glossary/確認/)により、ほぼすべてのケースで解決します。
 
 ## 実際のエラーメッセージ例
 
@@ -168,7 +168,7 @@ networks:
 
 ## Docker Compose固有の注意点
 
-**compose.yml検証[コマンド](/glossary/コマンド/)：** `docker compose config` [コマンド](/glossary/コマンド/)を実行することで、[ファイル](/glossary/ファイル/)の妥当性を即座に[確認](/glossary/確認/)できます。この[コマンド](/glossary/コマンド/)は[ファイル](/glossary/ファイル/)をパースして規範化された出力を表示するため、構文[エラー](/glossary/エラー/)を素早く発見できます。
+**compose.yml[検証](/glossary/検証/)[コマンド](/glossary/コマンド/)：** `docker compose config` [コマンド](/glossary/コマンド/)を実行することで、[ファイル](/glossary/ファイル/)の妥当性を即座に[確認](/glossary/確認/)できます。この[コマンド](/glossary/コマンド/)は[ファイル](/glossary/ファイル/)をパースして規範化された出力を表示するため、構文[エラー](/glossary/エラー/)を素早く発見できます。
 
 ```bash
 docker compose -f compose.yml config
@@ -192,7 +192,7 @@ docker compose --env-file .env up
 docker compose --verbose up 2>&1 | head -50
 ```
 
-**[YAML](/glossary/yaml/)検証[ツール](/glossary/ツール/)：** [yamllint](https://github.com/adrienverge/yamllint) などのオンライン[YAML](/glossary/yaml/)検証[ツール](/glossary/ツール/)やコマンドラインツールを使用して、[ファイル](/glossary/ファイル/)の構文をスタンドアロンで検証することも有効です。
+**[YAML](/glossary/yaml/)[検証](/glossary/検証/)[ツール](/glossary/ツール/)：** [yamllint](https://github.com/adrienverge/yamllint) などのオンライン[YAML](/glossary/yaml/)[検証](/glossary/検証/)[ツール](/glossary/ツール/)やコマンドラインツールを使用して、[ファイル](/glossary/ファイル/)の構文をスタンドアロンで[検証](/glossary/検証/)することも有効です。
 
 ```bash
 yamllint compose.yml

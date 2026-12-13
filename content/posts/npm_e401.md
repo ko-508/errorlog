@@ -29,7 +29,7 @@ npm error Unable to authenticate, your authentication token seems to be invalid.
 
 ## npm E401の意味
 
-E401は、接続した[レジストリ](/glossary/レジストリ/)が認証情報を受け付けなかったときに表示されます。[レジストリ](/glossary/レジストリ/)とは、npm[パッケージ](/glossary/パッケージ/)を取得または公開する[サーバー](/glossary/サーバー/)です。
+E401は、[接続](/glossary/接続/)した[レジストリ](/glossary/レジストリ/)が認証情報を受け付けなかったときに表示されます。[レジストリ](/glossary/レジストリ/)とは、npm[パッケージ](/glossary/パッケージ/)を取得または公開する[サーバー](/glossary/サーバー/)です。
 
 表示は1種類ではありません。代表的には、[トークン](/glossary/トークン/)が無効であるという案内、[パスワード](/glossary/パスワード/)が未設定または誤っているという案内、[二段階認証](/glossary/二段階認証/)を求める案内があります。社内[レジストリ](/glossary/レジストリ/)などでは、[レジストリ](/glossary/レジストリ/)側が返した独自の文が表示される場合もあります。
 
@@ -167,7 +167,7 @@ npm whoami
 npm whoami --registry=https://npm.pkg.github.com
 ```
 
-[npm whoamiの公式文書](https://docs.npmjs.com/cli/v11/commands/npm-whoami/)によると、[トークン](/glossary/トークン/)[認証](/glossary/認証/)に[対応](/glossary/対応/)する[レジストリ](/glossary/レジストリ/)では、npmが`/-/whoami`へ接続し、その[トークン](/glossary/トークン/)に[対応](/glossary/対応/)する利用者名を表示します。ただし、[レジストリ](/glossary/レジストリ/)がこの確認方法に[対応](/glossary/対応/)していない場合もあります。
+[npm whoamiの公式文書](https://docs.npmjs.com/cli/v11/commands/npm-whoami/)によると、[トークン](/glossary/トークン/)[認証](/glossary/認証/)に[対応](/glossary/対応/)する[レジストリ](/glossary/レジストリ/)では、npmが`/-/whoami`へ[接続](/glossary/接続/)し、その[トークン](/glossary/トークン/)に[対応](/glossary/対応/)する利用者名を表示します。ただし、[レジストリ](/glossary/レジストリ/)がこの確認方法に[対応](/glossary/対応/)していない場合もあります。
 
 また、OIDCによるtrusted publishingの[認証](/glossary/認証/)は公開処理の実行時に行われるため、`npm whoami`では[確認](/glossary/確認/)できません。`npm whoami`が失敗したことだけを理由に、trusted publishingの設定不良とは判断できません。
 

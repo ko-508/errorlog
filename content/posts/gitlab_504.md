@@ -29,7 +29,7 @@ error: RPC failed; HTTP 504 curl 22 The requested URL returned error: 504
 fatal: expected 'packfile'
 ```
 
-Geo は、GitLab のデータを複数の拠点に複製する機能です。この例では、手前の負荷分散装置や中継[サーバー](/glossary/サーバー/)が接続を終了する状況が説明されています。`packfile` は [Git](/glossary/git/) が転送するデータをまとめたものです。
+Geo は、GitLab のデータを複数の拠点に複製する機能です。この例では、手前の負荷分散装置や中継[サーバー](/glossary/サーバー/)が[接続](/glossary/接続/)を終了する状況が説明されています。`packfile` は [Git](/glossary/git/) が転送するデータをまとめたものです。
 
 [API](/glossary/api/) や Web 画面では表示が異なる場合があります。504 という番号や画面の見た目だけでは、どこが時間切れになったかは確定できません。
 
@@ -49,9 +49,9 @@ Self-Managed の管理者は、同じ時刻の負荷分散装置、中継[サー
 
 ### 大きな clone の途中で負荷分散装置が時間切れになる
 
-GitLab の Geo の資料は、Gitaly が転送用の packfile を準備している間にデータが流れず、手前の負荷分散装置が接続を終了する例を挙げています。Gitaly は [Git](/glossary/git/) [リポジトリ](/glossary/リポジトリ/)へのアクセスを扱う部品です。
+GitLab の Geo の資料は、Gitaly が転送用の packfile を準備している間にデータが流れず、手前の負荷分散装置が[接続](/glossary/接続/)を終了する例を挙げています。Gitaly は [Git](/glossary/git/) [リポジトリ](/glossary/リポジトリ/)へのアクセスを扱う部品です。
 
-[AWS](/glossary/aws/) の Application Load Balancer（ALB）では、データの送受信がない接続を閉じる待ち時間が、既定で60秒です。[AWS の公式資料](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout)でも、この値と変更方法を[確認](/glossary/確認/)できます。
+[AWS](/glossary/aws/) の Application Load Balancer（ALB）では、データの送受信がない[接続](/glossary/接続/)を閉じる待ち時間が、既定で60秒です。[AWS の公式資料](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html#connection-idle-timeout)でも、この値と変更方法を[確認](/glossary/確認/)できます。
 
 管理者は、負荷分散装置の[ログ](/glossary/ログ/)に時間切れが記録されているか、現在の待ち時間が[処理](/glossary/処理/)に見合っているかを[確認](/glossary/確認/)します。ALB なら対象の負荷分散装置の[属性](/glossary/属性/)にある `Connection idle timeout` を見直します。これは要求全体の実行時間ではなく、データが流れない時間の制限です。
 
@@ -65,7 +65,7 @@ GitLab の Geo の資料は、Gitaly が転送用の packfile を準備してい
 
 ### 依存関係プロキシの取得先が時間切れになる
 
-依存関係[プロキシ](/glossary/プロキシ/)は、外部の配布元から取得したデータを中継する機能です。[確認した Workhorse の実装](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/dependencyproxy/dependencyproxy.go)では、取得先への接続と応答[ヘッダー](/glossary/ヘッダー/)を待つ時間に、それぞれ10秒の値を使い、取得時の時間切れを 504 にする経路があります。
+依存関係[プロキシ](/glossary/プロキシ/)は、外部の配布元から取得したデータを中継する機能です。[確認した Workhorse の実装](https://github.com/gitlabhq/gitlabhq/blob/master/workhorse/internal/dependencyproxy/dependencyproxy.go)では、取得先への[接続](/glossary/接続/)と応答[ヘッダー](/glossary/ヘッダー/)を待つ時間に、それぞれ10秒の値を使い、取得時の時間切れを 504 にする経路があります。
 
 この経路で失敗している場合は、外部の取得先の応答や GitLab からの通信経路を[確認](/glossary/確認/)します。この10秒は[ダウンロード](/glossary/ダウンロード/)全体の制限とは異なります。また、利用中の GitLab の版によって実装が異なる可能性があるため、変更する[設定](/glossary/設定/)は実際の版と[ログ](/glossary/ログ/)を基に[確認](/glossary/確認/)してください。
 

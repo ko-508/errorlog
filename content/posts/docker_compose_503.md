@@ -249,7 +249,7 @@ docker compose exec app curl -v http://postgres:5432
 docker compose exec postgres netstat -tlnp
 ```
 
-**[設定ファイル](/glossary/設定ファイル/)の検証**：
+**[設定ファイル](/glossary/設定ファイル/)の[検証](/glossary/検証/)**：
 
 ```bash
 # compose.ymlの構文エラーを確認

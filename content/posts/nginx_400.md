@@ -36,7 +36,7 @@ Nginx の[アクセスログ](/glossary/アクセスログ/)に記録される 4
 ### 原因1：リクエストヘッダーサイズの超過
 
 **なぜ発生するか**  
-Nginx は `large_client_header_buffers` で[設定](/glossary/設定/)されたサイズ制限を超える[ヘッダー](/glossary/ヘッダー/)を受け取ると、400 [エラー](/glossary/エラー/)を返します。これは[メモリ](/glossary/メモリ/)消費やバッファオーバーフロー攻撃を防ぐための保護機構です。特に Cookie やカスタムヘッダーが多い場合に発生しやすくなります。
+Nginx は `large_client_header_buffers` で[設定](/glossary/設定/)されたサイズ制限を超える[ヘッダー](/glossary/ヘッダー/)を受け取ると、400 [エラー](/glossary/エラー/)を返します。これは[メモリ](/glossary/メモリ/)消費やバッファオーバーフロー攻撃を防ぐための保護機構です。特に [Cookie](/glossary/cookie/) やカスタムヘッダーが多い場合に発生しやすくなります。
 
 **Before（[デフォルト設定](/glossary/デフォルト設定/)での問題）**
 ```nginx
@@ -108,7 +108,7 @@ fetch(url)
 ### 原因3：HTTP と HTTPS の混在やプロトコル版の不一致
 
 **なぜ発生するか**  
-[HTTPS](/glossary/https/) [エンドポイント](/glossary/エンドポイント/)宛に [HTTP](/glossary/http/) で[送信](/glossary/送信/)された[リクエスト](/glossary/リクエスト/)、または [HTTP](/glossary/http/)/1.0 での不正な[リクエスト](/glossary/リクエスト/)形式が、Nginx の `http_version` チェックで拒否されます。特にリバースプロキシ[環境](/glossary/環境/)や[ロードバランサー](/glossary/ロードバランサー/)の背後で発生しやすくなります。
+[HTTPS](/glossary/https/) [エンドポイント](/glossary/エンドポイント/)宛に [HTTP](/glossary/http/) で[送信](/glossary/送信/)された[リクエスト](/glossary/リクエスト/)、または [HTTP](/glossary/http/)/1.0 での不正な[リクエスト](/glossary/リクエスト/)形式が、Nginx の `http_version` [チェック](/glossary/チェック/)で拒否されます。特にリバースプロキシ[環境](/glossary/環境/)や[ロードバランサー](/glossary/ロードバランサー/)の背後で発生しやすくなります。
 
 **Before（[プロトコル](/glossary/プロトコル/)不一致）**
 ```nginx
@@ -151,7 +151,7 @@ server {
 
 ### location ブロック内での URI 検証
 
-Nginx の `if` ディレクティブで URI [パターン](/glossary/パターン/)をチェックし、不正な[リクエスト](/glossary/リクエスト/)を事前に遮断できます。
+Nginx の `if` ディレクティブで URI [パターン](/glossary/パターン/)を[チェック](/glossary/チェック/)し、不正な[リクエスト](/glossary/リクエスト/)を事前に遮断できます。
 
 ```nginx
 server {

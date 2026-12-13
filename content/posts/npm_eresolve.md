@@ -52,7 +52,7 @@ peer host-lib@"^1.0.0" from plugin-lib@1.0.0
 
 [ログ](/glossary/ログ/)にレポートの[パス](/glossary/パス/)が表示されたら、その[ファイル](/glossary/ファイル/)も読む。保存先はnpmの版や[設定](/glossary/設定/)で変わるため、`~/.npm/eresolve-report.txt`に固定しない。
 
-[npm/cli Issue #6476](https://github.com/npm/cli/issues/6476)には、npm 9.5.1・Node.js 18.16.0での実例がある。rootがcommonを1.0.6に固定する一方、解決されたdecoratorsがcommonの1.0.8以上を要求していた。投稿者がcoreを1.0.6へ固定していても、そのpeer範囲から別[パッケージ](/glossary/パッケージ/)の1.0.8が選ばれていた。これは過去の報告であり、現在のnpm全般に同じ不具合があると示すものではない。
+[npm/cli Issue #6476](https://github.com/npm/cli/issues/6476)には、npm 9.5.1・Node.js 18.16.0での実例がある。rootがcommonを1.0.6に固定する一方、解決されたdecoratorsがcommonの1.0.8以上を要求していた。投稿者がcoreを1.0.6へ固定していても、そのpeer範囲から別[パッケージ](/glossary/パッケージ/)の1.0.8が選ばれていた。これは過去の報告であり、現在のnpm全般に同じ[不具合](/glossary/不具合/)があると示すものではない。
 
 ## npmの版と設定を確認する
 
@@ -101,7 +101,7 @@ lockfile[削除](/glossary/削除/)や[キャッシュ](/glossary/キャッシ�
 npm install --legacy-peer-deps
 ```
 
-[npm公式の設定説明](https://docs.npmjs.com/cli/v11/using-npm/config#legacy-peer-deps)は、この[設定](/glossary/設定/)を推奨していない。peerを無視して入った組合せは、実際に利用する機能で検証する。
+[npm公式の設定説明](https://docs.npmjs.com/cli/v11/using-npm/config#legacy-peer-deps)は、この[設定](/glossary/設定/)を推奨していない。peerを無視して入った組合せは、実際に利用する機能で[検証](/glossary/検証/)する。
 
 `.npmrc`に常設すると以後の操作にも効く。共有する場合は、その理由と解除する条件を[プロジェクト](/glossary/プロジェクト/)で管理する。`--force`も同等の代替として気軽に追加しない。
 

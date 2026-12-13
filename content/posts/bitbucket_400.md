@@ -150,7 +150,7 @@ curl -v -X POST https://api.bitbucket.org/2.0/repositories/<workspace>/<repo>/is
 
 レスポンスボディの `errors` または `message` [フィールド](/glossary/フィールド/)に問題の詳細が記載されます。
 
-オンラインの [YAML](/glossary/yaml/) バリデーターを使用して、bitbucket-pipelines.yml の構文を独立して検証することもできます（例：https://www.yamllint.com）。
+オンラインの [YAML](/glossary/yaml/) バリデーターを使用して、bitbucket-pipelines.yml の構文を独立して[検証](/glossary/検証/)することもできます（例：https://www.yamllint.com）。
 
 最後に、[Bitbucket Cloud REST API ドキュメント](https://developer.atlassian.com/cloud/bitbucket/rest/)で対象の[エンドポイント](/glossary/エンドポイント/)の必須[パラメータ](/glossary/パラメータ/)と形式を[確認](/glossary/確認/)し、[Bitbucket Pipelines YAML リファレンス](https://support.atlassian.com/bitbucket-cloud/docs/build-with-pipelines/)でパイプライン[設定](/glossary/設定/)の[仕様](/glossary/仕様/)を参照してください。
 

@@ -427,7 +427,7 @@ node merge_pr.js
 | 同時[デプロイ](/glossary/デプロイ/)の制御（concurrency） | 低 | 不要 | 全[OS](/glossary/os/) |
 | [ファイル](/glossary/ファイル/)更新時の SHA リトライロジック | 中 | 不要 | 全[OS](/glossary/os/) |
 | [ポリシー](/glossary/ポリシー/)競合の事前確認 | 中 | 不要 | 全[OS](/glossary/os/) |
-| [マージ](/glossary/マージ/)可能性の検証 | 低 | 不要 | 全[OS](/glossary/os/) |
+| [マージ](/glossary/マージ/)可能性の[検証](/glossary/検証/) | 低 | 不要 | 全[OS](/glossary/os/) |
 
 ## ツール固有の注意点
 

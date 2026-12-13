@@ -111,7 +111,7 @@ proxy:
 curl -i https://api.datadoghq.com/api/v1/validate
 ```
 
-[HTTP](/glossary/http/) 200 が返されれば、Datadog [バックエンド](/glossary/バックエンド/)への接続が正常です。
+[HTTP](/glossary/http/) 200 が返されれば、Datadog [バックエンド](/glossary/バックエンド/)への[接続](/glossary/接続/)が正常です。
 
 ### 原因4：エージェントのバージョンが古すぎるまたは非対応
 

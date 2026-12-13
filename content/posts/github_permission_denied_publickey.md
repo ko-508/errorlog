@@ -25,9 +25,9 @@ Please make sure you have the correct access rights
 and the repository exists.
 ```
 
-最初に押さえるべきは、**この時点では対象[リポジトリ](/glossary/リポジトリ/)の権限確認まで進んでいない**ことです。[GitHub公式の説明](https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey)でも、`Permission denied` は[サーバー](/glossary/サーバー/)が接続を拒否した状態とされています。共同編集者の[権限](/glossary/権限/)、[ブランチ](/glossary/ブランチ/)保護、[リポジトリ](/glossary/リポジトリ/)の公開・非公開を調べる前に、SSH[認証](/glossary/認証/)を直します。
+最初に押さえるべきは、**この時点では対象[リポジトリ](/glossary/リポジトリ/)の権限確認まで進んでいない**ことです。[GitHub公式の説明](https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey)でも、`Permission denied` は[サーバー](/glossary/サーバー/)が[接続](/glossary/接続/)を拒否した状態とされています。共同編集者の[権限](/glossary/権限/)、[ブランチ](/glossary/ブランチ/)保護、[リポジトリ](/glossary/リポジトリ/)の公開・非公開を調べる前に、SSH[認証](/glossary/認証/)を直します。
 
-また、末尾の `publickey` は「公開鍵[ファイル](/glossary/ファイル/)が壊れた」という意味ではありません。[サーバー](/glossary/サーバー/)が続行を許可した認証方式が公開鍵認証だけで、その方式では利用者を[確認](/glossary/確認/)できなかったという意味です。実際の[認証](/glossary/認証/)では、端末にある[秘密鍵](/glossary/秘密鍵/)で署名し、[GitHub](/glossary/github/)に[登録](/glossary/登録/)した公開鍵で検証します。[GitHub](/glossary/github/)へ追加するのは `.pub` 側だけです。[秘密鍵](/glossary/秘密鍵/)は[送信](/glossary/送信/)も貼り付けもしません。
+また、末尾の `publickey` は「公開鍵[ファイル](/glossary/ファイル/)が壊れた」という意味ではありません。[サーバー](/glossary/サーバー/)が続行を許可した認証方式が公開鍵認証だけで、その方式では利用者を[確認](/glossary/確認/)できなかったという意味です。実際の[認証](/glossary/認証/)では、端末にある[秘密鍵](/glossary/秘密鍵/)で署名し、[GitHub](/glossary/github/)に[登録](/glossary/登録/)した公開鍵で[検証](/glossary/検証/)します。[GitHub](/glossary/github/)へ追加するのは `.pub` 側だけです。[秘密鍵](/glossary/秘密鍵/)は[送信](/glossary/送信/)も貼り付けもしません。
 
 最初の診断は次の1行です。
 
@@ -61,7 +61,7 @@ SSH形式のremoteは、次のような形です。
 git@github.com:OWNER/REPOSITORY.git
 ```
 
-ここで `git` は[GitHub](/glossary/github/)の[アカウント](/glossary/アカウント/)名ではなく、[GitHub](/glossary/github/).comへのSSH接続で共通して使う利用者名です。どの[GitHub](/glossary/github/)[アカウント](/glossary/アカウント/)として[認証](/glossary/認証/)されるかは、提示したSSH鍵によって決まります。
+ここで `git` は[GitHub](/glossary/github/)の[アカウント](/glossary/アカウント/)名ではなく、[GitHub](/glossary/github/).comへのSSH[接続](/glossary/接続/)で共通して使う利用者名です。どの[GitHub](/glossary/github/)[アカウント](/glossary/アカウント/)として[認証](/glossary/認証/)されるかは、提示したSSH鍵によって決まります。
 
 [Git](/glossary/git/)操作は、大きく次の順で進みます。
 
@@ -72,7 +72,7 @@ git@github.com:OWNER/REPOSITORY.git
 
 `Permission denied (publickey)` は3番までに失敗した文言です。末尾に続く `Please make sure you have the correct access rights and the repository exists` は広い案内ですが、そこから先に[リポジトリ](/glossary/リポジトリ/)[設定](/glossary/設定/)を調べると順番が逆になります。
 
-接続だけを試す公式の確認方法は次のとおりです。
+[接続](/glossary/接続/)だけを試す公式の確認方法は次のとおりです。
 
 ```bash
 ssh -T git@github.com
@@ -84,7 +84,7 @@ ssh -T git@github.com
 Hi USERNAME! You've successfully authenticated, but GitHub does not provide shell access.
 ```
 
-「shell accessを提供しない」は失敗の説明ではありません。[GitHub](/glossary/github/)のSSH接続は[Git](/glossary/git/)操作用で、対話型[シェル](/glossary/シェル/)を開かないという意味です。[公式の接続テスト](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)には、**この成功時にも[コマンド](/glossary/コマンド/)は終了[コード](/glossary/コード/)1を[返す](/glossary/返す/)**と明記されています。CIや[スクリプト](/glossary/スクリプト/)で終了[コード](/glossary/コード/)だけを見ると、成功を失敗と判定するため注意してください。
+「shell accessを提供しない」は失敗の説明ではありません。[GitHub](/glossary/github/)のSSH[接続](/glossary/接続/)は[Git](/glossary/git/)操作用で、対話型[シェル](/glossary/シェル/)を開かないという意味です。[公式の接続テスト](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/testing-your-ssh-connection)には、**この成功時にも[コマンド](/glossary/コマンド/)は終了[コード](/glossary/コード/)1を[返す](/glossary/返す/)**と明記されています。CIや[スクリプト](/glossary/スクリプト/)で終了[コード](/glossary/コード/)だけを見ると、成功を失敗と判定するため注意してください。
 
 ## まず最初に：失敗した経路で提示した鍵を確認する
 
@@ -125,7 +125,7 @@ ssh -vT git@github.com
 
 ### 原因1：remoteの利用者名または接続先が違う
 
-[GitHub](/glossary/github/).comへのSSH接続では、remoteの利用者名は常に `git` です。[GitHub公式](https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey#always-use-the-git-user)は、[GitHub](/glossary/github/)の[アカウント](/glossary/アカウント/)名をSSHの利用者名にすると[認証](/glossary/認証/)に失敗すると説明しています。
+[GitHub](/glossary/github/).comへのSSH[接続](/glossary/接続/)では、remoteの利用者名は常に `git` です。[GitHub公式](https://docs.github.com/en/authentication/troubleshooting-ssh/error-permission-denied-publickey#always-use-the-git-user)は、[GitHub](/glossary/github/)の[アカウント](/glossary/アカウント/)名をSSHの利用者名にすると[認証](/glossary/認証/)に失敗すると説明しています。
 
 **Before（[GitHub](/glossary/github/)の[アカウント](/glossary/アカウント/)名を使っている）：**
 
@@ -139,14 +139,14 @@ octocat@github.com:OWNER/REPOSITORY.git
 git remote set-url origin git@github.com:OWNER/REPOSITORY.git
 ```
 
-変更後、remoteと接続を[確認](/glossary/確認/)します。
+変更後、remoteと[接続](/glossary/接続/)を[確認](/glossary/確認/)します。
 
 ```bash
 git remote -v
 ssh -T git@github.com
 ```
 
-[GitHub](/glossary/github/) Enterprise Serverやデータ所在地付きのEnterprise Cloudを使っている場合は、`github.com` ではなく組織から案内されたホスト名を使います。最初から別ホストへ接続しているなら、[GitHub](/glossary/github/).com側へ鍵を[登録](/glossary/登録/)してもその接続は直りません。
+[GitHub](/glossary/github/) Enterprise Serverやデータ所在地付きのEnterprise Cloudを使っている場合は、`github.com` ではなく組織から案内されたホスト名を使います。最初から別ホストへ[接続](/glossary/接続/)しているなら、[GitHub](/glossary/github/).com側へ鍵を[登録](/glossary/登録/)してもその[接続](/glossary/接続/)は直りません。
 
 ### 原因2：SSHが秘密鍵を見つけていない
 
@@ -262,7 +262,7 @@ git remote set-url origin git@github-work:OWNER/REPOSITORY.git
 ssh -T git@github-work
 ```
 
-[GitHub](/glossary/github/)の[コミット](/glossary/コミット/)作者を決める `user.name`、`user.email` と、SSHで接続する[アカウント](/glossary/アカウント/)は別の[設定](/glossary/設定/)です。`git config user.email` を変えても、提示するSSH鍵は変わりません。
+[GitHub](/glossary/github/)の[コミット](/glossary/コミット/)作者を決める `user.name`、`user.email` と、SSHで[接続](/glossary/接続/)する[アカウント](/glossary/アカウント/)は別の[設定](/glossary/設定/)です。`git config user.email` を変えても、提示するSSH鍵は変わりません。
 
 ### 原因5：ターミナルとGitHub Desktop・IDE・WSLで実行環境が違う
 
@@ -443,7 +443,7 @@ ssh -T -p 443 git@ssh.github.com
 
 2023年の報告（[SSH key bad permissions results in no error message in GitHub Desktop](https://github.com/desktop/desktop/issues/16875)）では、違いがさらに具体的です。[Windows](/glossary/windows/)のネットワークドライブに置いた[秘密鍵](/glossary/秘密鍵/)を[Git](/glossary/git/) Bash側のSSHは読めた一方、system OpenSSHは[アクセス権](/glossary/アクセス権/)が広すぎるとして拒否しました。[GitHub](/glossary/github/) Desktopがsystem OpenSSHを使った操作ではpushが終わらず、利用者が期待した `UNPROTECTED PRIVATE KEY FILE` の情報も画面に出ませんでした。
 
-2件を並べると、[アカウント](/glossary/アカウント/)画面、remote、鍵[ファイル](/glossary/ファイル/)の存在だけを見ても足りない理由が分かります。**SSH[認証](/glossary/認証/)の成否を決めるのは、失敗した[処理](/glossary/処理/)が実際に起動したSSH[クライアント](/glossary/クライアント/)、その[クライアント](/glossary/クライアント/)が読んだ[設定](/glossary/設定/)、接続できたagent、そして提示した鍵です**。上位の[GUI](/glossary/gui/)や[IDE](/glossary/ide/)が要約すると、途中に出た具体的な理由が「Authentication failed」の一文へ畳まれることがあります。
+2件を並べると、[アカウント](/glossary/アカウント/)画面、remote、鍵[ファイル](/glossary/ファイル/)の存在だけを見ても足りない理由が分かります。**SSH[認証](/glossary/認証/)の成否を決めるのは、失敗した[処理](/glossary/処理/)が実際に起動したSSH[クライアント](/glossary/クライアント/)、その[クライアント](/glossary/クライアント/)が読んだ[設定](/glossary/設定/)、[接続](/glossary/接続/)できたagent、そして提示した鍵です**。上位の[GUI](/glossary/gui/)や[IDE](/glossary/ide/)が要約すると、途中に出た具体的な理由が「Authentication failed」の一文へ畳まれることがあります。
 
 だから、本記事では鍵の再生成を最初の手順にしていません。まず失敗した経路で `ssh -vT` を実行し、`Offering public key` を境に分ける。提示していないならローカルの選択を直し、提示しているならフィンガープリントを照合する。`Hi USERNAME!` まで通って初めて[リポジトリ](/glossary/リポジトリ/)[権限](/glossary/権限/)を見る。この順序なら、別の原因に同じ[修正](/glossary/修正/)を繰り返さずに済みます。
 

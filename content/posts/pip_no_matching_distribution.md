@@ -23,7 +23,7 @@ ERROR: Could not find a version that satisfies the requirement demo_probe==99.0 
 ERROR: No matching distribution found for demo_probe==99.0
 ```
 
-`from versions: none`でも、[パッケージ](/glossary/パッケージ/)が公開されていないとは限りません。Pythonの版や[OS](/glossary/os/)に合わない[ファイル](/glossary/ファイル/)が候補から外れた場合、取得先に接続できなかった場合にも、候補が残らないことがあります。
+`from versions: none`でも、[パッケージ](/glossary/パッケージ/)が公開されていないとは限りません。Pythonの版や[OS](/glossary/os/)に合わない[ファイル](/glossary/ファイル/)が候補から外れた場合、取得先に[接続](/glossary/接続/)できなかった場合にも、候補が残らないことがあります。
 
 まず、[エラー](/glossary/エラー/)が出た[環境](/glossary/環境/)で、使っているPythonとpipを[確認](/glossary/確認/)してください。
 
@@ -32,7 +32,7 @@ python -c "import sys; print(sys.executable); print(sys.version)"
 python -m pip --version
 ```
 
-そのうえで、最後の2行より前に出ている接続[エラー](/glossary/エラー/)や候補の除外理由を読みます。名前、版の指定、Pythonへの[対応](/glossary/対応/)、取得先、[OS](/glossary/os/)向けの形式を順に[確認](/glossary/確認/)すると、直す場所を絞れます。
+そのうえで、最後の2行より前に出ている[接続](/glossary/接続/)[エラー](/glossary/エラー/)や候補の除外理由を読みます。名前、版の指定、Pythonへの[対応](/glossary/対応/)、取得先、[OS](/glossary/os/)向けの形式を順に[確認](/glossary/確認/)すると、直す場所を絞れます。
 
 ## エラーの意味とfrom versionsの読み方
 
@@ -77,7 +77,7 @@ python -m pip index versions requests
 
 [ログ](/glossary/ログ/)には、Pythonの条件で無視された版の案内が出る場合があります。また、候補の情報を読み込んだあとで、[パッケージ](/glossary/パッケージ/)が別のPythonを要求しているという診断が出る場合もあります。
 
-ローカル検証では、`Requires-Python: >=4`を持つ検証用wheelをPython 3.12.14で指定すると、`requires a different Python`を含む診断になりました。候補が残らない場合と、候補のPython[要件](/glossary/要件/)が満たせない場合で、表示される経路が異なります。
+ローカル[検証](/glossary/検証/)では、`Requires-Python: >=4`を持つ検証用wheelをPython 3.12.14で指定すると、`requires a different Python`を含む診断になりました。候補が残らない場合と、候補のPython[要件](/glossary/要件/)が満たせない場合で、表示される経路が異なります。
 
 Pythonを変更する場合は、[アプリケーション](/glossary/アプリケーション/)側も[対応](/glossary/対応/)している版を選び、そのPythonの[環境](/glossary/環境/)で[インストール](/glossary/インストール/)し直します。既存のPythonを維持する場合は、[ライブラリ](/glossary/ライブラリ/)の対応表を[確認](/glossary/確認/)して[互換性](/glossary/互換性/)のある版を指定してください。特定の版番号を推測して選ばず、対応条件を根拠に決めます。
 
@@ -93,7 +93,7 @@ python -m pip config debug
 
 `index-url`、`extra-index-url`、`no-index`、`find-links`に加え、実行した[コマンド](/glossary/コマンド/)や`requirements.txt`内の取得先指定も[確認](/glossary/確認/)してください。社内[パッケージ](/glossary/パッケージ/)は、正しい取得先と[認証](/glossary/認証/)が必要です。公開PyPIへ切り替えれば直るとは限りません。
 
-[ログ](/glossary/ログ/)の前半に名前解決、接続の再試行、証明書検証の失敗があれば、先にその接続問題を直します。取得先から候補を受け取れていない状態で、[パッケージ](/glossary/パッケージ/)名や版を変えても原因が残るためです。
+[ログ](/glossary/ログ/)の前半に名前解決、[接続](/glossary/接続/)の再試行、証明書検証の失敗があれば、先にその接続問題を直します。取得先から候補を受け取れていない状態で、[パッケージ](/glossary/パッケージ/)名や版を変えても原因が残るためです。
 
 必要なら、詳細[ログ](/glossary/ログ/)で候補を除外した理由を[確認](/glossary/確認/)します。
 
@@ -107,7 +107,7 @@ python -m pip install -vvv requests
 
 wheelには、Pythonの実装や版、[OS](/glossary/os/)などの対応条件が付いています。手元の[環境](/glossary/環境/)がその条件に合わなければ、[ファイル](/glossary/ファイル/)は候補から外れます。
 
-ローカル検証では、[Windows](/glossary/windows/)向けのwheelだけを置いた場所を[Linux](/glossary/linux/)から参照すると、[ファイル](/glossary/ファイル/)が存在していても`from versions: none`になりました。これは、`none`を[パッケージ](/glossary/パッケージ/)不在と断定できない例です。
+ローカル[検証](/glossary/検証/)では、[Windows](/glossary/windows/)向けのwheelだけを置いた場所を[Linux](/glossary/linux/)から参照すると、[ファイル](/glossary/ファイル/)が存在していても`from versions: none`になりました。これは、`none`を[パッケージ](/glossary/パッケージ/)不在と断定できない例です。
 
 実行環境が受け付ける条件は、次で[確認](/glossary/確認/)できます。
 
@@ -141,9 +141,9 @@ python -m pip debug --verbose
 
 ## 解決手順のまとめ
 
-最初に、使っているPythonとpipを[確認](/glossary/確認/)し、[ログ](/glossary/ログ/)の前半に接続[エラー](/glossary/エラー/)や候補の除外理由がないかを読みます。`from versions: none`だけで名前の誤りと決めつけないでください。
+最初に、使っているPythonとpipを[確認](/glossary/確認/)し、[ログ](/glossary/ログ/)の前半に[接続](/glossary/接続/)[エラー](/glossary/エラー/)や候補の除外理由がないかを読みます。`from versions: none`だけで名前の誤りと決めつけないでください。
 
-接続に問題がなければ、配布名、固定した版、Pythonの対応範囲、取得先の指定を[確認](/glossary/確認/)します。[OS](/glossary/os/)向けのwheelが候補から外れている場合は、その[環境](/glossary/環境/)を正式に[サポート](/glossary/サポート/)する配布方法を選びます。
+[接続](/glossary/接続/)に問題がなければ、配布名、固定した版、Pythonの対応範囲、取得先の指定を[確認](/glossary/確認/)します。[OS](/glossary/os/)向けのwheelが候補から外れている場合は、その[環境](/glossary/環境/)を正式に[サポート](/glossary/サポート/)する配布方法を選びます。
 
 最後に、[修正](/glossary/修正/)した[要件](/glossary/要件/)で[インストール](/glossary/インストール/)し、[アプリケーション](/glossary/アプリケーション/)の動作を[確認](/glossary/確認/)してください。候補選び、ビルド、実行時の読み込みは別の段階なので、実際に止まった段階の[ログ](/glossary/ログ/)に沿って対処します。
 

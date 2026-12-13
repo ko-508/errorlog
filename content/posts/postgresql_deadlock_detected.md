@@ -75,7 +75,7 @@ ORDER BY xact_start;
 
 `pg_stat_activity`の列とロック待ちの確認例は[PostgreSQL公式の監視統計](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW)に記載されています。閲覧権限によっては、他の利用者が実行した問い合わせ文をすべて[確認](/glossary/確認/)できません。
 
-`DETAIL`に`relation 16384 of database ...`のような番号が表示された場合は、対象の[データベース](/glossary/データベース/)へ接続して次の[SQL](/glossary/sql/)を実行すると、リレーション名へ変換できます。
+`DETAIL`に`relation 16384 of database ...`のような番号が表示された場合は、対象の[データベース](/glossary/データベース/)へ[接続](/glossary/接続/)して次の[SQL](/glossary/sql/)を実行すると、リレーション名へ変換できます。
 
 ```sql
 SELECT 16384::regclass;

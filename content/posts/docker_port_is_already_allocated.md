@@ -17,7 +17,7 @@ trend_incident: false
 
 `port is already allocated` を見たとき、多くの人は「その[ポート](/glossary/ポート/)で何かが待ち受けている」と考えます。しかし実装を読むと、**この文言を出しているのは [Docker](/glossary/docker/) 自身の割り当て台帳**です。
 
-[Docker](/glossary/docker/) は公開[ポート](/glossary/ポート/)を管理する専用の仕組みを持っており、アドレスと[プロトコル](/glossary/プロトコル/)ごとの対応表を内部に保持しています。要求された[ポート](/glossary/ポート/)をこの台帳と照合し、既に[登録](/glossary/登録/)されていれば「Bind for アドレス:[ポート](/glossary/ポート/) failed: port is already allocated」という文言の[エラー](/glossary/エラー/)を返します。**この時点で、実際に接続を試みてはいません**。
+[Docker](/glossary/docker/) は公開[ポート](/glossary/ポート/)を管理する専用の仕組みを持っており、アドレスと[プロトコル](/glossary/プロトコル/)ごとの対応表を内部に保持しています。要求された[ポート](/glossary/ポート/)をこの台帳と照合し、既に[登録](/glossary/登録/)されていれば「Bind for アドレス:[ポート](/glossary/ポート/) failed: port is already allocated」という文言の[エラー](/glossary/エラー/)を返します。**この時点で、実際に[接続](/glossary/接続/)を試みてはいません**。
 
 したがって、`ss` や `lsof` で調べて誰も待ち受けていなくても、この[エラー](/glossary/エラー/)は出ます。台帳と実態がずれている状態です。
 
@@ -149,7 +149,7 @@ netsh interface ipv4 show excludedportrange protocol=tcp
 
 `bind: address already in use` は基本[ソフトウェア](/glossary/ソフトウェア/)が返した拒否です。前述のとおり、必ず実際の持ち主がいます。台帳の不整合ではないため、常駐[プロセス](/glossary/プロセス/)を再起動しても解決しません。
 
-常駐[プロセス](/glossary/プロセス/)に接続できない場合は別の[エラー](/glossary/エラー/)です（[Docker の Cannot connect to the Docker daemon の記事](/posts/docker_cannot_connect_daemon/)）。
+常駐[プロセス](/glossary/プロセス/)に[接続](/glossary/接続/)できない場合は別の[エラー](/glossary/エラー/)です（[Docker の Cannot connect to the Docker daemon の記事](/posts/docker_cannot_connect_daemon/)）。
 
 [イメージ](/glossary/イメージ/)が起動できない場合や[容量](/glossary/容量/)が尽きた場合も、それぞれ別系統です（[Docker の exec format error の記事](/posts/docker_exec_format_error/)、[no space left on device の記事](/posts/docker_no_space_left_on_device/)）。
 

@@ -44,7 +44,7 @@ Supabase の 409 [エラー](/glossary/エラー/)は「Conflict（競合）」�
 
 ### 原因 1：PRIMARY KEY または UNIQUE 制約への重複値挿入
 
-PRIMARY KEY（通常は id）または UNIQUE 制約が付与された[カラム](/glossary/カラム/)に、既に存在する値を挿入しようとすると競合が発生します。[ユーザー](/glossary/ユーザー/)のメールアドレスや[ユーザー名](/glossary/ユーザー名/)、商品の SKU [コード](/glossary/コード/)など、一意性が必要なデータをチェックなしで INSERT した場合に起こります。
+PRIMARY KEY（通常は id）または UNIQUE 制約が付与された[カラム](/glossary/カラム/)に、既に存在する値を挿入しようとすると競合が発生します。[ユーザー](/glossary/ユーザー/)のメールアドレスや[ユーザー名](/glossary/ユーザー名/)、商品の SKU [コード](/glossary/コード/)など、一意性が必要なデータを[チェック](/glossary/チェック/)なしで INSERT した場合に起こります。
 
 **修正前（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -90,7 +90,7 @@ if (error) {
 }
 ```
 
-または、事前にチェックしてから INSERT する方法：
+または、事前に[チェック](/glossary/チェック/)してから INSERT する方法：
 
 ```javascript
 // 先に該当データが存在するかチェック

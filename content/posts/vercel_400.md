@@ -158,7 +158,7 @@ const deployProject = async () => {
 
 ## ツール固有の注意点
 
-Vercel は厳密な [JSON](/glossary/json/) [スキーマ](/glossary/スキーマ/)検証を行うため、vercel.json の構造に 1 つでも不正があると即座に 400 [エラー](/glossary/エラー/)になります。特に複数環境を[設定](/glossary/設定/)する場合、[環境](/glossary/環境/)ごとの[キー](/glossary/キー/)名（`production`、`preview`、`development`）を正確に記述しないと拒否されます。
+Vercel は厳密な [JSON](/glossary/json/) [スキーマ](/glossary/スキーマ/)[検証](/glossary/検証/)を行うため、vercel.json の構造に 1 つでも不正があると即座に 400 [エラー](/glossary/エラー/)になります。特に複数環境を[設定](/glossary/設定/)する場合、[環境](/glossary/環境/)ごとの[キー](/glossary/キー/)名（`production`、`preview`、`development`）を正確に記述しないと拒否されます。
 
 また、Vercel [CLI](/glossary/cli/) の[バージョン](/glossary/バージョン/)が古い場合、新しい [API](/glossary/api/) [仕様](/glossary/仕様/)に[対応](/glossary/対応/)できず、正しい[設定ファイル](/glossary/設定ファイル/)でも 400 [エラー](/glossary/エラー/)が発生することがあります。チームで複数のマシンから[デプロイ](/glossary/デプロイ/)する場合、全員が同じ[バージョン](/glossary/バージョン/)を使用していることを[確認](/glossary/確認/)してください。
 
@@ -174,7 +174,7 @@ vercel deploy --debug
 
 この[コマンド](/glossary/コマンド/)は [API](/glossary/api/) 呼び出しの詳細情報や、[サーバー](/glossary/サーバー/)からの詳しい[エラーメッセージ](/glossary/エラーメッセージ/)を表示します。
 
-次に、vercel.json を [JSON](/glossary/json/) スキーマバリデーターで検証します。オンラインツール（例：[JSON Schema Validator](https://www.jsonschemavalidator.net/)）を使用するか、ローカルでバリデーションツールを実行してください。
+次に、vercel.json を [JSON](/glossary/json/) スキーマバリデーターで[検証](/glossary/検証/)します。オンラインツール（例：[JSON Schema Validator](https://www.jsonschemavalidator.net/)）を使用するか、ローカルでバリデーションツールを実行してください。
 
 ```bash
 npm install --global ajv-cli

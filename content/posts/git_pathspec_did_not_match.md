@@ -135,7 +135,7 @@ git config --get checkout.guess
 fatal: invalid reference: feature/login
 ```
 
-同じ検証で、通常の複製はfetch後に自動作成と切り替えが成功しました。`--no-guess` では自動作成が行われず、`--single-branch` の複製では取得対象の追加とfetch後に、追跡[ブランチ](/glossary/ブランチ/)の作成・切り替えが成功しました。[Windows](/glossary/windows/)での再現は未検証です。
+同じ[検証](/glossary/検証/)で、通常の複製はfetch後に自動作成と切り替えが成功しました。`--no-guess` では自動作成が行われず、`--single-branch` の複製では取得対象の追加とfetch後に、追跡[ブランチ](/glossary/ブランチ/)の作成・切り替えが成功しました。[Windows](/glossary/windows/)での再現は未検証です。
 
 ## ファイルを戻したい場合はパスと記録を確認する
 

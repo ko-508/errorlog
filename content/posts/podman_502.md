@@ -73,7 +73,7 @@ podman pull quay.io/<your-namespace>/<image-name>:latest
 
 ### 原因2：リバースプロキシ内のネットワーク設定不備
 
-リバースプロキシ[設定](/glossary/設定/)において、[コンテナ](/glossary/コンテナ/)内の `localhost` がホストの `localhost` と異なる、または同じ[ネットワーク](/glossary/ネットワーク/)上にないため、[コンテナ](/glossary/コンテナ/)が外部または他の[コンテナ](/glossary/コンテナ/)のサービスに接続できません。[コンテナ](/glossary/コンテナ/)の 127.0.0.1 は[コンテナ](/glossary/コンテナ/)内部のループバックアドレスであり、ホストのサービスにアクセスできません。
+リバースプロキシ[設定](/glossary/設定/)において、[コンテナ](/glossary/コンテナ/)内の `localhost` がホストの `localhost` と異なる、または同じ[ネットワーク](/glossary/ネットワーク/)上にないため、[コンテナ](/glossary/コンテナ/)が外部または他の[コンテナ](/glossary/コンテナ/)のサービスに[接続](/glossary/接続/)できません。[コンテナ](/glossary/コンテナ/)の 127.0.0.1 は[コンテナ](/glossary/コンテナ/)内部のループバックアドレスであり、ホストのサービスにアクセスできません。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -110,7 +110,7 @@ podman logs app-container | grep -i "proxy\|connection"
 
 ### 原因3：コンテナ間通信のネットワーク設定不備
 
-複数の[コンテナ](/glossary/コンテナ/)が[通信](/glossary/通信/)する必要がある場合、それらが同じ Podman [ネットワーク](/glossary/ネットワーク/)上に配置されていないと、[コンテナ](/glossary/コンテナ/)間の[通信](/glossary/通信/)が失敗します。特に Quadlet で複数サービスを定義する際に、[ネットワーク](/glossary/ネットワーク/)を明示的に定義していないと、各[コンテナ](/glossary/コンテナ/)がデフォルトネットワークに接続された状態では[通信](/glossary/通信/)が正常に機能しないことがあります。
+複数の[コンテナ](/glossary/コンテナ/)が[通信](/glossary/通信/)する必要がある場合、それらが同じ Podman [ネットワーク](/glossary/ネットワーク/)上に配置されていないと、[コンテナ](/glossary/コンテナ/)間の[通信](/glossary/通信/)が失敗します。特に Quadlet で複数サービスを定義する際に、[ネットワーク](/glossary/ネットワーク/)を明示的に定義していないと、各[コンテナ](/glossary/コンテナ/)がデフォルトネットワークに[接続](/glossary/接続/)された状態では[通信](/glossary/通信/)が正常に機能しないことがあります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -248,7 +248,7 @@ curl http://localhost:8000
 
 **Quadlet との組み合わせ**：Podman v4.4 以降、systemd ネイティブの Quadlet [ファイル形式](/glossary/ファイル形式/)で[コンテナ](/glossary/コンテナ/)を管理できます。この場合、`[Network]` セクションで明示的に[ネットワーク](/glossary/ネットワーク/)を定義し、複数の `[Container]` で同じ[ネットワーク](/glossary/ネットワーク/)名を参照することが重要です。`podman-compose` や [YAML](/glossary/yaml/) [ファイル](/glossary/ファイル/)とは異なり、Quadlet は各[ファイル](/glossary/ファイル/)が独立して systemd サービスに変換されるため、[ネットワーク](/glossary/ネットワーク/)定義を別[ファイル](/glossary/ファイル/)で明示的に記述する必要があります。
 
-**Quay [インスタンス](/glossary/インスタンス/)の[バックエンド](/glossary/バックエンド/)[確認](/glossary/確認/)**：自ホスト上で Quay を実行している場合、バックエンドストレージ（PostgreSQL、Redis 等）が正常に動作しているか[確認](/glossary/確認/)してください。`podman logs quay-container` で[バックエンド](/glossary/バックエンド/)接続[エラー](/glossary/エラー/)が表示されていないか[確認](/glossary/確認/)し、必要に応じてバックエンドサービスも再起動してください。
+**Quay [インスタンス](/glossary/インスタンス/)の[バックエンド](/glossary/バックエンド/)[確認](/glossary/確認/)**：自ホスト上で Quay を実行している場合、バックエンドストレージ（PostgreSQL、Redis 等）が正常に動作しているか[確認](/glossary/確認/)してください。`podman logs quay-container` で[バックエンド](/glossary/バックエンド/)[接続](/glossary/接続/)[エラー](/glossary/エラー/)が表示されていないか[確認](/glossary/確認/)し、必要に応じてバックエンドサービスも再起動してください。
 
 ## それでも解決しない場合
 
@@ -270,7 +270,7 @@ podman run --rm alpine nslookup <service-name>
 
 公式[ドキュメント](/glossary/ドキュメント/)：[Podman Networking](https://docs.podman.io/en/latest/markdown/podman.1.html#network) および [Red Hat Solutions 6987158](https://access.redhat.com/solutions/6987158) で詳細なトラブルシューティング手順が提供されています。
 
-Podman v4.x から v5.0 への[アップグレード](/glossary/アップグレード/)後にこの[エラー](/glossary/エラー/)が発生した場合は、`podman --version` で[バージョン](/glossary/バージョン/)を[確認](/glossary/確認/)し、[ネットワーク](/glossary/ネットワーク/)[設定](/glossary/設定/)を v5.0 に[対応](/glossary/対応/)させたかどうかを検証してください。
+Podman v4.x から v5.0 への[アップグレード](/glossary/アップグレード/)後にこの[エラー](/glossary/エラー/)が発生した場合は、`podman --version` で[バージョン](/glossary/バージョン/)を[確認](/glossary/確認/)し、[ネットワーク](/glossary/ネットワーク/)[設定](/glossary/設定/)を v5.0 に[対応](/glossary/対応/)させたかどうかを[検証](/glossary/検証/)してください。
 
 ## 代替ツールの検討
 

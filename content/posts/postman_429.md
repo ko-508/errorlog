@@ -154,7 +154,7 @@ Collection Runner [UI](/glossary/ui/) では、実行[ボタン](/glossary/ボ�
 }
 ```
 
-Postman Mock Server または開発環境用の [API](/glossary/api/) [エンドポイント](/glossary/エンドポイント/)を使用します。Postman では「Mock Server」機能で、コレクションの定義に基づいた仮の [API](/glossary/api/) を立ち上げられます。[テスト](/glossary/テスト/)中はこちらに接続すれば、本番 [API](/glossary/api/) の[レート制限](/glossary/レート制限/)を消費しません。
+Postman Mock Server または開発環境用の [API](/glossary/api/) [エンドポイント](/glossary/エンドポイント/)を使用します。Postman では「Mock Server」機能で、コレクションの定義に基づいた仮の [API](/glossary/api/) を立ち上げられます。[テスト](/glossary/テスト/)中はこちらに[接続](/glossary/接続/)すれば、本番 [API](/glossary/api/) の[レート制限](/glossary/レート制限/)を消費しません。
 
 ## ツール固有の注意点
 
@@ -194,7 +194,7 @@ if (pm.environment.get("use_mock") === "true") {
 
 レスポンスヘッダーの `Retry-After`、`X-RateLimit-Limit`、`X-RateLimit-Reset` を[確認](/glossary/確認/)し、制限単位（1分あたり、1時間あたり、1日あたり）と上限値を把握します。Postman でレスポンスヘッダーを見るには、[レスポンス](/glossary/レスポンス/)画面の「Headers」タブを開きます。
 
-**Console Log で[リクエスト](/glossary/リクエスト/)[送信](/glossary/送信/)タイミングを検証：**
+**Console Log で[リクエスト](/glossary/リクエスト/)[送信](/glossary/送信/)タイミングを[検証](/glossary/検証/)：**
 
 Postman の[コンソール](/glossary/コンソール/)（Ctrl+Alt+C / Cmd+Option+C）を開き、[リクエスト](/glossary/リクエスト/)のタイムスタンプを[確認](/glossary/確認/)します。短時間に大量の[リクエスト](/glossary/リクエスト/)が[送信](/glossary/送信/)されていないか目視で判定できます。
 

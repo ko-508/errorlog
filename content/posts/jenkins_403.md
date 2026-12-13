@@ -13,7 +13,7 @@ related_services: ["CSRF", "Matrix-based security", "Role-based Access Control",
 
 ## エラーの概要
 
-Jenkins の 403 Forbidden [エラー](/glossary/エラー/)は、[ユーザー](/glossary/ユーザー/)が[認可](/glossary/認可/)(Authorization)チェックに失敗したことを意味します。CSRF(クロスサイトリクエストフォージェリ)保護による拒否、または Jenkins の権限設定で必要な[権限](/glossary/権限/)がないために発生します。特に [CI/CD](/glossary/ci-cd/) パイプラインでジョブを自動実行したり、外部[ツール](/glossary/ツール/)から Jenkins [API](/glossary/api/) を呼び出したりする際に頻出する[エラー](/glossary/エラー/)です。
+Jenkins の 403 Forbidden [エラー](/glossary/エラー/)は、[ユーザー](/glossary/ユーザー/)が[認可](/glossary/認可/)(Authorization)[チェック](/glossary/チェック/)に失敗したことを意味します。CSRF(クロスサイトリクエストフォージェリ)保護による拒否、または Jenkins の権限設定で必要な[権限](/glossary/権限/)がないために発生します。特に [CI/CD](/glossary/ci-cd/) パイプラインでジョブを自動実行したり、外部[ツール](/glossary/ツール/)から Jenkins [API](/glossary/api/) を呼び出したりする際に頻出する[エラー](/glossary/エラー/)です。
 
 ## 実際のエラーメッセージ例
 
@@ -71,11 +71,11 @@ curl -X POST "http://localhost:8080/job/my-job/build" \
   -H "Jenkins-Crumb: $CRUMB"
 ```
 
-Crumb の取得に失敗した場合は、Jenkins が CSRF 保護を有効にしているか[確認](/glossary/確認/)し、[API](/glossary/api/) [トークン](/glossary/トークン/)が正しいことを検証してください。
+Crumb の取得に失敗した場合は、Jenkins が CSRF 保護を有効にしているか[確認](/glossary/確認/)し、[API](/glossary/api/) [トークン](/glossary/トークン/)が正しいことを[検証](/glossary/検証/)してください。
 
 ### 原因2：Matrix-based security でジョブへの Build/Configure 権限がない
 
-Jenkins の権限設定で Matrix-based security または Role-based Access Control を使用している場合、[ユーザー](/glossary/ユーザー/)がジョブをビルドしたり[設定](/glossary/設定/)を変更したりする[権限](/glossary/権限/)がないと 403 [エラー](/glossary/エラー/)が発生します。[権限](/glossary/権限/)マトリックスで[ユーザー](/glossary/ユーザー/)行とジョブ権限列の交差点がチェックされていないと拒否されます。
+Jenkins の権限設定で Matrix-based security または Role-based Access Control を使用している場合、[ユーザー](/glossary/ユーザー/)がジョブをビルドしたり[設定](/glossary/設定/)を変更したりする[権限](/glossary/権限/)がないと 403 [エラー](/glossary/エラー/)が発生します。[権限](/glossary/権限/)マトリックスで[ユーザー](/glossary/ユーザー/)行とジョブ権限列の交差点が[チェック](/glossary/チェック/)されていないと拒否されます。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -102,7 +102,7 @@ curl -X POST "http://localhost:8080/job/my-job/build" \
 # → 201 Created (成功)
 ```
 
-[権限](/glossary/権限/)の付与は Jenkins の Web [UI](/glossary/ui/) で実施します。**Manage Jenkins** → **Configure Global Security** → **Authorization** セクションで Matrix-based security を選択し、該当[ユーザー](/glossary/ユーザー/)行と必要な権限列（Job/Build など）をチェックしてください。
+[権限](/glossary/権限/)の付与は Jenkins の Web [UI](/glossary/ui/) で実施します。**Manage Jenkins** → **Configure Global Security** → **Authorization** セクションで Matrix-based security を選択し、該当[ユーザー](/glossary/ユーザー/)行と必要な権限列（Job/Build など）を[チェック](/glossary/チェック/)してください。
 
 ### 原因3：匿名ユーザーのアクセスが制限されているのに認証なしで API を呼んでいる
 
@@ -133,7 +133,7 @@ curl "http://localhost:8080/api/json" \
 
 **CSRF保護の設定確認方法：**
 
-Jenkins 管理画面で **Manage Jenkins** → **Configure Global Security** を開き、**CSRF Protection** セクションを[確認](/glossary/確認/)します。「Prevent Cross Site Request Forgery exploits」がチェックされていれば CSRF 保護が有効です。逆に無効にしたい場合（[セキュリティ](/glossary/セキュリティ/)上は推奨されませんが）はここでチェックを外します。
+Jenkins 管理画面で **Manage Jenkins** → **Configure Global Security** を開き、**CSRF Protection** セクションを[確認](/glossary/確認/)します。「Prevent Cross Site Request Forgery exploits」が[チェック](/glossary/チェック/)されていれば CSRF 保護が有効です。逆に無効にしたい場合（[セキュリティ](/glossary/セキュリティ/)上は推奨されませんが）はここで[チェック](/glossary/チェック/)を外します。
 
 **[API](/glossary/api/) [トークン](/glossary/トークン/)と基本認証の違い：**
 

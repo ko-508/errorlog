@@ -136,7 +136,7 @@ const response = await fetch(
 
 Prometheus の 400 [エラー](/glossary/エラー/)は管理 [UI](/glossary/ui/) で[確認](/glossary/確認/)するとより詳細な情報が得られます。Prometheus [ダッシュボード](/glossary/ダッシュボード/)（[デフォルト](/glossary/デフォルト/)では `http://localhost:9090`）の **Graph** タブに[クエリ](/glossary/クエリ/)を直接入力すると、PromQL の構文[エラー](/glossary/エラー/)が[リアルタイム](/glossary/リアルタイム/)に表示されます。[エラー](/glossary/エラー/)箇所を示すキャレット記号（`^`）が表示されるため、[修正](/glossary/修正/)が容易になります。
 
-また、Prometheus 2.40 以降では[クライアント](/glossary/クライアント/)側で[クエリ](/glossary/クエリ/)を事前に検証できる `promtool` [コマンド](/glossary/コマンド/)が提供されています。複雑な PromQL を[本番環境](/glossary/本番環境/)に[送信](/glossary/送信/)する前に、ローカル[環境](/glossary/環境/)で以下のように検証すると 400 [エラー](/glossary/エラー/)を事前に防ぐことができます。
+また、Prometheus 2.40 以降では[クライアント](/glossary/クライアント/)側で[クエリ](/glossary/クエリ/)を事前に[検証](/glossary/検証/)できる `promtool` [コマンド](/glossary/コマンド/)が提供されています。複雑な PromQL を[本番環境](/glossary/本番環境/)に[送信](/glossary/送信/)する前に、ローカル[環境](/glossary/環境/)で以下のように[検証](/glossary/検証/)すると 400 [エラー](/glossary/エラー/)を事前に防ぐことができます。
 
 ```bash
 promtool check query 'up{job="prometheus"} / rate(http_requests_total[5m])'

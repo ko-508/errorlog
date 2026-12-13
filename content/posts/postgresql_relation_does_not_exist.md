@@ -50,7 +50,7 @@ trend_incident: false
 
 ## 結論
 
-`relation "users" does not exist` は、対象がこの世に無いという意味ではありません。指定した名前を、今の接続から解決できなかったという意味です。[SQL](/glossary/sql/) の状態[コード](/glossary/コード/)は 42P01、名称は undefined_table です。
+`relation "users" does not exist` は、対象がこの世に無いという意味ではありません。指定した名前を、今の[接続](/glossary/接続/)から解決できなかったという意味です。[SQL](/glossary/sql/) の状態[コード](/glossary/コード/)は 42P01、名称は undefined_table です。
 
 relation は[テーブル](/glossary/テーブル/)だけを指しません。公式[ドキュメント](/glossary/ドキュメント/)は、pg_class が[インデックス](/glossary/インデックス/)、シーケンス、ビュー、実体化ビューなども扱い、これらをまとめて relation と呼ぶと説明しています。
 
@@ -60,7 +60,7 @@ relation は[テーブル](/glossary/テーブル/)だけを指しません。�
 
 ## 最初に確認すること
 
-今の接続がどこを見ているかを[確認](/glossary/確認/)します。
+今の[接続](/glossary/接続/)がどこを見ているかを[確認](/glossary/確認/)します。
 
 ```sql
 SELECT current_database(), current_user;
@@ -139,7 +139,7 @@ ALTER TABLE "Users" RENAME TO users;
 
 ### 原因4：接続先が違う、または作られていない {#different-database-or-not-created}
 
-`current_database()` の値が想定と違う場合です。接続文字列や[環境変数](/glossary/環境変数/)が別の[データベース](/glossary/データベース/)を指していると、[サーバー](/glossary/サーバー/)と[ポート](/glossary/ポート/)は合っているため接続だけ成功し、作成の手順はもう一方へ適用されています。
+`current_database()` の値が想定と違う場合です。接続文字列や[環境変数](/glossary/環境変数/)が別の[データベース](/glossary/データベース/)を指していると、[サーバー](/glossary/サーバー/)と[ポート](/glossary/ポート/)は合っているため[接続](/glossary/接続/)だけ成功し、作成の手順はもう一方へ適用されています。
 
 ```sql
 SELECT current_database();
@@ -153,7 +153,7 @@ SELECT current_database();
 
 `permission denied for table ...`（42501）は、名前の解決が済んだあとの[権限](/glossary/権限/)検査で止まっています。[テーブル](/glossary/テーブル/)自体への[権限](/glossary/権限/)が足りないだけなら、この記事の文言にはなりません。[スキーマ](/glossary/スキーマ/)側の USAGE が足りない場合だけ、修飾の有無で文言が入れ替わります。
 
-`database "..." does not exist`（3D000）は、接続の段階で失敗しています。
+`database "..." does not exist`（3D000）は、[接続](/glossary/接続/)の段階で失敗しています。
 
 `relation "..." does not exist, skipping` は[エラー](/glossary/エラー/)ではなく[通知](/glossary/通知/)です。`IF EXISTS` を付けた[削除](/glossary/削除/)や変更で対象が無かったときに出ます。
 

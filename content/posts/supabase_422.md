@@ -12,7 +12,7 @@ related_services: ["JavaScript", "REST API", "SendGrid", "Mailgun", "Gmail"]
 ---
 ## エラーの概要
 
-Supabaseの422[エラー](/glossary/エラー/)は「Unprocessable Entity」を意味し、[リクエスト](/glossary/リクエスト/)の構文は正しいものの、[サーバー](/glossary/サーバー/)がデータの検証ルール違反を検出したときに発生します。Supabaseの[認証](/glossary/認証/)（Auth）機能では、[パスワード](/glossary/パスワード/)やメールアドレスの形式チェック、カスタムSMTP[設定](/glossary/設定/)の検証で特に頻繁に見られます。この[エラー](/glossary/エラー/)が返されると、[ユーザー](/glossary/ユーザー/)[登録](/glossary/登録/)や[パスワード](/glossary/パスワード/)変更などの認証処理が失敗します。
+Supabaseの422[エラー](/glossary/エラー/)は「Unprocessable Entity」を意味し、[リクエスト](/glossary/リクエスト/)の構文は正しいものの、[サーバー](/glossary/サーバー/)がデータの[検証](/glossary/検証/)ルール違反を検出したときに発生します。Supabaseの[認証](/glossary/認証/)（Auth）機能では、[パスワード](/glossary/パスワード/)やメールアドレスの形式[チェック](/glossary/チェック/)、カスタムSMTP[設定](/glossary/設定/)の[検証](/glossary/検証/)で特に頻繁に見られます。この[エラー](/glossary/エラー/)が返されると、[ユーザー](/glossary/ユーザー/)[登録](/glossary/登録/)や[パスワード](/glossary/パスワード/)変更などの認証処理が失敗します。
 
 ## 実際のエラーメッセージ例
 
@@ -40,7 +40,7 @@ Supabase JavaScript[クライアント](/glossary/クライアント/)から返�
 
 ### 原因1：パスワードが最低文字数を満たしていない
 
-Supabaseの[デフォルト設定](/glossary/デフォルト設定/)では、[パスワード](/glossary/パスワード/)は**最低6文字以上**である必要があります。これより短い[パスワード](/glossary/パスワード/)で[ユーザー](/glossary/ユーザー/)[登録](/glossary/登録/)や[パスワード](/glossary/パスワード/)変更を試みると、422[エラー](/glossary/エラー/)が返されます。[ユーザー](/glossary/ユーザー/)入力の検証を行わずに[API](/glossary/api/)に[送信](/glossary/送信/)している場合に発生することが多いです。
+Supabaseの[デフォルト設定](/glossary/デフォルト設定/)では、[パスワード](/glossary/パスワード/)は**最低6文字以上**である必要があります。これより短い[パスワード](/glossary/パスワード/)で[ユーザー](/glossary/ユーザー/)[登録](/glossary/登録/)や[パスワード](/glossary/パスワード/)変更を試みると、422[エラー](/glossary/エラー/)が返されます。[ユーザー](/glossary/ユーザー/)入力の[検証](/glossary/検証/)を行わずに[API](/glossary/api/)に[送信](/glossary/送信/)している場合に発生することが多いです。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -77,7 +77,7 @@ if (error) {
 
 ### 原因2：メールアドレスの形式が不正
 
-Supabaseは送信前にメールアドレス形式を厳密に検証します。スペースが含まれている、@記号が複数ある、[ドメイン](/glossary/ドメイン/)部分が不完全など、[RFC](/glossary/rfc/) 5322[標準](/glossary/標準/)から外れたアドレス形式では422[エラー](/glossary/エラー/)が発生します。[ユーザー](/glossary/ユーザー/)入力を整形せずに[送信](/glossary/送信/)している場合や、テストデータに誤りがある場合に多く見られます。
+Supabaseは送信前にメールアドレス形式を厳密に[検証](/glossary/検証/)します。スペースが含まれている、@記号が複数ある、[ドメイン](/glossary/ドメイン/)部分が不完全など、[RFC](/glossary/rfc/) 5322[標準](/glossary/標準/)から外れたアドレス形式では422[エラー](/glossary/エラー/)が発生します。[ユーザー](/glossary/ユーザー/)入力を整形せずに[送信](/glossary/送信/)している場合や、テストデータに誤りがある場合に多く見られます。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -117,7 +117,7 @@ if (error) {
 
 ### 原因3：Supabase AuthのカスタムSMTP設定またはメールテンプレート設定に問題がある
 
-Supabase Dashboardでカスタムメールプロバイダー（SendGrid、Mailgun等）を[設定](/glossary/設定/)した場合、認証情報の誤り、[テンプレート](/glossary/テンプレート/)[変数](/glossary/変数/)の不一致、または[メール](/glossary/メール/)送信設定の検証ルール違反で422[エラー](/glossary/エラー/)が発生することがあります。特に[環境変数](/glossary/環境変数/)の値が不完全であったり、[テンプレート](/glossary/テンプレート/)内の[変数](/glossary/変数/)が不正な形式である場合に顕著です。
+Supabase Dashboardでカスタムメールプロバイダー（SendGrid、Mailgun等）を[設定](/glossary/設定/)した場合、認証情報の誤り、[テンプレート](/glossary/テンプレート/)[変数](/glossary/変数/)の不一致、または[メール](/glossary/メール/)送信設定の[検証](/glossary/検証/)ルール違反で422[エラー](/glossary/エラー/)が発生することがあります。特に[環境変数](/glossary/環境変数/)の値が不完全であったり、[テンプレート](/glossary/テンプレート/)内の[変数](/glossary/変数/)が不正な形式である場合に顕著です。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -185,11 +185,11 @@ Supabaseの422[エラー](/glossary/エラー/)は**[プロジェクト](/glossa
 
 **Authentication > Providers > [メール](/glossary/メール/)[設定](/glossary/設定/)の[確認](/glossary/確認/)：**
 Supabase Dashboardの「Authentication」→「Providers」→「Email」で、以下の項目を[確認](/glossary/確認/)しましょう。
-- 「Confirm email」が有効になっている場合、メールアドレス形式の検証がより厳密になります。
+- 「Confirm email」が有効になっている場合、メールアドレス形式の[検証](/glossary/検証/)がより厳密になります。
 - 「Double confirm change」を有効にしている場合、[メール](/glossary/メール/)変更時の追加検証が動作します。
 
 **カスタムSMTP vs Supabase[標準](/glossary/標準/)[メール](/glossary/メール/)：**
-Supabaseの[標準](/glossary/標準/)[メール](/glossary/メール/)機能を使用している場合、制限が異なります。SendGridやMailgunなどを統合している場合は、各プロバイダー側の検証ルールも[確認](/glossary/確認/)が必要です。
+Supabaseの[標準](/glossary/標準/)[メール](/glossary/メール/)機能を使用している場合、制限が異なります。SendGridやMailgunなどを統合している場合は、各プロバイダー側の[検証](/glossary/検証/)ルールも[確認](/glossary/確認/)が必要です。
 
 **パスワードポリシーの[設定](/glossary/設定/)：**
 Supabase Dashboardの「Authentication」→「Policies」で、[パスワード](/glossary/パスワード/)の最小文字数、複雑性要件、有効期限などを[カスタマイズ](/glossary/カスタマイズ/)できます。[デフォルト](/glossary/デフォルト/)より厳しい[設定](/glossary/設定/)にしている場合は、そのルールに合わせた[バリデーション](/glossary/バリデーション/)を[フロントエンド](/glossary/フロントエンド/)に実装してください。

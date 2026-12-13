@@ -168,7 +168,7 @@ UnicodeDecodeError: 'utf-8' codec can't decode byte 0x93 in position 0: invalid 
 
 Pythonの既定値や地域設定だけに頼らず、[ファイル](/glossary/ファイル/)の[仕様](/glossary/仕様/)に合わせて指定してください。読み込み後には、日本語の内容やCSVの列名も[確認](/glossary/確認/)します。
 
-この記事の最小例は、[Linux](/glossary/linux/)上のCPython 3.12.14で文字[コード](/glossary/コード/)を明示して検証しました。[UTF-8](/glossary/utf-8/)の「あいうえお」をcp932で読むと、冒頭に掲載した`0x86`・位置8の[エラー](/glossary/エラー/)になりました。正しい指定による読み込み、逆方向の[エラー](/glossary/エラー/)、BOMの[処理](/glossary/処理/)、例外なしの文字化け、`-X utf8`による有効化も[確認](/glossary/確認/)しています。日本語[Windows](/glossary/windows/)の既定値での実行と、Python 3.15での実行は未検証です。
+この記事の最小例は、[Linux](/glossary/linux/)上のCPython 3.12.14で文字[コード](/glossary/コード/)を明示して[検証](/glossary/検証/)しました。[UTF-8](/glossary/utf-8/)の「あいうえお」をcp932で読むと、冒頭に掲載した`0x86`・位置8の[エラー](/glossary/エラー/)になりました。正しい指定による読み込み、逆方向の[エラー](/glossary/エラー/)、BOMの[処理](/glossary/処理/)、例外なしの文字化け、`-X utf8`による有効化も[確認](/glossary/確認/)しています。日本語[Windows](/glossary/windows/)の既定値での実行と、Python 3.15での実行は未検証です。
 
 ---
 

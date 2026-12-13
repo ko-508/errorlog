@@ -16,7 +16,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-`npm install`などで次の[エラー](/glossary/エラー/)が出る場合、npmが[HTTPS](/glossary/https/)[通信](/glossary/通信/)で検証した[証明書](/glossary/証明書/)の有効期限が切れています。
+`npm install`などで次の[エラー](/glossary/エラー/)が出る場合、npmが[HTTPS](/glossary/https/)[通信](/glossary/通信/)で[検証](/glossary/検証/)した[証明書](/glossary/証明書/)の有効期限が切れています。
 
 ```text
 npm error code CERT_HAS_EXPIRED
@@ -25,15 +25,15 @@ npm error errno CERT_HAS_EXPIRED
 
 最初に接続先[URL](/glossary/url/)とnpm[レジストリ](/glossary/レジストリ/)を[確認](/glossary/確認/)してください。公式[レジストリ](/glossary/レジストリ/)ではなく、社内[レジストリ](/glossary/レジストリ/)、ミラー、[プロキシ](/glossary/プロキシ/)を経由している場合は、その途中で提示された[証明書](/glossary/証明書/)が原因になることもあります。
 
-次にnpmの`ca`と`cafile`、Node.jsの[バージョン](/glossary/バージョン/)を[確認](/glossary/確認/)します。古いCA[証明書](/glossary/証明書/)が明示的に[設定](/glossary/設定/)されている場合は[設定](/glossary/設定/)を[更新](/glossary/更新/)し、Node.jsが古い場合は[サポート](/glossary/サポート/)中の版へ[更新](/glossary/更新/)します。[証明書](/glossary/証明書/)の検証を無効にする`strict-ssl=false`は、安全な解決方法ではありません。
+次にnpmの`ca`と`cafile`、Node.jsの[バージョン](/glossary/バージョン/)を[確認](/glossary/確認/)します。古いCA[証明書](/glossary/証明書/)が明示的に[設定](/glossary/設定/)されている場合は[設定](/glossary/設定/)を[更新](/glossary/更新/)し、Node.jsが古い場合は[サポート](/glossary/サポート/)中の版へ[更新](/glossary/更新/)します。[証明書](/glossary/証明書/)の[検証](/glossary/検証/)を無効にする`strict-ssl=false`は、安全な解決方法ではありません。
 
 ## CERT_HAS_EXPIREDの意味
 
 `CERT_HAS_EXPIRED`は、Node.jsの[TLS](/glossary/tls/)[処理](/glossary/処理/)が[返す](/glossary/返す/)X.509[証明書](/glossary/証明書/)[エラー](/glossary/エラー/)です。Node.js公式文書では「[証明書](/glossary/証明書/)の有効期限が切れている」状態として定義されています。
 
-npmは[パッケージ](/glossary/パッケージ/)や[メタデータ](/glossary/メタデータ/)を[HTTPS](/glossary/https/)で取得するとき、接続先から提示された[証明書](/glossary/証明書/)をNode.jsで検証します。[証明書](/glossary/証明書/)チェーンの検証対象に期限切れの[証明書](/glossary/証明書/)が含まれていると、npmは[通信](/glossary/通信/)を中止し、この[コード](/glossary/コード/)を表示します。
+npmは[パッケージ](/glossary/パッケージ/)や[メタデータ](/glossary/メタデータ/)を[HTTPS](/glossary/https/)で取得するとき、接続先から提示された[証明書](/glossary/証明書/)をNode.jsで[検証](/glossary/検証/)します。[証明書](/glossary/証明書/)チェーンの検証対象に期限切れの[証明書](/glossary/証明書/)が含まれていると、npmは[通信](/glossary/通信/)を中止し、この[コード](/glossary/コード/)を表示します。
 
-[エラー](/glossary/エラー/)は[パッケージ](/glossary/パッケージ/)の依存関係や`package-lock.json`の内容そのものを示すものではありません。[DNS](/glossary/dns/)解決とTCP接続の後に行われる[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の検証で失敗しています。[Node.js公式のTLSエラーコード一覧](https://nodejs.org/api/tls.html#x509-certificate-error-codes)で定義を[確認](/glossary/確認/)できます。
+[エラー](/glossary/エラー/)は[パッケージ](/glossary/パッケージ/)の依存関係や`package-lock.json`の内容そのものを示すものではありません。[DNS](/glossary/dns/)解決とTCP[接続](/glossary/接続/)の後に行われる[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の[検証](/glossary/検証/)で失敗しています。[Node.js公式のTLSエラーコード一覧](https://nodejs.org/api/tls.html#x509-certificate-error-codes)で定義を[確認](/glossary/確認/)できます。
 
 ## 最初に接続先と設定を確認する
 
@@ -43,7 +43,7 @@ npmは[パッケージ](/glossary/パッケージ/)や[メタデータ](/glossar
 npm config get registry
 ```
 
-`https://registry.npmjs.org/`以外が表示された場合は、社内[レジストリ](/glossary/レジストリ/)やミラーの[証明書](/glossary/証明書/)を[確認](/glossary/確認/)します。ただし、[レジストリ](/glossary/レジストリ/)が公式[URL](/glossary/url/)でも、[HTTPS](/glossary/https/)[プロキシ](/glossary/プロキシ/)が[通信](/glossary/通信/)を中継していれば、実際に検証している[証明書](/glossary/証明書/)は[プロキシ](/glossary/プロキシ/)が発行したものかもしれません。
+`https://registry.npmjs.org/`以外が表示された場合は、社内[レジストリ](/glossary/レジストリ/)やミラーの[証明書](/glossary/証明書/)を[確認](/glossary/確認/)します。ただし、[レジストリ](/glossary/レジストリ/)が公式[URL](/glossary/url/)でも、[HTTPS](/glossary/https/)[プロキシ](/glossary/プロキシ/)が[通信](/glossary/通信/)を中継していれば、実際に[検証](/glossary/検証/)している[証明書](/glossary/証明書/)は[プロキシ](/glossary/プロキシ/)が発行したものかもしれません。
 
 続いて、Node.jsの[バージョン](/glossary/バージョン/)とnpmの証明書設定を[確認](/glossary/確認/)します。
 
@@ -70,7 +70,7 @@ $env:NODE_EXTRA_CA_CERTS
 
 ## 接続先やプロキシの証明書が期限切れの場合
 
-社内[レジストリ](/glossary/レジストリ/)、[キャッシュ](/glossary/キャッシュ/)用ミラー、[HTTPS](/glossary/https/)[プロキシ](/glossary/プロキシ/)などの[証明書](/glossary/証明書/)が期限切れなら、[サーバー](/glossary/サーバー/)または[プロキシ](/glossary/プロキシ/)側で[証明書](/glossary/証明書/)を[更新](/glossary/更新/)する必要があります。利用者側でnpmの検証を無効にしても、期限切れそのものは解消しません。
+社内[レジストリ](/glossary/レジストリ/)、[キャッシュ](/glossary/キャッシュ/)用ミラー、[HTTPS](/glossary/https/)[プロキシ](/glossary/プロキシ/)などの[証明書](/glossary/証明書/)が期限切れなら、[サーバー](/glossary/サーバー/)または[プロキシ](/glossary/プロキシ/)側で[証明書](/glossary/証明書/)を[更新](/glossary/更新/)する必要があります。利用者側でnpmの[検証](/glossary/検証/)を無効にしても、期限切れそのものは解消しません。
 
 OpenSSLを利用できる[環境](/glossary/環境/)では、実際の接続先ホストを指定して[証明書](/glossary/証明書/)の有効期間を[確認](/glossary/確認/)できます。
 
@@ -85,9 +85,9 @@ openssl s_client -connect example.com:443 -servername example.com < /dev/null 2>
 
 ## npmのcaまたはcafileが古い場合
 
-npmの`ca`は、[レジストリ](/glossary/レジストリ/)との[SSL](/glossary/ssl/)接続で信頼するCA[証明書](/glossary/証明書/)を直接指定する[設定](/glossary/設定/)です。`cafile`は、1つ以上のCA[証明書](/glossary/証明書/)を含む[ファイル](/glossary/ファイル/)の[パス](/glossary/パス/)を指定します。どちらも既定値は`null`です。[npm公式のconfig文書](https://docs.npmjs.com/cli/v11/using-npm/config/#ca)に[仕様](/glossary/仕様/)があります。
+npmの`ca`は、[レジストリ](/glossary/レジストリ/)との[SSL](/glossary/ssl/)[接続](/glossary/接続/)で信頼するCA[証明書](/glossary/証明書/)を直接指定する[設定](/glossary/設定/)です。`cafile`は、1つ以上のCA[証明書](/glossary/証明書/)を含む[ファイル](/glossary/ファイル/)の[パス](/glossary/パス/)を指定します。どちらも既定値は`null`です。[npm公式のconfig文書](https://docs.npmjs.com/cli/v11/using-npm/config/#ca)に[仕様](/glossary/仕様/)があります。
 
-過去に社内CAや古い[証明書](/glossary/証明書/)を[登録](/glossary/登録/)し、その[設定](/glossary/設定/)だけが残っていると、現在の正しい[証明書](/glossary/証明書/)チェーンを検証できないことがあります。[設定](/glossary/設定/)が不要になったことを[確認](/glossary/確認/)できた場合は[削除](/glossary/削除/)します。
+過去に社内CAや古い[証明書](/glossary/証明書/)を[登録](/glossary/登録/)し、その[設定](/glossary/設定/)だけが残っていると、現在の正しい[証明書](/glossary/証明書/)チェーンを[検証](/glossary/検証/)できないことがあります。[設定](/glossary/設定/)が不要になったことを[確認](/glossary/確認/)できた場合は[削除](/glossary/削除/)します。
 
 ```bash
 npm config delete ca
@@ -102,7 +102,7 @@ npm config get cafile
 npm install
 ```
 
-社内[プロキシ](/glossary/プロキシ/)への接続に独自CAが必要な[環境](/glossary/環境/)では、[設定](/glossary/設定/)を単に[削除](/glossary/削除/)すると別の[証明書](/glossary/証明書/)[エラー](/glossary/エラー/)へ変わります。その場合は、管理者から現在有効なCA[証明書](/glossary/証明書/)を受け取り、`cafile`の参照先を[更新](/glossary/更新/)してください。
+社内[プロキシ](/glossary/プロキシ/)への[接続](/glossary/接続/)に独自CAが必要な[環境](/glossary/環境/)では、[設定](/glossary/設定/)を単に[削除](/glossary/削除/)すると別の[証明書](/glossary/証明書/)[エラー](/glossary/エラー/)へ変わります。その場合は、管理者から現在有効なCA[証明書](/glossary/証明書/)を受け取り、`cafile`の参照先を[更新](/glossary/更新/)してください。
 
 ```bash
 npm config set cafile /path/to/current-corporate-ca.pem
@@ -160,7 +160,7 @@ npm install
 npm config set strict-ssl false
 ```
 
-npmの`strict-ssl`は、[HTTPS](/glossary/https/)で[レジストリ](/glossary/レジストリ/)へアクセスするときに[SSL](/glossary/ssl/)鍵の検証を行うかを決める[設定](/glossary/設定/)です。`false`にすると、通信相手の正当性を[証明書](/glossary/証明書/)で[確認](/glossary/確認/)できなくなり、改ざんされた[パッケージ](/glossary/パッケージ/)や認証情報の窃取を防げないおそれがあります。
+npmの`strict-ssl`は、[HTTPS](/glossary/https/)で[レジストリ](/glossary/レジストリ/)へアクセスするときに[SSL](/glossary/ssl/)鍵の[検証](/glossary/検証/)を行うかを決める[設定](/glossary/設定/)です。`false`にすると、通信相手の正当性を[証明書](/glossary/証明書/)で[確認](/glossary/確認/)できなくなり、改ざんされた[パッケージ](/glossary/パッケージ/)や認証情報の窃取を防げないおそれがあります。
 
 すでに無効にしていた場合は、原因となった[証明書](/glossary/証明書/)やCA[設定](/glossary/設定/)を[修正](/glossary/修正/)したうえで元に戻します。
 
@@ -169,7 +169,7 @@ npm config set strict-ssl true
 npm config get strict-ssl
 ```
 
-同様に、`NODE_TLS_REJECT_UNAUTHORIZED=0`も[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の検証を無効にするため、回避策として使わないでください。
+同様に、`NODE_TLS_REJECT_UNAUTHORIZED=0`も[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の[検証](/glossary/検証/)を無効にするため、回避策として使わないでください。
 
 ## 設定の出所を確認する
 
@@ -186,15 +186,15 @@ npm config get globalconfig
 
 ## 近い証明書エラーとの違い
 
-`SELF_SIGNED_CERT_IN_CHAIN`は、[証明書](/glossary/証明書/)チェーンに自己署名証明書があり、信頼できない場合に出ます。`UNABLE_TO_GET_ISSUER_CERT_LOCALLY`は、発行元証明書をローカルで取得できず、チェーンを検証できない状態です。
+`SELF_SIGNED_CERT_IN_CHAIN`は、[証明書](/glossary/証明書/)チェーンに自己署名証明書があり、信頼できない場合に出ます。`UNABLE_TO_GET_ISSUER_CERT_LOCALLY`は、発行元証明書をローカルで取得できず、チェーンを[検証](/glossary/検証/)できない状態です。
 
 `CERT_NOT_YET_VALID`は、[証明書](/glossary/証明書/)の有効期間がまだ始まっていない場合の[エラー](/glossary/エラー/)です。`CERT_HAS_EXPIRED`は、有効期間がすでに終了した場合に[対応](/glossary/対応/)します。
 
-`ECONNRESET`は通信中に接続が切断された状態、`EAI_AGAIN`は一時的な名前解決失敗です。どちらも[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の有効期限とは調べる場所が異なります。
+`ECONNRESET`は通信中に[接続](/glossary/接続/)が切断された状態、`EAI_AGAIN`は一時的な名前解決失敗です。どちらも[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の有効期限とは調べる場所が異なります。
 
 ## 解決手順のまとめ
 
-最初に[エラー](/glossary/エラー/)付近の[URL](/glossary/url/)と`npm config get registry`を[確認](/glossary/確認/)し、どの[レジストリ](/glossary/レジストリ/)、ミラー、[プロキシ](/glossary/プロキシ/)へ接続しているかを特定します。接続先が提示する[証明書](/glossary/証明書/)の期限が切れていれば、[サーバー](/glossary/サーバー/)または[プロキシ](/glossary/プロキシ/)側で[更新](/glossary/更新/)してください。
+最初に[エラー](/glossary/エラー/)付近の[URL](/glossary/url/)と`npm config get registry`を[確認](/glossary/確認/)し、どの[レジストリ](/glossary/レジストリ/)、ミラー、[プロキシ](/glossary/プロキシ/)へ[接続](/glossary/接続/)しているかを特定します。接続先が提示する[証明書](/glossary/証明書/)の期限が切れていれば、[サーバー](/glossary/サーバー/)または[プロキシ](/glossary/プロキシ/)側で[更新](/glossary/更新/)してください。
 
 次に`npm config get ca`と`npm config get cafile`を調べます。不要な古い[設定](/glossary/設定/)なら[削除](/glossary/削除/)し、社内CAが必要なら信頼できる配布元から新しい[証明書](/glossary/証明書/)を取得して差し替えます。
 

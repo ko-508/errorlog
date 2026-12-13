@@ -198,13 +198,13 @@ Web [UI](/glossary/ui/) からパイプラインを手動[トリガー](/glossar
 
 以下の手順で詳細を[確認](/glossary/確認/)してください。
 
-**1. [設定ファイル](/glossary/設定ファイル/)の詳細な検証：**
+**1. [設定ファイル](/glossary/設定ファイル/)の詳細な[検証](/glossary/検証/)：**
 
 ```bash
 circleci config validate .circleci/config.yml --strict
 ```
 
-`--strict` オプションで、より詳細な検証ルールが適用されます。
+`--strict` オプションで、より詳細な[検証](/glossary/検証/)ルールが適用されます。
 
 **2. [API](/glossary/api/) [レスポンス](/glossary/レスポンス/)の完全な内容を[確認](/glossary/確認/)：**
 

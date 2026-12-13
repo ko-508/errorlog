@@ -31,7 +31,7 @@ own issue tracker.
 
 この[エラー](/glossary/エラー/)は、apply中に新しく確定した値を使って計画を[更新](/glossary/更新/)したところ、providerが最初のplanと両立しない結果を返したことを示します。[エラー](/glossary/エラー/)本文にもあるとおり、基本的にはprovider側の不整合として扱います。
 
-ただし、[エラー](/glossary/エラー/)に表示された[リソース](/glossary/リソース/)が不具合の発生元とは限りません。その[リソース](/glossary/リソース/)が参照している上流[リソース](/glossary/リソース/)の値がapply中に変わり、下流で不整合として検出される場合があります。
+ただし、[エラー](/glossary/エラー/)に表示された[リソース](/glossary/リソース/)が[不具合](/glossary/不具合/)の発生元とは限りません。その[リソース](/glossary/リソース/)が参照している上流[リソース](/glossary/リソース/)の値がapply中に変わり、下流で不整合として検出される場合があります。
 
 失敗後は同じapplyをすぐに繰り返さず、次の順番で[確認](/glossary/確認/)してください。
 
@@ -41,7 +41,7 @@ terraform providers
 terraform plan
 ```
 
-applyの途中まで変更が反映されている可能性があります。取り直したplanを[確認](/glossary/確認/)したうえで、providerの既知の不具合、直前の[バージョン](/glossary/バージョン/)変更、外部からの[インフラ](/glossary/インフラ/)変更を調べます。
+applyの途中まで変更が反映されている可能性があります。取り直したplanを[確認](/glossary/確認/)したうえで、providerの既知の[不具合](/glossary/不具合/)、直前の[バージョン](/glossary/バージョン/)変更、外部からの[インフラ](/glossary/インフラ/)変更を調べます。
 
 ## Provider produced inconsistent final planとは
 
@@ -163,7 +163,7 @@ refresh-onlyは実際の[インフラ](/glossary/インフラ/)を変更せず�
 
 ### issueを確認・報告するときの情報
 
-[エラー](/glossary/エラー/)本文が`Provider produced`なら、まず該当providerのissueを[検索](/glossary/検索/)します。同じ[リソース](/glossary/リソース/)名と属性名、providerの[バージョン](/glossary/バージョン/)を組み合わせると、既知の不具合や回避策を見つけやすくなります。
+[エラー](/glossary/エラー/)本文が`Provider produced`なら、まず該当providerのissueを[検索](/glossary/検索/)します。同じ[リソース](/glossary/リソース/)名と属性名、providerの[バージョン](/glossary/バージョン/)を組み合わせると、既知の[不具合](/glossary/不具合/)や回避策を見つけやすくなります。
 
 報告時には、少なくとも次の情報を揃えます。
 
@@ -182,7 +182,7 @@ refresh-onlyは実際の[インフラ](/glossary/インフラ/)を変更せず�
 
 `Provider produced invalid plan`は、providerが最初のplan作成時に無効な計画を返した場合の[エラー](/glossary/エラー/)です。今回の`inconsistent final plan`は、apply中に未確定値が確定し、計画を[更新](/glossary/更新/)した段階で矛盾が見つかっています。
 
-`Provider produced inconsistent result after apply`は、[リソース](/glossary/リソース/)を実際に変更した後、providerが報告した最終状態と計画が一致しない場合に出ます。どちらもproviderの不具合として扱われますが、検出される段階が異なります。
+`Provider produced inconsistent result after apply`は、[リソース](/glossary/リソース/)を実際に変更した後、providerが報告した最終状態と計画が一致しない場合に出ます。どちらもproviderの[不具合](/glossary/不具合/)として扱われますが、検出される段階が異なります。
 
 `Terraform produced inconsistent final plan`は、Terraform Core側の問題です。[エラー](/glossary/エラー/)の主語が`Provider`か`Terraform`かで、調査対象と報告先が変わります。
 
@@ -196,6 +196,6 @@ refresh-onlyは実際の[インフラ](/glossary/インフラ/)を変更せず�
 
 [エラー](/glossary/エラー/)に表示された[リソース](/glossary/リソース/)だけでなく、その[リソース](/glossary/リソース/)が参照している上流の値も[確認](/glossary/確認/)してください。下流[リソース](/glossary/リソース/)で不整合が検出されても、原因は上流のproviderにある場合があります。
 
-失敗後は通常のplanを取り直し、一部だけ適用されていないかを[確認](/glossary/確認/)します。refresh-onlyは外部変更をstateへ受け入れる場合だけ、planを[確認](/glossary/確認/)してから使用してください。providerの不具合を直す一般的な再試行手段ではありません。
+失敗後は通常のplanを取り直し、一部だけ適用されていないかを[確認](/glossary/確認/)します。refresh-onlyは外部変更をstateへ受け入れる場合だけ、planを[確認](/glossary/確認/)してから使用してください。providerの[不具合](/glossary/不具合/)を直す一般的な再試行手段ではありません。
 
 免責事項：本記事の内容は一般的なTerraform[環境](/glossary/環境/)を前提としています。providerの[更新](/glossary/更新/)・切り戻しやstateの変更を行う前に、plan、[バックアップ](/glossary/バックアップ/)、ロックファイルの差分、実際の[インフラ](/glossary/インフラ/)への影響を[確認](/glossary/確認/)してください。

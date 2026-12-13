@@ -26,7 +26,7 @@ Unable to connect to the server: dial tcp: lookup api.example.com: no such host
 The connection to the server 127.0.0.1:6443 was refused - did you specify the right host or port?
 ```
 
-どちらもkubectlから[Kubernetes](/glossary/kubernetes/) [API](/glossary/api/)[サーバー](/glossary/サーバー/)へ接続できていません。ただし、直す場所は後半の文言によって異なります。
+どちらもkubectlから[Kubernetes](/glossary/kubernetes/) [API](/glossary/api/)[サーバー](/glossary/サーバー/)へ[接続](/glossary/接続/)できていません。ただし、直す場所は後半の文言によって異なります。
 
 | 後半の文言 | 最初に疑う場所 |
 |---|---|
@@ -48,7 +48,7 @@ kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
 
 ## Unable to connect to the serverとは
 
-kubectlは、kubeconfigから[API](/glossary/api/)[サーバー](/glossary/サーバー/)の場所、接続に使う認証情報、現在のcontextを読み取ります。その情報を使って接続を試み、名前解決、TCP接続、[TLS](/glossary/tls/)接続などの段階で失敗すると、`Unable to connect to the server`が表示されます。
+kubectlは、kubeconfigから[API](/glossary/api/)[サーバー](/glossary/サーバー/)の場所、[接続](/glossary/接続/)に使う認証情報、現在のcontextを読み取ります。その情報を使って[接続](/glossary/接続/)を試み、名前解決、TCP[接続](/glossary/接続/)、[TLS](/glossary/tls/)[接続](/glossary/接続/)などの段階で失敗すると、`Unable to connect to the server`が表示されます。
 
 kubectlの実装では、接続時の[エラー](/glossary/エラー/)が`connection refused`を含む場合だけ、次の専用メッセージへ変換します。
 
@@ -56,7 +56,7 @@ kubectlの実装では、接続時の[エラー](/glossary/エラー/)が`connec
 The connection to the server <host>:<port> was refused - did you specify the right host or port?
 ```
 
-それ以外の接続[エラー](/glossary/エラー/)は、元の原因を後ろに付けた次の形式になります。
+それ以外の[接続](/glossary/接続/)[エラー](/glossary/エラー/)は、元の原因を後ろに付けた次の形式になります。
 
 ```text
 Unable to connect to the server: <接続に失敗した理由>
@@ -68,7 +68,7 @@ Unable to connect to the server: <接続に失敗した理由>
 
 ## kubeconfigとcontextを確認する
 
-kubectlが接続に使う情報はkubeconfigにあります。まず、利用できるcontextと現在選ばれているcontextを[確認](/glossary/確認/)します。
+kubectlが[接続](/glossary/接続/)に使う情報はkubeconfigにあります。まず、利用できるcontextと現在選ばれているcontextを[確認](/glossary/確認/)します。
 
 ```bash
 kubectl config get-contexts
@@ -76,7 +76,7 @@ kubectl config current-context
 kubectl config view --minify
 ```
 
-`--minify`を付けると、現在のcontextに関係するclusterとuserへ表示を絞れます。`server:`に書かれた[URL](/glossary/url/)が、接続したいクラスターの[API](/glossary/api/)[サーバー](/glossary/サーバー/)か[確認](/glossary/確認/)してください。
+`--minify`を付けると、現在のcontextに関係するclusterとuserへ表示を絞れます。`server:`に書かれた[URL](/glossary/url/)が、[接続](/glossary/接続/)したいクラスターの[API](/glossary/api/)[サーバー](/glossary/サーバー/)か[確認](/glossary/確認/)してください。
 
 kubeconfigの読み込み規則は次の順序です。
 
@@ -109,13 +109,13 @@ kubectl --kubeconfig=/path/to/config config view --minify
 kubectl --kubeconfig=/path/to/config get nodes
 ```
 
-この指定で接続できるなら、クラスターではなく、通常実行時に読み込まれているkubeconfigやcontextが原因です。
+この指定で[接続](/glossary/接続/)できるなら、クラスターではなく、通常実行時に読み込まれているkubeconfigやcontextが原因です。
 
-`error: no configuration has been provided`や`cluster has no server defined`が出る場合は、TCP接続より前に[設定](/glossary/設定/)の読み込みで止まっています。クラスター管理者または利用している[クラウド](/glossary/クラウド/)・ローカルクラスターの公式手順から、kubeconfigを取得し直してください。入手元が不明なkubeconfigは、[認証](/glossary/認証/)[プラグイン](/glossary/プラグイン/)などを通じて[コード](/glossary/コード/)を実行する可能性があるため使用しないでください。
+`error: no configuration has been provided`や`cluster has no server defined`が出る場合は、TCP[接続](/glossary/接続/)より前に[設定](/glossary/設定/)の読み込みで止まっています。クラスター管理者または利用している[クラウド](/glossary/クラウド/)・ローカルクラスターの公式手順から、kubeconfigを取得し直してください。入手元が不明なkubeconfigは、[認証](/glossary/認証/)[プラグイン](/glossary/プラグイン/)などを通じて[コード](/glossary/コード/)を実行する可能性があるため使用しないでください。
 
 ## connection refusedの対処
 
-次の文言は、指定されたホストと[ポート](/glossary/ポート/)へのTCP接続が拒否された場合に表示されます。
+次の文言は、指定されたホストと[ポート](/glossary/ポート/)へのTCP[接続](/glossary/接続/)が拒否された場合に表示されます。
 
 ```text
 The connection to the server <host>:<port> was refused - did you specify the right host or port?
@@ -131,7 +131,7 @@ kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
 
 `localhost:8080`や、削除済みクラスターの[IPアドレス](/glossary/ipアドレス/)が出る場合は、正しいkubeconfigを取得し直します。minikubeなどのローカルクラスターを使っている場合は、クラスター自体が起動しているかも[確認](/glossary/確認/)してください。
 
-管理対象のクラスターなら、control planeや[API](/glossary/api/)[サーバー](/glossary/サーバー/)前段の[ロードバランサー](/glossary/ロードバランサー/)が正常かを管理画面や[監視](/glossary/監視/)から[確認](/glossary/確認/)します。利用者側から接続できないという理由だけで、control planeを再起動しないでください。VPN、接続元制限、誤ったcontextでも同じように利用不能になるためです。
+管理対象のクラスターなら、control planeや[API](/glossary/api/)[サーバー](/glossary/サーバー/)前段の[ロードバランサー](/glossary/ロードバランサー/)が正常かを管理画面や[監視](/glossary/監視/)から[確認](/glossary/確認/)します。利用者側から[接続](/glossary/接続/)できないという理由だけで、control planeを再起動しないでください。VPN、接続元制限、誤ったcontextでも同じように利用不能になるためです。
 
 ## no such host・timeoutの対処
 
@@ -148,7 +148,7 @@ kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}{"\n"}'
 nslookup api.example.com
 ```
 
-社内[DNS](/glossary/dns/)やプライベート[DNS](/glossary/dns/)でのみ解決できるホストなら、VPNへ接続してから再確認します。クラスターを再作成したあとに古いホスト名が残っている場合は、[DNS設定](/glossary/dns設定/)を手作業で書き換えるのではなく、正しいkubeconfigを取得し直してください。
+社内[DNS](/glossary/dns/)やプライベート[DNS](/glossary/dns/)でのみ解決できるホストなら、VPNへ[接続](/glossary/接続/)してから再確認します。クラスターを再作成したあとに古いホスト名が残っている場合は、[DNS設定](/glossary/dns設定/)を手作業で書き換えるのではなく、正しいkubeconfigを取得し直してください。
 
 `i/o timeout`や`TLS handshake timeout`の場合は、接続先へ応答が返る前に制限時間を超えています。VPN、[ファイアウォール](/glossary/ファイアウォール/)、[プロキシ](/glossary/プロキシ/)、[API](/glossary/api/)[サーバー](/glossary/サーバー/)前段の[ロードバランサー](/glossary/ロードバランサー/)を[確認](/glossary/確認/)します。
 
@@ -158,19 +158,19 @@ nslookup api.example.com
 curl --connect-timeout 5 https://api.example.com:6443/readyz
 ```
 
-認証情報を付けていないため、`401 Unauthorized`や`403 Forbidden`が返る場合があります。ただし、その応答が返るなら[DNS](/glossary/dns/)、TCP、[TLS](/glossary/tls/)の接続は少なくとも成立しています。
+認証情報を付けていないため、`401 Unauthorized`や`403 Forbidden`が返る場合があります。ただし、その応答が返るなら[DNS](/glossary/dns/)、TCP、[TLS](/glossary/tls/)の[接続](/glossary/接続/)は少なくとも成立しています。
 
-自己署名証明書などでcurlの検証だけが失敗する場合、経路の[確認](/glossary/確認/)に限って`-k`を使う方法もあります。
+自己署名証明書などでcurlの[検証](/glossary/検証/)だけが失敗する場合、経路の[確認](/glossary/確認/)に限って`-k`を使う方法もあります。
 
 ```bash
 curl -k --connect-timeout 5 https://api.example.com:6443/readyz
 ```
 
-`-k`は[サーバー](/glossary/サーバー/)[証明書](/glossary/証明書/)の検証を無効にします。中間者攻撃を検出できなくなるため、恒久的な[設定](/glossary/設定/)や通常の[API](/glossary/api/)操作には使用しないでください。kubectl側の[TLS](/glossary/tls/)検証を無効にする解決策でもありません。
+`-k`は[サーバー](/glossary/サーバー/)[証明書](/glossary/証明書/)の[検証](/glossary/検証/)を無効にします。中間者攻撃を検出できなくなるため、恒久的な[設定](/glossary/設定/)や通常の[API](/glossary/api/)操作には使用しないでください。kubectl側の[TLS](/glossary/tls/)[検証](/glossary/検証/)を無効にする解決策でもありません。
 
 ## TLSエラーの対処
 
-`Unable to connect to the server:`の後ろに`x509:`や`tls:`がある場合は、[API](/glossary/api/)[サーバー](/glossary/サーバー/)には接続を試みていますが、[証明書](/glossary/証明書/)の検証または[TLS](/glossary/tls/)ハンドシェイクに失敗しています。
+`Unable to connect to the server:`の後ろに`x509:`や`tls:`がある場合は、[API](/glossary/api/)[サーバー](/glossary/サーバー/)には[接続](/glossary/接続/)を試みていますが、[証明書](/glossary/証明書/)の[検証](/glossary/検証/)または[TLS](/glossary/tls/)ハンドシェイクに失敗しています。
 
 よくある原因は次のとおりです。
 
@@ -199,9 +199,9 @@ kubectl config view --minify
 
 `Error from server (NotFound)`や`the server could not find the requested resource`は、[API](/glossary/api/)[サーバー](/glossary/サーバー/)から応答を受け取っています。[リソース](/glossary/リソース/)名、namespace、[API](/glossary/api/)の種類や[バージョン](/glossary/バージョン/)が調査対象です。
 
-`error: no configuration has been provided`は、接続を試す前にkubeconfigを読み込めなかった[エラー](/glossary/エラー/)です。`Unable to connect to the server`とは発生段階が異なります。
+`error: no configuration has been provided`は、[接続](/glossary/接続/)を試す前にkubeconfigを読み込めなかった[エラー](/glossary/エラー/)です。`Unable to connect to the server`とは発生段階が異なります。
 
-Podの`Pending`、`CrashLoopBackOff`、`ImagePullBackOff`は、[API](/glossary/api/)[サーバー](/glossary/サーバー/)へ接続したあとに[確認](/glossary/確認/)できるワークロード側の状態です。kubectl自体が接続できない今回の[エラー](/glossary/エラー/)とは分けて考えます。
+Podの`Pending`、`CrashLoopBackOff`、`ImagePullBackOff`は、[API](/glossary/api/)[サーバー](/glossary/サーバー/)へ[接続](/glossary/接続/)したあとに[確認](/glossary/確認/)できるワークロード側の状態です。kubectl自体が[接続](/glossary/接続/)できない今回の[エラー](/glossary/エラー/)とは分けて考えます。
 
 ## 解決手順のまとめ
 
@@ -211,6 +211,6 @@ Podの`Pending`、`CrashLoopBackOff`、`ImagePullBackOff`は、[API](/glossary/a
 
 接続先が正しければ、後半の文言に従って切り分けます。`connection refused`は[API](/glossary/api/)[サーバー](/glossary/サーバー/)と[ポート](/glossary/ポート/)、`no such host`は[DNS](/glossary/dns/)とVPN、`timeout`は経路と[ファイアウォール](/glossary/ファイアウォール/)、`x509`や`tls`は[証明書](/glossary/証明書/)と接続先名を[確認](/glossary/確認/)します。
 
-`curl -k`や`insecure-skip-tls-verify`で警告を消すことを解決策にしないでください。[TLS](/glossary/tls/)検証を外して到達性を[確認](/glossary/確認/)した場合も、最終的には正しいCAとkubeconfigでkubectlが接続できる状態へ戻す必要があります。
+`curl -k`や`insecure-skip-tls-verify`で警告を消すことを解決策にしないでください。[TLS](/glossary/tls/)[検証](/glossary/検証/)を外して到達性を[確認](/glossary/確認/)した場合も、最終的には正しいCAとkubeconfigでkubectlが[接続](/glossary/接続/)できる状態へ戻す必要があります。
 
-免責事項：本記事の内容は一般的な[Kubernetes](/glossary/kubernetes/)[環境](/glossary/環境/)を前提としています。kubeconfigには認証情報や外部[コマンド](/glossary/コマンド/)の[設定](/glossary/設定/)が含まれる場合があります。共有、公開、編集を行う前に内容を[確認](/glossary/確認/)し、[TLS](/glossary/tls/)検証や[アクセス制御](/glossary/アクセス制御/)を無効化しないでください。
+免責事項：本記事の内容は一般的な[Kubernetes](/glossary/kubernetes/)[環境](/glossary/環境/)を前提としています。kubeconfigには認証情報や外部[コマンド](/glossary/コマンド/)の[設定](/glossary/設定/)が含まれる場合があります。共有、公開、編集を行う前に内容を[確認](/glossary/確認/)し、[TLS](/glossary/tls/)[検証](/glossary/検証/)や[アクセス制御](/glossary/アクセス制御/)を無効化しないでください。

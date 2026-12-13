@@ -76,7 +76,7 @@ kubectl top pods -A
 
 **原因2: etcdの破損またはディスク容量不足**
 
-Minikubeが使用するディスク[容量](/glossary/容量/)が枯渇すると、etcd（クラスター状態を管理するキーバリュー型ストア）への書き込みに失敗し、スナップショット破損や[データベース](/glossary/データベース/)不整合が発生します。その結果、[API](/glossary/api/)[サーバー](/glossary/サーバー/)がetcdへの接続に失敗し500[エラー](/glossary/エラー/)を返すようになります。
+Minikubeが使用するディスク[容量](/glossary/容量/)が枯渇すると、etcd（クラスター状態を管理するキーバリュー型ストア）への書き込みに失敗し、スナップショット破損や[データベース](/glossary/データベース/)不整合が発生します。その結果、[API](/glossary/api/)[サーバー](/glossary/サーバー/)がetcdへの[接続](/glossary/接続/)に失敗し500[エラー](/glossary/エラー/)を返すようになります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -176,9 +176,9 @@ minikube start --driver=kvm2  # Linux の場合
 minikube start --driver=hyperv  # Windows の場合
 ```
 
-**2. etcdスナップショットの一貫性チェック**
+**2. etcdスナップショットの一貫性[チェック](/glossary/チェック/)**
 
-etcdが破損している場合、単なる再起動では解決しません。etcdのデータベーススナップショットを検証する必要があります。
+etcdが破損している場合、単なる再起動では解決しません。etcdのデータベーススナップショットを[検証](/glossary/検証/)する必要があります。
 
 ```bash
 # etcd の状態確認（要 etcdctl）

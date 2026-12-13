@@ -74,7 +74,7 @@ probeは、kubeletが[コンテナ](/glossary/コンテナ/)へ定期的に行�
 | 方式 | 成功条件の中心 |
 |---|---|
 | `httpGet` | [HTTP](/glossary/http/) statusが200以上400未満 |
-| `tcpSocket` | 指定したportへTCP接続できる |
+| `tcpSocket` | 指定したportへTCP[接続](/glossary/接続/)できる |
 | `exec` | [コンテナ](/glossary/コンテナ/)内で実行したcommandが終了[コード](/glossary/コード/)0を[返す](/glossary/返す/) |
 | `grpc` | [gRPC](/glossary/grpc/) Health Checking Protocolが成功を[返す](/glossary/返す/) |
 
@@ -167,7 +167,7 @@ kubectl get pod <Pod名> -n <名前空間> -o yaml
 
 DeploymentやHelm valuesだけでなく、作成済みPodの値を見ます。chartの既定値、mutating admission、環境別overrideによって、想定と実値が違う場合があります。
 
-第四に、probeと同じ経路を[確認](/glossary/確認/)します。[HTTP](/glossary/http/)とTCP probeはkubeletがNode側からPod IPへ接続します。[コンテナ](/glossary/コンテナ/)内の `localhost` で成功しても、Pod IPのportで待ち受けていなければprobeは失敗します。
+第四に、probeと同じ経路を[確認](/glossary/確認/)します。[HTTP](/glossary/http/)とTCP probeはkubeletがNode側からPod IPへ[接続](/glossary/接続/)します。[コンテナ](/glossary/コンテナ/)内の `localhost` で成功しても、Pod IPのportで待ち受けていなければprobeは失敗します。
 
 ```bash
 kubectl get pod <Pod名> -n <名前空間> -o wide
@@ -188,7 +188,7 @@ Liveness probe failed: Get "http://10.244.1.17:8080/healthz":
 dial tcp 10.244.1.17:8080: connect: connection refused
 ```
 
-`connection refused` は、接続先IPまでは到達したものの、そのportで接続を受け付けていない状態です。[アプリ](/glossary/アプリ/)の待受port、containerPort、probeの `port` を照合します。
+`connection refused` は、接続先IPまでは到達したものの、そのportで[接続](/glossary/接続/)を受け付けていない状態です。[アプリ](/glossary/アプリ/)の待受port、containerPort、probeの `port` を照合します。
 
 **Before（[アプリ](/glossary/アプリ/)は8080、probeは8081）：**
 
@@ -237,7 +237,7 @@ kubectl exec -n <名前空間> <Pod名> -c <コンテナ名> -- \
   sh -c 'ss -lnt || netstat -lnt'
 ```
 
-[コンテナ](/glossary/コンテナ/)内だけで[確認](/glossary/確認/)する必要があるなら `exec` probeも選択肢ですが、単に[設定](/glossary/設定/)ミスを隠すために変更しないでください。実際の利用者がPod[ネットワーク](/glossary/ネットワーク/)経由で接続するなら、その経路で成功する必要があります。
+[コンテナ](/glossary/コンテナ/)内だけで[確認](/glossary/確認/)する必要があるなら `exec` probeも選択肢ですが、単に[設定](/glossary/設定/)ミスを隠すために変更しないでください。実際の利用者がPod[ネットワーク](/glossary/ネットワーク/)経由で[接続](/glossary/接続/)するなら、その経路で成功する必要があります。
 
 ### 原因3：起動完了前にliveness probeが始まる
 

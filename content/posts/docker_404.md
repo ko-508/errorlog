@@ -93,7 +93,7 @@ docker pull myteam/internal-tool
 
 ## 補足：404に見えて別の問題
 
-push や pull の相手が実は[レジストリ](/glossary/レジストリ/)ではない（[ポート](/glossary/ポート/)番号の誤りなどで通常のウェブサーバーに接続している）場合、相手の[返す](/glossary/返す/) [HTML](/glossary/html/) の404を [JSON](/glossary/json/) として解析できない旨の[エラー](/glossary/エラー/)（error parsing [HTTP](/glossary/http/) 404 response body: invalid character '<' ...）になります。この場合の調査対象は名前ではなく接続先です。また、[レジストリ](/glossary/レジストリ/)に到達できない場合（[DNS](/glossary/dns/) 解決の失敗や接続[タイムアウト](/glossary/タイムアウト/)）は404ではなく接続系の[エラー](/glossary/エラー/)文言になります。404は「相手まで届いたうえで、見つからなかった」ことの証拠なので、経路の問題とは切り分けて考えられます。
+push や pull の相手が実は[レジストリ](/glossary/レジストリ/)ではない（[ポート](/glossary/ポート/)番号の誤りなどで通常のウェブサーバーに[接続](/glossary/接続/)している）場合、相手の[返す](/glossary/返す/) [HTML](/glossary/html/) の404を [JSON](/glossary/json/) として解析できない旨の[エラー](/glossary/エラー/)（error parsing [HTTP](/glossary/http/) 404 response body: invalid character '<' ...）になります。この場合の調査対象は名前ではなく接続先です。また、[レジストリ](/glossary/レジストリ/)に到達できない場合（[DNS](/glossary/dns/) 解決の失敗や[接続](/glossary/接続/)[タイムアウト](/glossary/タイムアウト/)）は404ではなく接続系の[エラー](/glossary/エラー/)文言になります。404は「相手まで届いたうえで、見つからなかった」ことの証拠なので、経路の問題とは切り分けて考えられます。
 
 ## 切り分けの順序
 
@@ -123,7 +123,7 @@ docker pull docker.io/<ユーザー名>/<イメージ名>:<タグ>
 
 ## Editor's Note
 
-原因3の名前空間の欠落を示す実例として、[Docker](/glossary/docker/) 公式フォーラムの長期スレッドがあります（[Docker push - Error - requested access to the resource is denied](https://forums.docker.com/t/docker-push-error-requested-access-to-the-resource-is-denied/64468)、2018年開始）。docker login は成功しているのに push が denied: requested access to the resource is denied で失敗するという報告で、出力に The push refers to a repository [docker.io/library/[プロジェクト](/glossary/プロジェクト/)名] とあることから、[ユーザー名](/glossary/ユーザー名/)を省いた名前が公式[イメージ](/glossary/イメージ/)の領域（library/）への操作として解釈されていたことが分かります。回答は、<ユーザー名>/<イメージ名> の形で[タグ](/glossary/タグ/)を付け直して push するというもので、その後も2024年に至るまで同種の報告と同じ解決が繰り返し書き込まれています。この記事は pull の404を中心に扱いましたが、名前空間の欠落という原因は push でも pull でも同じ形で現れる、ということを示す実例です。
+原因3の名前空間の欠落を示す実例として、[Docker](/glossary/docker/) 公式フォーラムの長期[スレッド](/glossary/スレッド/)があります（[Docker push - Error - requested access to the resource is denied](https://forums.docker.com/t/docker-push-error-requested-access-to-the-resource-is-denied/64468)、2018年開始）。docker login は成功しているのに push が denied: requested access to the resource is denied で失敗するという報告で、出力に The push refers to a repository [docker.io/library/[プロジェクト](/glossary/プロジェクト/)名] とあることから、[ユーザー名](/glossary/ユーザー名/)を省いた名前が公式[イメージ](/glossary/イメージ/)の領域（library/）への操作として解釈されていたことが分かります。回答は、<ユーザー名>/<イメージ名> の形で[タグ](/glossary/タグ/)を付け直して push するというもので、その後も2024年に至るまで同種の報告と同じ解決が繰り返し書き込まれています。この記事は pull の404を中心に扱いましたが、名前空間の欠落という原因は push でも pull でも同じ形で現れる、ということを示す実例です。
 
 [Docker](/glossary/docker/) の404は、文言が「どこで見つからなかったか」を最初に教えてくれます。名前を打ち直す前に、手元・[タグ](/glossary/タグ/)・[リポジトリ](/glossary/リポジトリ/)のどの話なのかを文言で確定することが確実な近道です。
 

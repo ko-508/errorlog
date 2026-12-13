@@ -15,7 +15,7 @@ trend_incident: false
 
 ## 結論
 
-`connection refused` は PostgreSQL が生成した文言ではありません。接続先の [OS](/glossary/os/) が接続要求を拒んだときの `ECONNREFUSED` を、libpq が `strerror()` の結果としてそのまま転記したものです。実装では、接続に失敗した箇所で `SOCK_STRERROR(errorno, ...)` の結果を先頭に置き、その後ろに助言の1行を足しています。
+`connection refused` は PostgreSQL が生成した文言ではありません。接続先の [OS](/glossary/os/) が接続要求を拒んだときの `ECONNREFUSED` を、libpq が `strerror()` の結果としてそのまま転記したものです。実装では、[接続](/glossary/接続/)に失敗した箇所で `SOCK_STRERROR(errorno, ...)` の結果を先頭に置き、その後ろに助言の1行を足しています。
 
 この由来から、[確認](/glossary/確認/)すべき範囲がほぼ確定します。要求は指定した相手と[ポート](/glossary/ポート/)まで届いており、そこで待ち受けている相手がいなかったという意味です。したがって、[パスワード](/glossary/パスワード/)、`pg_hba.conf`、[ロール](/glossary/ロール/)、[データベース](/glossary/データベース/)名は一切関係ありません。これらの問題であれば、接続自体は成立したうえで PostgreSQL 側の `FATAL` が返ります。
 
@@ -23,9 +23,9 @@ trend_incident: false
 
 ## エラーが発生する処理段階
 
-[クライアント](/glossary/クライアント/)が接続を確立するまでには段階があります。`connection refused` は最初の段階、つまり `connect()` の呼び出しで止まっています。
+[クライアント](/glossary/クライアント/)が[接続](/glossary/接続/)を確立するまでには段階があります。`connection refused` は最初の段階、つまり `connect()` の呼び出しで止まっています。
 
-第一段階は接続先の決定です。libpq は `host` から名前を引き、`hostaddr` があればそちらを使います。第二段階が実際の接続で、ここで拒否されると `connection refused` になります。第三段階が起動時のやり取りで、[データベース](/glossary/データベース/)名と利用者名を送ります。第四段階が[認証](/glossary/認証/)で、`pg_hba.conf` の照合と[パスワード](/glossary/パスワード/)の[確認](/glossary/確認/)が行われます。
+第一段階は接続先の決定です。libpq は `host` から名前を引き、`hostaddr` があればそちらを使います。第二段階が実際の[接続](/glossary/接続/)で、ここで拒否されると `connection refused` になります。第三段階が起動時のやり取りで、[データベース](/glossary/データベース/)名と利用者名を送ります。第四段階が[認証](/glossary/認証/)で、`pg_hba.conf` の照合と[パスワード](/glossary/パスワード/)の[確認](/glossary/確認/)が行われます。
 
 第二段階で止まっているということは、PostgreSQL の[プロセス](/glossary/プロセス/)がこの要求を一度も見ていないということです。[サーバー](/glossary/サーバー/)の[ログ](/glossary/ログ/)にも何も残りません。[ログ](/glossary/ログ/)を探しても記録が無いのは異常ではなく、この段階で止まっている証拠です。
 
@@ -46,7 +46,7 @@ psql: error: connection to server at "localhost" (::1), port 5432 failed: Connec
 ss -ltnp | grep 5432
 ```
 
-行が1つも出なければ、[サーバー](/glossary/サーバー/)が動いていないか、別の[ポート](/glossary/ポート/)で待ち受けています。行が出た場合は、左側の住所欄を見てください。`127.0.0.1:5432` なら[ネットワーク](/glossary/ネットワーク/)越しの接続は拒否され、`0.0.0.0:5432` または `*:5432` なら受け付けます。
+行が1つも出なければ、[サーバー](/glossary/サーバー/)が動いていないか、別の[ポート](/glossary/ポート/)で待ち受けています。行が出た場合は、左側の住所欄を見てください。`127.0.0.1:5432` なら[ネットワーク](/glossary/ネットワーク/)越しの[接続](/glossary/接続/)は拒否され、`0.0.0.0:5432` または `*:5432` なら受け付けます。
 
 ## 原因別の確認方法と解決策
 
@@ -74,15 +74,15 @@ sudo systemctl start postgresql
 
 ### 原因2：待ち受けの住所に自分が含まれていない
 
-[サーバー](/glossary/サーバー/)は動いているのに、[ネットワーク](/glossary/ネットワーク/)越しからだけ拒否される場合です。`listen_addresses` の既定値は `localhost` で、公式[ドキュメント](/glossary/ドキュメント/)には、この値では[サーバー](/glossary/サーバー/)自身からの折り返し接続だけが許されると明記されています。
+[サーバー](/glossary/サーバー/)は動いているのに、[ネットワーク](/glossary/ネットワーク/)越しからだけ拒否される場合です。`listen_addresses` の既定値は `localhost` で、公式[ドキュメント](/glossary/ドキュメント/)には、この値では[サーバー](/glossary/サーバー/)自身からの折り返し[接続](/glossary/接続/)だけが許されると明記されています。
 
-確認方法は現在値の照会です。手元から接続できるなら、こちらが確実です。
+確認方法は現在値の照会です。手元から[接続](/glossary/接続/)できるなら、こちらが確実です。
 
 ```sql
 SHOW listen_addresses;
 ```
 
-接続できない場合は[設定ファイル](/glossary/設定ファイル/)を直接読みます。
+[接続](/glossary/接続/)できない場合は[設定ファイル](/glossary/設定ファイル/)を直接読みます。
 
 ```bash
 grep -n "^listen_addresses" /etc/postgresql/*/main/postgresql.conf
@@ -152,15 +152,15 @@ docker compose exec app psql "host=db port=5432 dbname=app user=app"
 
 ## 近いエラーとの境界
 
-`could not connect to server: No such file or directory` は、TCP ではなく Unix ドメインソケットで接続しようとして、指定した経路にソケットが無い場合です。libpq は接続先がソケットのとき、助言の文言を「そのソケットで待ち受けているか」に切り替えます。助言の1行を読めば、TCP とソケットのどちらで試したかが分かります。
+`could not connect to server: No such file or directory` は、TCP ではなく Unix ドメインソケットで[接続](/glossary/接続/)しようとして、指定した経路にソケットが無い場合です。libpq は接続先がソケットのとき、助言の文言を「そのソケットで待ち受けているか」に切り替えます。助言の1行を読めば、TCP とソケットのどちらで試したかが分かります。
 
 応答が返らないまま時間切れになる場合は、要求が相手に届いていません。経路の遮断か、住所そのものの誤りです。`connection refused` とは逆に、相手まで届いていないことを示します。
 
-`no pg_hba.conf entry for host` は接続が成立したあとの[認証](/glossary/認証/)段階です。要求は PostgreSQL に届いており、照合の規則に合う行が無かったという意味になります。
+`no pg_hba.conf entry for host` は[接続](/glossary/接続/)が成立したあとの[認証](/glossary/認証/)段階です。要求は PostgreSQL に届いており、照合の規則に合う行が無かったという意味になります。
 
 `password authentication failed for user` も[認証](/glossary/認証/)段階です。行の照合までは通り、[パスワード](/glossary/パスワード/)の[確認](/glossary/確認/)で落ちています。
 
-`FATAL:  database "app" does not exist` や `FATAL:  role "app" does not exist` は、さらに後の段階です。いずれも接続は成立しています。
+`FATAL:  database "app" does not exist` や `FATAL:  role "app" does not exist` は、さらに後の段階です。いずれも[接続](/glossary/接続/)は成立しています。
 
 判断の目安は単純です。`FATAL` で始まる文言が返っていれば PostgreSQL が応答しており、`connection refused` なら応答していません。
 
@@ -172,7 +172,7 @@ libpq の[エラー](/glossary/エラー/)文は2つの部品を連結して作�
 
 助言の1行も、接続先の種類で切り替わります。TCP なら `Is the server running on that host and accepting TCP/IP connections?`、ソケットなら `Is the server running locally and accepting connections on that socket?` です。
 
-`listen_addresses` については、公式[ドキュメント](/glossary/ドキュメント/)が役割の違いを明示しています。誰が接続してよいかを決めるのは `pg_hba.conf` の側で、`listen_addresses` はどの接続面が接続要求を受け付けるかを決めます。前者が通す[設定](/glossary/設定/)でも、後者に含まれていなければ要求は届きません。
+`listen_addresses` については、公式[ドキュメント](/glossary/ドキュメント/)が役割の違いを明示しています。誰が[接続](/glossary/接続/)してよいかを決めるのは `pg_hba.conf` の側で、`listen_addresses` はどの接続面が接続要求を受け付けるかを決めます。前者が通す[設定](/glossary/設定/)でも、後者に含まれていなければ要求は届きません。
 
 ## バージョン差・注意点
 

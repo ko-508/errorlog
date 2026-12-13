@@ -170,7 +170,7 @@ docker-container ドライバーでは、状態が `buildx_buildkit_<ノード�
 
 組み立てが通ったのに[イメージ](/glossary/イメージ/)が見当たらない状態は、失敗ではありません。既定以外のドライバーで作った結果を手元の一覧へ入れるには `--load` が必要です（[buildx_build.md](https://github.com/docker/buildx/blob/master/docs/reference/buildx_build.md)）。
 
-組み立て後の実行で起きる事象や、[Docker](/glossary/docker/) の[デーモン](/glossary/デーモン/)へ接続できない状態は範囲外です。後者は [Docker の Cannot connect to the Docker daemon の記事](/posts/docker_cannot_connect_daemon/)が扱います。
+組み立て後の実行で起きる事象や、[Docker](/glossary/docker/) の[デーモン](/glossary/デーモン/)へ[接続](/glossary/接続/)できない状態は範囲外です。後者は [Docker の Cannot connect to the Docker daemon の記事](/posts/docker_cannot_connect_daemon/)が扱います。
 
 ## 切り分けの順序
 

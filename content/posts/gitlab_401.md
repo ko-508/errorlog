@@ -12,7 +12,7 @@ trend_incident: true
 ---
 ## エラーの概要
 
-GitLab で 401 Unauthorized [エラー](/glossary/エラー/)が発生する場合、[クライアント](/glossary/クライアント/)からの[リクエスト](/glossary/リクエスト/)が[認証](/glossary/認証/)されていない、または認証情報が無効であることを示しています。GitLab [API](/glossary/api/) へのアクセス、[Git](/glossary/git/) クローン、パイプラインからの[リソース](/glossary/リソース/)取得など、[認証](/glossary/認証/)が必要な操作全般で発生する可能性があります。この[エラー](/glossary/エラー/)が出た場合、提供された[トークン](/glossary/トークン/)や認証情報を[確認](/glossary/確認/)し、それらの有効性と形式を検証する必要があります。
+GitLab で 401 Unauthorized [エラー](/glossary/エラー/)が発生する場合、[クライアント](/glossary/クライアント/)からの[リクエスト](/glossary/リクエスト/)が[認証](/glossary/認証/)されていない、または認証情報が無効であることを示しています。GitLab [API](/glossary/api/) へのアクセス、[Git](/glossary/git/) クローン、パイプラインからの[リソース](/glossary/リソース/)取得など、[認証](/glossary/認証/)が必要な操作全般で発生する可能性があります。この[エラー](/glossary/エラー/)が出た場合、提供された[トークン](/glossary/トークン/)や認証情報を[確認](/glossary/確認/)し、それらの有効性と形式を[検証](/glossary/検証/)する必要があります。
 
 ## 実際のエラーメッセージ例
 
@@ -157,7 +157,7 @@ GitLab には「Deploy Token」という別種の[トークン](/glossary/トー
 
 **Self-hosted GitLab での [SSL](/glossary/ssl/) [証明書](/glossary/証明書/)[エラー](/glossary/エラー/)：**
 
-オンプレミスの GitLab [サーバー](/glossary/サーバー/)を使用している場合、自己署名 [SSL](/glossary/ssl/) [証明書](/glossary/証明書/)により `curl` や `git` [コマンド](/glossary/コマンド/)が接続を拒否し、結果的に 401 のような[認証](/glossary/認証/)[エラー](/glossary/エラー/)が表示されることがあります。この場合、`curl -k` フラグを使うか、システムの信頼されたルート CA に[証明書](/glossary/証明書/)を追加してください。
+オンプレミスの GitLab [サーバー](/glossary/サーバー/)を使用している場合、自己署名 [SSL](/glossary/ssl/) [証明書](/glossary/証明書/)により `curl` や `git` [コマンド](/glossary/コマンド/)が[接続](/glossary/接続/)を拒否し、結果的に 401 のような[認証](/glossary/認証/)[エラー](/glossary/エラー/)が表示されることがあります。この場合、`curl -k` フラグを使うか、システムの信頼されたルート CA に[証明書](/glossary/証明書/)を追加してください。
 
 ## それでも解決しない場合
 
@@ -169,7 +169,7 @@ self-hosted GitLab の場合、[サーバー](/glossary/サーバー/)の `/var/
 sudo tail -f /var/log/gitlab/gitlab-rails/production.log | grep 401
 ```
 
-**[トークン](/glossary/トークン/)の有効性を[スクリプト](/glossary/スクリプト/)で検証：**
+**[トークン](/glossary/トークン/)の有効性を[スクリプト](/glossary/スクリプト/)で[検証](/glossary/検証/)：**
 
 以下の[コマンド](/glossary/コマンド/)で[トークン](/glossary/トークン/)が有効か即座に[確認](/glossary/確認/)できます。
 

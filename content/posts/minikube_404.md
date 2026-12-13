@@ -184,7 +184,7 @@ docker logs <container-id>
 
 **Minikube の [DNS](/glossary/dns/) [設定](/glossary/設定/)による Service [検索](/glossary/検索/)の失敗**
 
-Minikube 内の Service に対して Pod から接続できない場合、Minikube の [DNS](/glossary/dns/) [キャッシュ](/glossary/キャッシュ/)が[リセット](/glossary/リセット/)されていない可能性があります。Service を[削除](/glossary/削除/)・再作成した直後に 404 が返される場合は、[DNS](/glossary/dns/) の キャッシュクリアを試みてください。
+Minikube 内の Service に対して Pod から[接続](/glossary/接続/)できない場合、Minikube の [DNS](/glossary/dns/) [キャッシュ](/glossary/キャッシュ/)が[リセット](/glossary/リセット/)されていない可能性があります。Service を[削除](/glossary/削除/)・再作成した直後に 404 が返される場合は、[DNS](/glossary/dns/) の キャッシュクリアを試みてください。
 
 ```bash
 minikube ssh
@@ -204,7 +204,7 @@ kubectl get pod my-app -v=8
 
 **Minikube の[リソース](/glossary/リソース/)定義を[確認](/glossary/確認/)する**
 
-Pod や Deployment の定義[ファイル](/glossary/ファイル/)を[確認](/glossary/確認/)し、[メタデータ](/glossary/メタデータ/)が正確に記述されているか検証してください。
+Pod や Deployment の定義[ファイル](/glossary/ファイル/)を[確認](/glossary/確認/)し、[メタデータ](/glossary/メタデータ/)が正確に記述されているか[検証](/glossary/検証/)してください。
 
 ```bash
 kubectl get pod my-app -o yaml

@@ -125,7 +125,7 @@ npm config delete https-proxy --location=user
 
 ## VPNとDockerの名前解決を確認する
 
-社内の取得先や[プロキシ](/glossary/プロキシ/)は、社内[DNS](/glossary/dns/)でのみ名前を解決できる構成があります。その場合はVPNへの接続と、指定された[DNS](/glossary/dns/)が使われているかを[確認](/glossary/確認/)します。外部の[DNS](/glossary/dns/)へ変更しても、社内の名前を解決できるとは限りません。
+社内の取得先や[プロキシ](/glossary/プロキシ/)は、社内[DNS](/glossary/dns/)でのみ名前を解決できる構成があります。その場合はVPNへの[接続](/glossary/接続/)と、指定された[DNS](/glossary/dns/)が使われているかを[確認](/glossary/確認/)します。外部の[DNS](/glossary/dns/)へ変更しても、社内の名前を解決できるとは限りません。
 
 [Docker](/glossary/docker/)では、ホストで成功するか、[コンテナ](/glossary/コンテナ/)で成功するかを分けて調べます。ホストでのみ成功する場合は、[コンテナ](/glossary/コンテナ/)が使う[DNS](/glossary/dns/)と[ネットワーク](/glossary/ネットワーク/)を[確認](/glossary/確認/)します。
 
@@ -147,7 +147,7 @@ docker exec container_name cat /etc/resolv.conf
 |---|---|
 | `ENOTFOUND` | 名前解決が失敗。対象ホスト、[設定](/glossary/設定/)、実行環境を[確認](/glossary/確認/) |
 | `EAI_AGAIN` | 名前解決の一時的な失敗。接続状態や再発の有無を[確認](/glossary/確認/) |
-| `ECONNRESET` | [通信](/glossary/通信/)が[リセット](/glossary/リセット/)された。途中の接続や中継機器を[確認](/glossary/確認/) |
+| `ECONNRESET` | [通信](/glossary/通信/)が[リセット](/glossary/リセット/)された。途中の[接続](/glossary/接続/)や中継機器を[確認](/glossary/確認/) |
 | `ETIMEDOUT` | [処理](/glossary/処理/)が時間内に完了しなかった。失敗箇所を[ログ](/glossary/ログ/)で[確認](/glossary/確認/) |
 | `CERT_HAS_EXPIRED` | [証明書](/glossary/証明書/)の期限に関する失敗。対象証明書を[確認](/glossary/確認/) |
 

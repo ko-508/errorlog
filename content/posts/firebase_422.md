@@ -14,7 +14,7 @@ related_services: ["REST API", "JavaScript SDK"]
 
 ## エラーの概要
 
-Firebase で 422 [エラー](/glossary/エラー/)が返される場合、[HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)自体は正しい形式ですが、[送信](/glossary/送信/)されたデータが Firebase のセキュリティルールまたは検証ルールを満たしていないことを意味します。Realtime Database、Cloud Firestore、Authentication、Cloud Functions など複数のサービスで発生する可能性があり、[データベース](/glossary/データベース/)のルール違反や[スキーマ](/glossary/スキーマ/)検証[エラー](/glossary/エラー/)が主な原因です。
+Firebase で 422 [エラー](/glossary/エラー/)が返される場合、[HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)自体は正しい形式ですが、[送信](/glossary/送信/)されたデータが Firebase のセキュリティルールまたは[検証](/glossary/検証/)ルールを満たしていないことを意味します。Realtime Database、Cloud Firestore、Authentication、Cloud Functions など複数のサービスで発生する可能性があり、[データベース](/glossary/データベース/)のルール違反や[スキーマ](/glossary/スキーマ/)[検証](/glossary/検証/)[エラー](/glossary/エラー/)が主な原因です。
 
 ## 実際のエラーメッセージ例
 
@@ -78,7 +78,7 @@ firebase.database().ref('users/' + uid).set({
 
 ### 原因2：Cloud Firestore のドキュメントスキーマ検証エラー
 
-Firestore でセキュリティルールに `allow write if request.resource.data.keys().hasAll(['requiredField'])` のような検証を[設定](/glossary/設定/)している場合、要求される[フィールド](/glossary/フィールド/)が不足していると 422 [エラー](/glossary/エラー/)が返されます。
+Firestore でセキュリティルールに `allow write if request.resource.data.keys().hasAll(['requiredField'])` のような[検証](/glossary/検証/)を[設定](/glossary/設定/)している場合、要求される[フィールド](/glossary/フィールド/)が不足していると 422 [エラー](/glossary/エラー/)が返されます。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）**
 
@@ -113,7 +113,7 @@ await db.collection('products').add({
 
 ### 原因3：Firebase Authentication の入力値検証エラー
 
-Firebase Authentication では、メールアドレスや[パスワード](/glossary/パスワード/)の形式、長さが検証されており、これを満たさないと 422 [エラー](/glossary/エラー/)が返されることがあります。特にカスタム[認証](/glossary/認証/)[トークン](/glossary/トークン/)や弱い[パスワード](/glossary/パスワード/)[設定](/glossary/設定/)で発生します。
+Firebase Authentication では、メールアドレスや[パスワード](/glossary/パスワード/)の形式、長さが[検証](/glossary/検証/)されており、これを満たさないと 422 [エラー](/glossary/エラー/)が返されることがあります。特にカスタム[認証](/glossary/認証/)[トークン](/glossary/トークン/)や弱い[パスワード](/glossary/パスワード/)[設定](/glossary/設定/)で発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）**
 
@@ -137,7 +137,7 @@ firebase.auth().createUserWithEmailAndPassword(
 
 ### Realtime Database の REST API 使用時
 
-[REST](/glossary/rest/) [API](/glossary/api/) で直接書き込む場合、`Content-Type: application/json` [ヘッダー](/glossary/ヘッダー/)が正しく[設定](/glossary/設定/)されていないと 422 が返ることがあります。また、`.validate` ルールで `newData.isNumber()` や `newData.isString()` のような[データ型](/glossary/データ型/)チェックが厳密に定義されている場合、型が一致しないデータを[送信](/glossary/送信/)すると即座に[エラー](/glossary/エラー/)が返されます。
+[REST](/glossary/rest/) [API](/glossary/api/) で直接書き込む場合、`Content-Type: application/json` [ヘッダー](/glossary/ヘッダー/)が正しく[設定](/glossary/設定/)されていないと 422 が返ることがあります。また、`.validate` ルールで `newData.isNumber()` や `newData.isString()` のような[データ型](/glossary/データ型/)[チェック](/glossary/チェック/)が厳密に定義されている場合、型が一致しないデータを[送信](/glossary/送信/)すると即座に[エラー](/glossary/エラー/)が返されます。
 
 ```bash
 # Before: ヘッダーなしで送信（エラーが出やすい）
@@ -151,7 +151,7 @@ curl -X PUT https://<your-project>.firebaseio.com/users/user1.json \
 
 ### Cloud Functions でのバリデーション
 
-Cloud Functions から Firestore にデータを書き込む場合、関数内で入力値の[バリデーション](/glossary/バリデーション/)が不十分だと、ルール検証で 422 が返されます。関数側で事前に値を検証することが重要です。
+Cloud Functions から Firestore にデータを書き込む場合、関数内で入力値の[バリデーション](/glossary/バリデーション/)が不十分だと、ルール[検証](/glossary/検証/)で 422 が返されます。関数側で事前に値を[検証](/glossary/検証/)することが重要です。
 
 ```javascript
 // Before: バリデーションなしで書き込み

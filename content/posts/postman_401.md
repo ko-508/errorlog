@@ -16,7 +16,7 @@ top_queries:
 
 ## エラーの概要
 
-Postmanで401[エラー](/glossary/エラー/)が返される場合、[テスト](/glossary/テスト/)対象の[API](/glossary/api/)が、[リクエスト](/glossary/リクエスト/)の認証情報を検証した際に失敗したことを意味します。[API](/glossary/api/)[サーバー](/glossary/サーバー/)側は「[認証](/glossary/認証/)されていない[リクエスト](/glossary/リクエスト/)」と判定し、その[レスポンス](/glossary/レスポンス/)として401 Unauthorizedを返しています。これはPostmanの設定不備や[トークン](/glossary/トークン/)期限切れなど、[クライアント](/glossary/クライアント/)側の原因がほとんどです。
+Postmanで401[エラー](/glossary/エラー/)が返される場合、[テスト](/glossary/テスト/)対象の[API](/glossary/api/)が、[リクエスト](/glossary/リクエスト/)の認証情報を[検証](/glossary/検証/)した際に失敗したことを意味します。[API](/glossary/api/)[サーバー](/glossary/サーバー/)側は「[認証](/glossary/認証/)されていない[リクエスト](/glossary/リクエスト/)」と判定し、その[レスポンス](/glossary/レスポンス/)として401 Unauthorizedを返しています。これはPostmanの設定不備や[トークン](/glossary/トークン/)期限切れなど、[クライアント](/glossary/クライアント/)側の原因がほとんどです。
 
 ## 実際のエラーメッセージ例
 
@@ -137,7 +137,7 @@ if (!storedToken || (currentTime - tokenTimestamp) > tokenExpiresIn) {
 
 1. [API](/glossary/api/)プロバイダーの[認証](/glossary/認証/)[エンドポイント](/glossary/エンドポイント/)（例：`/oauth/token`）にアクセスし、新しい[トークン](/glossary/トークン/)を取得
 2. 取得した[トークン](/glossary/トークン/)をPostmanの[環境変数](/glossary/環境変数/)に[保存](/glossary/保存/)
-3. Pre-request Scriptを使用して、[リクエスト](/glossary/リクエスト/)送信前に自動的に[トークン](/glossary/トークン/)期限をチェック
+3. Pre-request Scriptを使用して、[リクエスト](/glossary/リクエスト/)送信前に自動的に[トークン](/glossary/トークン/)期限を[チェック](/glossary/チェック/)
 4. 期限切れの場合は自動更新する[ロジック](/glossary/ロジック/)を組み込む
 
 ### 原因3：環境変数に認証情報がセットされていない
@@ -191,7 +191,7 @@ Postmanの[環境変数](/glossary/環境変数/)はローカル（Current Value
 以下の確認手順を実施してください：
 
 **ネットワークトラフィックを[確認](/glossary/確認/)**
-Postmanの[コンソール](/glossary/コンソール/)を開き（左下の「Console」[ボタン](/glossary/ボタン/)）、[送信](/glossary/送信/)されたリクエストヘッダーと、[API](/glossary/api/)[サーバー](/glossary/サーバー/)から返されたレスポンスヘッダーを[確認](/glossary/確認/)します。特に`Authorization`[ヘッダー](/glossary/ヘッダー/)が正しく[送信](/glossary/送信/)されているか、[レスポンス](/glossary/レスポンス/)に`WWW-Authenticate`[ヘッダー](/glossary/ヘッダー/)が含まれているかをチェック。
+Postmanの[コンソール](/glossary/コンソール/)を開き（左下の「Console」[ボタン](/glossary/ボタン/)）、[送信](/glossary/送信/)されたリクエストヘッダーと、[API](/glossary/api/)[サーバー](/glossary/サーバー/)から返されたレスポンスヘッダーを[確認](/glossary/確認/)します。特に`Authorization`[ヘッダー](/glossary/ヘッダー/)が正しく[送信](/glossary/送信/)されているか、[レスポンス](/glossary/レスポンス/)に`WWW-Authenticate`[ヘッダー](/glossary/ヘッダー/)が含まれているかを[チェック](/glossary/チェック/)。
 
 **[API](/glossary/api/)[ドキュメント](/glossary/ドキュメント/)を再確認**
 認証方式（Bearer Token、[API](/glossary/api/) Key、Basic Auth等）、[トークン](/glossary/トークン/)の取得方法、[トークン](/glossary/トークン/)に必要な[スコープ](/glossary/スコープ/)やパーミッション、ホスト名や[エンドポイント](/glossary/エンドポイント/)の[URL](/glossary/url/)形式が正確か、公式[ドキュメント](/glossary/ドキュメント/)で改めて[確認](/glossary/確認/)します。

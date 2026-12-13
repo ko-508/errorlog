@@ -228,7 +228,7 @@ StorageClassが `volumeBindingMode: WaitForFirstConsumer` の場合、PVCがPod�
 
 ### 原因3：CSIドライバーが失敗ノードに登録されていない
 
-永続ボリュームの多くは、CSIという[ストレージ](/glossary/ストレージ/)接続の共通方式を使います。次の文言なら、失敗したノードのkubeletが必要なCSIドライバーを使える状態ではありません。
+永続ボリュームの多くは、CSIという[ストレージ](/glossary/ストレージ/)[接続](/glossary/接続/)の共通方式を使います。次の文言なら、失敗したノードのkubeletが必要なCSIドライバーを使える状態ではありません。
 
 ```text
 driver name disk.csi.example.com not found in the list of registered CSI drivers
@@ -258,7 +258,7 @@ CSIドライバーの名前空間や[コンテナ](/glossary/コンテナ/)名�
 
 ### 原因4：ボリュームの接続が終わっていない
 
-[ネットワーク](/glossary/ネットワーク/)接続型や[クラウド](/glossary/クラウド/)のブロックストレージでは、ノードへの接続と、ノード内でのマウントが別の段階です。
+[ネットワーク](/glossary/ネットワーク/)接続型や[クラウド](/glossary/クラウド/)のブロックストレージでは、ノードへの[接続](/glossary/接続/)と、ノード内でのマウントが別の段階です。
 
 ```text
 Warning  FailedAttachVolume
@@ -276,7 +276,7 @@ kubectl describe volumeattachment <VolumeAttachment名>
 kubectl get pv <PV名> -o yaml
 ```
 
-よくあるのは、ReadWriteOnceのボリュームが以前のノードに接続されたまま、新しいノードへ移そうとしている場合です。
+よくあるのは、ReadWriteOnceのボリュームが以前のノードに[接続](/glossary/接続/)されたまま、新しいノードへ移そうとしている場合です。
 
 ```text
 Multi-Attach error for volume "pvc-..."
@@ -285,7 +285,7 @@ Volume is already exclusively attached to one node and can't be attached to anot
 
 ReadWriteOnceは、1つのノードから読み書きできる指定です。同じノード上の複数Podを必ず排除する指定ではありません。1つのPodだけに限定する必要がある場合は、[対応](/glossary/対応/)するCSIドライバーで `ReadWriteOncePod` を使います。
 
-古いノードやVolumeAttachmentを[確認](/glossary/確認/)せず、[ストレージ](/glossary/ストレージ/)側で強制的に接続解除しないでください。以前のノードがまだ書き込んでいる状態で別ノードへ接続すると、ファイルシステムを壊す危険があります。ノードの生存、Podの終了、接続先、[ストレージ](/glossary/ストレージ/)提供元の手順を[確認](/glossary/確認/)してから解除します。
+古いノードやVolumeAttachmentを[確認](/glossary/確認/)せず、[ストレージ](/glossary/ストレージ/)側で強制的に接続解除しないでください。以前のノードがまだ書き込んでいる状態で別ノードへ[接続](/glossary/接続/)すると、ファイルシステムを壊す危険があります。ノードの生存、Podの終了、接続先、[ストレージ](/glossary/ストレージ/)提供元の手順を[確認](/glossary/確認/)してから解除します。
 
 また、PVの `nodeAffinity`、StorageClassの `allowedTopologies`、Podの配置先が異なる地域やゾーンを指していないかも[確認](/glossary/確認/)します。
 
@@ -413,7 +413,7 @@ Secretが原因でも、ボリュームとして参照した場合は `FailedMou
 
 `CreateContainerConfigError` は、[コンテナ](/glossary/コンテナ/)を作る[設定](/glossary/設定/)を完成できない状態です。SecretやConfigMapが関係していても、volumeではなく `env` や `envFrom` から参照している場合はこちらになることがあります。
 
-`FailedAttachVolume` は、[ストレージ](/glossary/ストレージ/)をノードへ接続する段階の失敗です。`FailedMount` は、そのボリュームをノード上で利用可能にする段階の失敗、または接続待ち全体の結果として出ます。両方がある場合は、時系列で先に出た具体的な接続失敗を優先します。
+`FailedAttachVolume` は、[ストレージ](/glossary/ストレージ/)をノードへ[接続](/glossary/接続/)する段階の失敗です。`FailedMount` は、そのボリュームをノード上で利用可能にする段階の失敗、または接続待ち全体の結果として出ます。両方がある場合は、時系列で先に出た具体的な接続失敗を優先します。
 
 `CrashLoopBackOff` は、[コンテナ](/glossary/コンテナ/)が少なくとも一度は開始し、終了を繰り返している状態です。こちらではアプリケーションログと終了[コード](/glossary/コード/)が主な調査対象になります。`ContainerCreating` は開始前なので、通常のアプリケーションログがないこと自体は異常ではありません。
 

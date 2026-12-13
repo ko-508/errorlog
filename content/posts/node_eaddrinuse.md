@@ -38,7 +38,7 @@ Error: listen EADDRINUSE: address already in use :::3000
 
 ## Windowsではローカルの待ち受けとPIDを見る
 
-[コマンドプロンプト](/glossary/コマンドプロンプト/)で、現在の接続と待ち受けを表示します。
+[コマンドプロンプト](/glossary/コマンドプロンプト/)で、現在の[接続](/glossary/接続/)と待ち受けを表示します。
 
 ```bat
 netstat -a -n -o
@@ -101,7 +101,7 @@ server.listen(3001, '127.0.0.1', () => {
 });
 ```
 
-この例は自分のPCからの接続に限定しています。開発[ツール](/glossary/ツール/)を使っている場合は、その[ツール](/glossary/ツール/)の[ポート](/glossary/ポート/)[設定](/glossary/設定/)を変更します。`PORT` [環境変数](/glossary/環境変数/)や `--port` が有効かどうかは[ツール](/glossary/ツール/)によって異なるため、共通の指定として扱わないでください。
+この例は自分のPCからの[接続](/glossary/接続/)に限定しています。開発[ツール](/glossary/ツール/)を使っている場合は、その[ツール](/glossary/ツール/)の[ポート](/glossary/ポート/)[設定](/glossary/設定/)を変更します。`PORT` [環境変数](/glossary/環境変数/)や `--port` が有効かどうかは[ツール](/glossary/ツール/)によって異なるため、共通の指定として扱わないでください。
 
 ## エラー処理を追加してもポートは空かない
 
@@ -142,7 +142,7 @@ server.listen(0, '127.0.0.1', () => {
 
 [Dockerのport is already allocated](/posts/docker_port_is_already_allocated/)は、[Docker](/glossary/docker/)側の[ポート](/glossary/ポート/)公開で出る[エラー](/glossary/エラー/)です。Node.jsの[ログ](/glossary/ログ/)に本件が出ている場合と、[Docker](/glossary/docker/)が[コンテナ](/glossary/コンテナ/)を起動する段階で停止している場合を分けて[確認](/glossary/確認/)します。
 
-[connection refused](/posts/postgresql_connection_refused/)は接続する側で出る[エラー](/glossary/エラー/)です。本件は待ち受ける側が起動できなかったことを示します。
+[connection refused](/posts/postgresql_connection_refused/)は[接続](/glossary/接続/)する側で出る[エラー](/glossary/エラー/)です。本件は待ち受ける側が起動できなかったことを示します。
 
 `EADDRINUSE` の[確認](/glossary/確認/)では、[エラー](/glossary/エラー/)内の[ポート番号](/glossary/ポート番号/)と実行環境を揃えてください。[コンテナ](/glossary/コンテナ/)や別の[OS](/glossary/os/)[環境](/glossary/環境/)の中で起動している場合は、[エラー](/glossary/エラー/)を出した環境内の待ち受けも確認対象です。
 
@@ -150,7 +150,7 @@ server.listen(0, '127.0.0.1', () => {
 
 [エラー](/glossary/エラー/)に出た[ポート](/glossary/ポート/)の待ち受けとPIDを[確認](/glossary/確認/)し、不要な開発[サーバー](/glossary/サーバー/)なら起動元から止めます。止める前に対象を特定し、既存[サーバー](/glossary/サーバー/)も必要なら今回の[ポート](/glossary/ポート/)を変更します。
 
-`:::3000` のコロンを直したり、[エラー](/glossary/エラー/)表示だけを抑えたりしても、待ち受けの重なりは解消しません。停止や[設定変更](/glossary/設定変更/)の後に再起動し、実際に接続できるところまで[確認](/glossary/確認/)してください。
+`:::3000` のコロンを直したり、[エラー](/glossary/エラー/)表示だけを抑えたりしても、待ち受けの重なりは解消しません。停止や[設定変更](/glossary/設定変更/)の後に再起動し、実際に[接続](/glossary/接続/)できるところまで[確認](/glossary/確認/)してください。
 
 ---
 

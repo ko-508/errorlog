@@ -183,7 +183,7 @@ EOF
 
 ### 原因4: セレクタラベルの不一致
 
-**なぜ発生するか：** Deployment、Service、StatefulSetなどで定義した`selector`のラベルが、Pod [テンプレート](/glossary/テンプレート/)の`labels`と一致していない場合に発生します。これにより、[リソース](/glossary/リソース/)が自身が管理すべきポッドを識別できず、検証[エラー](/glossary/エラー/)が発生します。
+**なぜ発生するか：** Deployment、Service、StatefulSetなどで定義した`selector`のラベルが、Pod [テンプレート](/glossary/テンプレート/)の`labels`と一致していない場合に発生します。これにより、[リソース](/glossary/リソース/)が自身が管理すべきポッドを識別できず、[検証](/glossary/検証/)[エラー](/glossary/エラー/)が発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 ```yaml
@@ -226,7 +226,7 @@ spec:
 ## Kubernetes固有の注意点
 
 ### ServiceAccountとRBAC設定
-400[エラー](/glossary/エラー/)は[認可](/glossary/認可/)[エラー](/glossary/エラー/)（403）ではなく検証[エラー](/glossary/エラー/)ですが、ServiceAccountが適切に[設定](/glossary/設定/)されていない場合、[リソース](/glossary/リソース/)作成時に引き続き400が発生することがあります。`kubectl auth can-i`[コマンド](/glossary/コマンド/)で権限確認を併せて実施してください。
+400[エラー](/glossary/エラー/)は[認可](/glossary/認可/)[エラー](/glossary/エラー/)（403）ではなく[検証](/glossary/検証/)[エラー](/glossary/エラー/)ですが、ServiceAccountが適切に[設定](/glossary/設定/)されていない場合、[リソース](/glossary/リソース/)作成時に引き続き400が発生することがあります。`kubectl auth can-i`[コマンド](/glossary/コマンド/)で権限確認を併せて実施してください。
 
 ```bash
 kubectl auth can-i create deployments --as=system:serviceaccount:default:my-sa -n default
@@ -269,7 +269,7 @@ kubectl apply -f deployment.yaml --dry-run=client -o yaml
 ### 公式ドキュメントへの参照
 
 - **[Kubernetes](/glossary/kubernetes/) [API](/glossary/api/)[仕様](/glossary/仕様/)** - https://kubernetes.io/docs/reference/kubernetes-api/ で各[リソース](/glossary/リソース/)の[スキーマ](/glossary/スキーマ/)定義を[確認](/glossary/確認/)
-- **[API](/glossary/api/)[サーバー](/glossary/サーバー/)の検証ルール** - https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation
+- **[API](/glossary/api/)[サーバー](/glossary/サーバー/)の[検証](/glossary/検証/)ルール** - https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/#validation
 - **廃止[API](/glossary/api/)[バージョン](/glossary/バージョン/)のマイグレーション** - https://kubernetes.io/docs/reference/using-api/deprecation-guide/
 
 ### コミュニティリソース

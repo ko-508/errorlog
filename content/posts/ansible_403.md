@@ -13,7 +13,7 @@ trend_incident: true
 ---
 ## エラーの概要
 
-Ansibleで403[エラー](/glossary/エラー/)が発生する場合、ターゲットシステムへの[アクセス権限](/glossary/アクセス権限/)が不足していることを意味します。この[エラー](/glossary/エラー/)はSSH接続後、実行対象の[タスク](/glossary/タスク/)や[ファイル](/glossary/ファイル/)操作時に権限不足を検出した際に表示されます。Ansibleが接続した[ユーザーアカウント](/glossary/ユーザーアカウント/)に必要な[権限](/glossary/権限/)がないため、[コマンド](/glossary/コマンド/)実行や[ファイル](/glossary/ファイル/)読み書きが拒否される状況です。
+Ansibleで403[エラー](/glossary/エラー/)が発生する場合、ターゲットシステムへの[アクセス権限](/glossary/アクセス権限/)が不足していることを意味します。この[エラー](/glossary/エラー/)はSSH接続後、実行対象の[タスク](/glossary/タスク/)や[ファイル](/glossary/ファイル/)操作時に権限不足を検出した際に表示されます。Ansibleが[接続](/glossary/接続/)した[ユーザーアカウント](/glossary/ユーザーアカウント/)に必要な[権限](/glossary/権限/)がないため、[コマンド](/glossary/コマンド/)実行や[ファイル](/glossary/ファイル/)読み書きが拒否される状況です。
 
 ## 実際のエラーメッセージ例
 
@@ -48,7 +48,7 @@ FAILED! => {
 
 ### 原因1：SSHユーザーにsudo権限が付与されていない
 
-Ansibleで接続した[ユーザーアカウント](/glossary/ユーザーアカウント/)に対して、sudo実行権限そのものが付与されていないケースです。`become: true`を指定してroot[権限](/glossary/権限/)での実行を試みても、sudo[権限](/glossary/権限/)がなければ[タスク](/glossary/タスク/)は失敗します。
+Ansibleで[接続](/glossary/接続/)した[ユーザーアカウント](/glossary/ユーザーアカウント/)に対して、sudo実行権限そのものが付与されていないケースです。`become: true`を指定してroot[権限](/glossary/権限/)での実行を試みても、sudo[権限](/glossary/権限/)がなければ[タスク](/glossary/タスク/)は失敗します。
 
 **修正前（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -63,7 +63,7 @@ Ansibleで接続した[ユーザーアカウント](/glossary/ユーザーアカ
       become: true
 ```
 
-この場合、接続[ユーザー](/glossary/ユーザー/)（例：ubuntu）がsudo[権限](/glossary/権限/)を持たないと403[エラー](/glossary/エラー/)が発生します。
+この場合、[接続](/glossary/接続/)[ユーザー](/glossary/ユーザー/)（例：ubuntu）がsudo[権限](/glossary/権限/)を持たないと403[エラー](/glossary/エラー/)が発生します。
 
 **修正後：**
 
@@ -143,7 +143,7 @@ ansible ALL=(ALL) NOPASSWD:/bin/systemctl restart networking, /bin/systemctl sta
 
 ### 原因3：ファイルシステムのパーミッションが操作を拒否している
 
-ターゲットホスト上の[ファイル](/glossary/ファイル/)や[ディレクトリ](/glossary/ディレクトリ/)に対して、接続[ユーザー](/glossary/ユーザー/)が読み取り・書き込み[権限](/glossary/権限/)を持たないケースです。sudo[権限](/glossary/権限/)があっても、特定の[ファイル](/glossary/ファイル/)操作が明示的に拒否されることがあります。
+ターゲットホスト上の[ファイル](/glossary/ファイル/)や[ディレクトリ](/glossary/ディレクトリ/)に対して、[接続](/glossary/接続/)[ユーザー](/glossary/ユーザー/)が読み取り・書き込み[権限](/glossary/権限/)を持たないケースです。sudo[権限](/glossary/権限/)があっても、特定の[ファイル](/glossary/ファイル/)操作が明示的に拒否されることがあります。
 
 **修正前（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -254,7 +254,7 @@ Ansibleをより詳細なログレベルで実行します。
 ansible-playbook playbook.yml -vvv
 ```
 
-`-vvv`フラグで3段階の詳細出力が有効になり、接続[プロセス](/glossary/プロセス/)や[モジュール](/glossary/モジュール/)実行の詳細が表示されます。
+`-vvv`フラグで3段階の詳細出力が有効になり、[接続](/glossary/接続/)[プロセス](/glossary/プロセス/)や[モジュール](/glossary/モジュール/)実行の詳細が表示されます。
 
 **ターゲットホストのsyslogを[確認](/glossary/確認/)**
 

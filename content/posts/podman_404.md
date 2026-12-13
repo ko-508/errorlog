@@ -173,7 +173,7 @@ podman run docker.io/library/nginx
 
 ローカルに[保存](/glossary/保存/)されている[イメージ](/glossary/イメージ/)を[確認](/glossary/確認/)するには `podman images` [コマンド](/glossary/コマンド/)で一覧表示できます。この[コマンド](/glossary/コマンド/)の出力に目的の[イメージ](/glossary/イメージ/)が存在しない場合は、明示的に `podman pull` で[イメージ](/glossary/イメージ/)を取得する必要があります。
 
-レジストリー接続の問題を切り分ける場合は、`podman pull` を単独で実行して[ネットワーク](/glossary/ネットワーク/)接続やレジストリー[認証](/glossary/認証/)に問題がないかを[確認](/glossary/確認/)します。認証情報がある場合は `podman login` で事前[ログイン](/glossary/ログイン/)しておきます。
+レジストリー[接続](/glossary/接続/)の問題を切り分ける場合は、`podman pull` を単独で実行して[ネットワーク](/glossary/ネットワーク/)[接続](/glossary/接続/)やレジストリー[認証](/glossary/認証/)に問題がないかを[確認](/glossary/確認/)します。認証情報がある場合は `podman login` で事前[ログイン](/glossary/ログイン/)しておきます。
 
 詳細な[デバッグ](/glossary/デバッグ/)情報を得るには、`podman --log-level=debug` オプションを付けて[コマンド](/glossary/コマンド/)を再実行することで、[イメージ](/glossary/イメージ/)[検索](/glossary/検索/)の詳細な[プロセス](/glossary/プロセス/)を[確認](/glossary/確認/)できます。
 

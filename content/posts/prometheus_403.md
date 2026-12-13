@@ -81,7 +81,7 @@ ExecStart=/usr/local/bin/prometheus --config.file=/etc/prometheus/prometheus.yml
 
 ### 原因 2：ファイアウォールやセキュリティグループが Prometheus ポートをブロックしている
 
-EC2・[クラウド](/glossary/クラウド/)[環境](/glossary/環境/)では、セキュリティグループやファイアウォールルールが Prometheus のデフォルトポート（9090）への[受信](/glossary/受信/)を拒否している場合があります。この場合、ローカル接続でも外部接続でも 403 ではなく[タイムアウト](/glossary/タイムアウト/)が発生する傾向ですが、[プロキシ](/glossary/プロキシ/)を経由した場合は明確な 403 応答となることがあります。
+EC2・[クラウド](/glossary/クラウド/)[環境](/glossary/環境/)では、セキュリティグループやファイアウォールルールが Prometheus のデフォルトポート（9090）への[受信](/glossary/受信/)を拒否している場合があります。この場合、ローカル[接続](/glossary/接続/)でも外部接続でも 403 ではなく[タイムアウト](/glossary/タイムアウト/)が発生する傾向ですが、[プロキシ](/glossary/プロキシ/)を経由した場合は明確な 403 応答となることがあります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -213,7 +213,7 @@ sudo journalctl -u prometheus -f
 # "msg=Listening..." "address=0.0.0.0:9090"
 ```
 
-**[ネットワーク](/glossary/ネットワーク/)接続の[確認](/glossary/確認/)：**
+**[ネットワーク](/glossary/ネットワーク/)[接続](/glossary/接続/)の[確認](/glossary/確認/)：**
 
 Prometheus が実際に[ポート](/glossary/ポート/) 9090 でリッスンしているか[確認](/glossary/確認/)します。
 

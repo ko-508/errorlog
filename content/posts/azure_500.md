@@ -16,7 +16,7 @@ trend_incident: false
 
 Azure の 500 Internal Server Error は、まず「どの [URL](/glossary/url/) が返したか」で2系統に分けると迷いません。第一に、Azure の管理 [API](/glossary/api/)（management.azure.com への操作）や各サービスの [API](/glossary/api/) が[返す](/glossary/返す/)500で、[エラー](/glossary/エラー/)応答の code は InternalServerError などになります。これは Azure 側の予期しない内部[エラー](/glossary/エラー/)で、手元の[リクエスト](/glossary/リクエスト/)を直して消えるものではありません。Azure の公式 [SDK](/glossary/sdk/) は、408・429・500・502・503・504 を既定の再試行対象とし、既定で合計10回まで再試行する設計になっており（Python 版 [SDK](/glossary/sdk/) の共通基盤 azure-core のソースコードで[確認](/glossary/確認/)できます）、[SDK](/glossary/sdk/) 経由で500が[エラー](/glossary/エラー/)として見えた時点で、この再試行はすでに尽きています。第二に、自分が[デプロイ](/glossary/デプロイ/)した[アプリ](/glossary/アプリ/)（App Service）の [URL](/glossary/url/) が[返す](/glossary/返す/)500です。こちらは Azure 側の[障害](/glossary/障害/)ではなく[アプリ](/glossary/アプリ/)の調査で、ASP.NET Core の場合は 500.30 のようなサブステータスが失敗の種類まで教えてくれます。
 
-500だと思い込みやすいのに500ではない[エラー](/glossary/エラー/)も先に押さえます。リソースプロバイダーの未登録は、公式トラブルシューティング文書のある MissingSubscriptionRegistration で、実際の応答は 409 Conflict です。クォータや[スロットリング](/glossary/スロットリング/)は 429 系、[テンプレート](/glossary/テンプレート/)や[パラメータ](/glossary/パラメータ/)の不正は 400 系の検証[エラー](/glossary/エラー/)、権限不足は 403 の AuthorizationFailed です。「プロバイダー未登録で500」「クォータ超過で500」という説明は Azure の実際の応答と一致しません。
+500だと思い込みやすいのに500ではない[エラー](/glossary/エラー/)も先に押さえます。リソースプロバイダーの未登録は、公式トラブルシューティング文書のある MissingSubscriptionRegistration で、実際の応答は 409 Conflict です。クォータや[スロットリング](/glossary/スロットリング/)は 429 系、[テンプレート](/glossary/テンプレート/)や[パラメータ](/glossary/パラメータ/)の不正は 400 系の[検証](/glossary/検証/)[エラー](/glossary/エラー/)、権限不足は 403 の AuthorizationFailed です。「プロバイダー未登録で500」「クォータ超過で500」という説明は Azure の実際の応答と一致しません。
 
 ## エラーの概要
 
@@ -104,12 +104,12 @@ az webapp log tail --name <app-name> --resource-group <resource-group>
 
 ## 補足：500ではない類似エラー
 
-Azure の実際の応答では、次の問題に500以外の[コード](/glossary/コード/)が割り当てられています。リソースプロバイダーの未登録（MissingSubscriptionRegistration、NoRegisteredProviderFound）は 409 で、公式トラブルシューティング文書に従い az provider register で該当の名前空間を[登録](/glossary/登録/)すれば解決します。クォータ超過や[リクエスト](/glossary/リクエスト/)の集中（[スロットリング](/glossary/スロットリング/)）は 429 で、Retry-After に従って待つか、割り当ての引き上げを申請します（仕組みの考え方は [AWS の 429 の記事](/posts/aws_429/)と同型です）。[テンプレート](/glossary/テンプレート/)や[パラメータ](/glossary/パラメータ/)の検証[エラー](/glossary/エラー/)は 400 系で、message が名指しする項目の[修正](/glossary/修正/)が対処です。権限不足は 403 の AuthorizationFailed で、調査は[ロール](/glossary/ロール/)割り当て（[RBAC](/glossary/rbac/)）に向けます。また、Front Door や Application Gateway を自分の[アプリ](/glossary/アプリ/)の前段に置いている構成では、前段が作る 502・504 は別系統の調査になります（前段のゲートウェイという構図は [Nginx の 502 の記事](/posts/nginx_502/)・[504 の記事](/posts/nginx_504/)で扱った考え方がそのまま使えます）。
+Azure の実際の応答では、次の問題に500以外の[コード](/glossary/コード/)が割り当てられています。リソースプロバイダーの未登録（MissingSubscriptionRegistration、NoRegisteredProviderFound）は 409 で、公式トラブルシューティング文書に従い az provider register で該当の名前空間を[登録](/glossary/登録/)すれば解決します。クォータ超過や[リクエスト](/glossary/リクエスト/)の集中（[スロットリング](/glossary/スロットリング/)）は 429 で、Retry-After に従って待つか、割り当ての引き上げを申請します（仕組みの考え方は [AWS の 429 の記事](/posts/aws_429/)と同型です）。[テンプレート](/glossary/テンプレート/)や[パラメータ](/glossary/パラメータ/)の[検証](/glossary/検証/)[エラー](/glossary/エラー/)は 400 系で、message が名指しする項目の[修正](/glossary/修正/)が対処です。権限不足は 403 の AuthorizationFailed で、調査は[ロール](/glossary/ロール/)割り当て（[RBAC](/glossary/rbac/)）に向けます。また、Front Door や Application Gateway を自分の[アプリ](/glossary/アプリ/)の前段に置いている構成では、前段が作る 502・504 は別系統の調査になります（前段のゲートウェイという構図は [Nginx の 502 の記事](/posts/nginx_502/)・[504 の記事](/posts/nginx_504/)で扱った考え方がそのまま使えます）。
 
 ## 切り分けの順序
 
 1. 宛先を[確認](/glossary/確認/)する。管理 [API](/glossary/api/)・サービス [API](/glossary/api/) への500なら原因1、自分の[アプリ](/glossary/アプリ/)の [URL](/glossary/url/) なら原因2。
-2. 応答の error.code を読む。MissingSubscriptionRegistration（409）・[スロットリング](/glossary/スロットリング/)（429）・検証[エラー](/glossary/エラー/)（400）・AuthorizationFailed（403）なら、それぞれの調査に切り替える。
+2. 応答の error.code を読む。MissingSubscriptionRegistration（409）・[スロットリング](/glossary/スロットリング/)（429）・[検証](/glossary/検証/)[エラー](/glossary/エラー/)（400）・AuthorizationFailed（403）なら、それぞれの調査に切り替える。
 3. 原因1は、x-ms-request-id と時刻を控え、[SDK](/glossary/sdk/) の再試行が尽きていることを前提に、時間をおいて再実行する。書き込みは二重作成の[確認](/glossary/確認/)を先に行う。
 4. 500が続く場合は、稼働状況ページとポータルの Service Health を[確認](/glossary/確認/)し、解消しなければ参照 [ID](/glossary/id/) を添えて[サポート](/glossary/サポート/)へ問い合わせる。
 5. 原因2は、サブステータスで段階を特定し、イベントログと stdout [ログ](/glossary/ログ/)で実際の例外を[確認](/glossary/確認/)して[修正](/glossary/修正/)する。

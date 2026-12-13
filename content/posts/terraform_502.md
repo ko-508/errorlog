@@ -102,7 +102,7 @@ curl -sS -o /dev/null -w "status:%{http_code}\n" \
 
 経由しない場合だけ成功するなら、原因は[プロキシ](/glossary/プロキシ/)側です。管理者に、宛先への[通信](/glossary/通信/)が許可されているかを[確認](/glossary/確認/)してください。
 
-逆に、[プロキシ](/glossary/プロキシ/)を通すべき[環境](/glossary/環境/)なのに[設定](/glossary/設定/)が Terraform に渡っていない、という形もあります。この場合は接続そのものが失敗するので、502 ではなく別の文言になります。渡っているかどうかは[環境変数](/glossary/環境変数/)で[確認](/glossary/確認/)できます。
+逆に、[プロキシ](/glossary/プロキシ/)を通すべき[環境](/glossary/環境/)なのに[設定](/glossary/設定/)が Terraform に渡っていない、という形もあります。この場合は[接続](/glossary/接続/)そのものが失敗するので、502 ではなく別の文言になります。渡っているかどうかは[環境変数](/glossary/環境変数/)で[確認](/glossary/確認/)できます。
 
 ```bash
 env | grep -i "_proxy"
@@ -160,7 +160,7 @@ curl -sS -o /dev/null -w "status:%{http_code}\n" https://<自前のレジスト�
 
 要求の頻度が上限を超えた場合は 429 です（[Terraform の 429 の記事](/posts/terraform_429/)）。窓口の内部で[処理](/glossary/処理/)が失敗した場合は 500 で、こちらは宛先まで届いています（[Terraform の 500 の記事](/posts/terraform_500/)）。[権限](/glossary/権限/)の不足は 403 です（[Terraform の 403 の記事](/posts/terraform_403/)）。
 
-[証明書](/glossary/証明書/)の検証で失敗する場合は、状態[コード](/glossary/コード/)が返る前に接続が終わるため、502 にはなりません。文言に[証明書](/glossary/証明書/)に関する語が含まれていれば、それは経路の問題であって、宛先の問題ではありません。
+[証明書](/glossary/証明書/)の[検証](/glossary/検証/)で失敗する場合は、状態[コード](/glossary/コード/)が返る前に[接続](/glossary/接続/)が終わるため、502 にはなりません。文言に[証明書](/glossary/証明書/)に関する語が含まれていれば、それは経路の問題であって、宛先の問題ではありません。
 
 実行が途中で止まった場合、次の実行が状態の鍵で止まることがあります（[Terraform の state lock の記事](/posts/terraform_state_lock/)）。
 
@@ -204,7 +204,7 @@ curl -sS -i https://registry.terraform.io/v1/providers/hashicorp/aws/versions | 
 
 本記事で強調した「文言の [URL](/glossary/url/) は宛先であって、応答を作った相手ではない」という点は、HashiCorp 自身の窓口記事にも別の形で現れています（[Terraform init: Error while installing provider. Failed to retrieve authentication checksums for provider](https://support.hashicorp.com/hc/en-us/articles/5177241219859-Terraform-init-Error-while-installing-provider-Failed-to-retrieve-authentication-checksums-for-provider)）。
 
-この記事が扱っているのは 502 ではなく[証明書](/glossary/証明書/)の[エラー](/glossary/エラー/)ですが、構図は同じです。[通信](/glossary/通信/)の中身を検査する[プロキシ](/glossary/プロキシ/)が[レジストリ](/glossary/レジストリ/)への接続に割り込むと、[プロキシ](/glossary/プロキシ/)が用意した[証明書](/glossary/証明書/)が Terraform に提示されます。それを検証できず接続が終わる、という説明が書かれています。表示される[エラー](/glossary/エラー/)文には[レジストリ](/glossary/レジストリ/)の [URL](/glossary/url/) が並びますが、実際に応答を作っていたのは経路の途中にいる装置です。対処も、[レジストリ](/glossary/レジストリ/)側ではなく、手元の信頼済み[証明書](/glossary/証明書/)の置き場所を直すことだと案内されています。
+この記事が扱っているのは 502 ではなく[証明書](/glossary/証明書/)の[エラー](/glossary/エラー/)ですが、構図は同じです。[通信](/glossary/通信/)の中身を検査する[プロキシ](/glossary/プロキシ/)が[レジストリ](/glossary/レジストリ/)への[接続](/glossary/接続/)に割り込むと、[プロキシ](/glossary/プロキシ/)が用意した[証明書](/glossary/証明書/)が Terraform に提示されます。それを[検証](/glossary/検証/)できず[接続](/glossary/接続/)が終わる、という説明が書かれています。表示される[エラー](/glossary/エラー/)文には[レジストリ](/glossary/レジストリ/)の [URL](/glossary/url/) が並びますが、実際に応答を作っていたのは経路の途中にいる装置です。対処も、[レジストリ](/glossary/レジストリ/)側ではなく、手元の信頼済み[証明書](/glossary/証明書/)の置き場所を直すことだと案内されています。
 
 502 も同じ位置に立つ[エラー](/glossary/エラー/)です。同じ装置が、その先へ繋げなかったときに返すのが 502、[証明書](/glossary/証明書/)を差し替えたときに起きるのが[証明書](/glossary/証明書/)の[エラー](/glossary/エラー/)、という関係になります。どちらも、文言の [URL](/glossary/url/) を読んで宛先を疑うと外します。
 

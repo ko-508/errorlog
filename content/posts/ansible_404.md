@@ -13,7 +13,7 @@ trend_incident: true
 ---
 ## エラーの概要
 
-Ansible の 404 [エラー](/glossary/エラー/)は、ターゲットホストで参照しようとした[リソース](/glossary/リソース/)や[エンドポイント](/glossary/エンドポイント/)、あるいはホスト自体が見つからないことを示します。この[エラー](/glossary/エラー/)は[ファイル](/glossary/ファイル/)操作、[API](/glossary/api/) 呼び出し、ホスト接続など複数の場面で発生し、単純な[パス](/glossary/パス/)の誤記から始まり、ホスト間の接続性の問題まで様々な原因を持つことがあります。
+Ansible の 404 [エラー](/glossary/エラー/)は、ターゲットホストで参照しようとした[リソース](/glossary/リソース/)や[エンドポイント](/glossary/エンドポイント/)、あるいはホスト自体が見つからないことを示します。この[エラー](/glossary/エラー/)は[ファイル](/glossary/ファイル/)操作、[API](/glossary/api/) 呼び出し、ホスト[接続](/glossary/接続/)など複数の場面で発生し、単純な[パス](/glossary/パス/)の誤記から始まり、ホスト間の接続性の問題まで様々な原因を持つことがあります。
 
 ## 実際のエラーメッセージ例
 
@@ -74,7 +74,7 @@ fatal: [<target-host>]: FAILED! => {"changed": false, "msg": "Failed to get info
 
 ### 原因2：外部API のURL が間違っているか変更された
 
-`uri` [モジュール](/glossary/モジュール/)や `get_url` [モジュール](/glossary/モジュール/)で外部 [API](/glossary/api/) に接続する際、[エンドポイント](/glossary/エンドポイント/)の [URL](/glossary/url/) が誤っているか、[API](/glossary/api/) 側で廃止されている可能性があります。特に [API](/glossary/api/) の[バージョン](/glossary/バージョン/)が変更された場合は旧[エンドポイント](/glossary/エンドポイント/)が[削除](/glossary/削除/)されることがあります。
+`uri` [モジュール](/glossary/モジュール/)や `get_url` [モジュール](/glossary/モジュール/)で外部 [API](/glossary/api/) に[接続](/glossary/接続/)する際、[エンドポイント](/glossary/エンドポイント/)の [URL](/glossary/url/) が誤っているか、[API](/glossary/api/) 側で廃止されている可能性があります。特に [API](/glossary/api/) の[バージョン](/glossary/バージョン/)が変更された場合は旧[エンドポイント](/glossary/エンドポイント/)が[削除](/glossary/削除/)されることがあります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -107,7 +107,7 @@ fatal: [<target-host>]: FAILED! => {"changed": false, "msg": "Failed to get info
 
 ### 原因3：インベントリに登録したホストに接続できない
 
-インベントリに記載したホストの [IP アドレス](/glossary/ip-アドレス/)やホスト名が誤っている、あるいは[ネットワーク](/glossary/ネットワーク/)接続が不可能な場合、Ansible はターゲットホストへアクセスできず 404 相当の[エラー](/glossary/エラー/)が発生します。
+インベントリに記載したホストの [IP アドレス](/glossary/ip-アドレス/)やホスト名が誤っている、あるいは[ネットワーク](/glossary/ネットワーク/)[接続](/glossary/接続/)が不可能な場合、Ansible はターゲットホストへアクセスできず 404 相当の[エラー](/glossary/エラー/)が発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -118,7 +118,7 @@ web01 ansible_host=192.168.1.999
 web02 ansible_host=invalid.hostname
 ```
 
-無効な [IP アドレス](/glossary/ip-アドレス/)やホスト名が指定されており、Ansible が接続できません。
+無効な [IP アドレス](/glossary/ip-アドレス/)やホスト名が指定されており、Ansible が[接続](/glossary/接続/)できません。
 
 **After（修正後）：**
 
@@ -143,7 +143,7 @@ web02 ansible_host=webserver02.example.com
       when: ping_result is succeeded
 ```
 
-まず `ansible <ホスト名> -m ping` [コマンド](/glossary/コマンド/)を実行してホストへの接続を[確認](/glossary/確認/)します。接続できない場合は、ホスト名、[IP アドレス](/glossary/ip-アドレス/)、[ネットワーク](/glossary/ネットワーク/)[設定](/glossary/設定/)を見直してください。
+まず `ansible <ホスト名> -m ping` [コマンド](/glossary/コマンド/)を実行してホストへの[接続](/glossary/接続/)を[確認](/glossary/確認/)します。[接続](/glossary/接続/)できない場合は、ホスト名、[IP アドレス](/glossary/ip-アドレス/)、[ネットワーク](/glossary/ネットワーク/)[設定](/glossary/設定/)を見直してください。
 
 ## ツール固有の注意点
 

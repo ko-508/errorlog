@@ -130,7 +130,7 @@ exports.slowFunction = functions.https.onRequest(async (req, res) => {
 
 ### 原因4：Firebase HostingのリライトルールがCloud Functionsを指していない、または存在しない
 
-firebase.jsonのリライトルール[設定](/glossary/設定/)が間違っていると、Hostingが存在しない[バックエンド](/glossary/バックエンド/)に接続しようとして502[エラー](/glossary/エラー/)を返します。
+firebase.jsonのリライトルール[設定](/glossary/設定/)が間違っていると、Hostingが存在しない[バックエンド](/glossary/バックエンド/)に[接続](/glossary/接続/)しようとして502[エラー](/glossary/エラー/)を返します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[設定](/glossary/設定/)）:**
 ```json

@@ -14,7 +14,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-[GitHub](/glossary/github/) [API](/glossary/api/) の 422 Unprocessable Entity は、[リクエスト](/glossary/リクエスト/)が [JSON](/glossary/json/) として正しく読めたうえで、中身がその[エンドポイント](/glossary/エンドポイント/)の検証ルールに通らなかったことを示す[コード](/glossary/コード/)です。[GitHub](/glossary/github/) 公式の [API](/glossary/api/) 定義（OpenAPI）で数えると、422 を応答として定義する[エンドポイント](/glossary/エンドポイント/)は308あり、全[コード](/glossary/コード/)の中で最多です。つまり422は特別な異常ではなく、「[パラメータ](/glossary/パラメータ/)を持つ操作の、最もありふれた失敗の形」です。
+[GitHub](/glossary/github/) [API](/glossary/api/) の 422 Unprocessable Entity は、[リクエスト](/glossary/リクエスト/)が [JSON](/glossary/json/) として正しく読めたうえで、中身がその[エンドポイント](/glossary/エンドポイント/)の[検証](/glossary/検証/)ルールに通らなかったことを示す[コード](/glossary/コード/)です。[GitHub](/glossary/github/) 公式の [API](/glossary/api/) 定義（OpenAPI）で数えると、422 を応答として定義する[エンドポイント](/glossary/エンドポイント/)は308あり、全[コード](/glossary/コード/)の中で最多です。つまり422は特別な異常ではなく、「[パラメータ](/glossary/パラメータ/)を持つ操作の、最もありふれた失敗の形」です。
 
 調査の核は、応答の errors 配列を読むことに尽きます。公式文書のとおり、配列の各要素は resource（どの種類の対象か）、field（どの項目か）、code（何が悪いか）を持ち、code の値は公式に定義されています。missing_field は必須項目の未設定、invalid は項目の形式の不正、already_exists は同じ値を持つ対象が既に存在、missing は指した対象が存在しない、unprocessable は入力を[処理](/glossary/処理/)できない、そして custom の場合は必ず message が付き、その文言をそのまま読みます。code と field が分かれば、原因はほぼ確定します。
 

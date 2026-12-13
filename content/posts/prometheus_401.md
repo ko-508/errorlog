@@ -253,7 +253,7 @@ curl --cert /path/to/client.crt \
      https://prometheus-server:9090/api/v1/query?query=up
 ```
 
-**3. Prometheus の[設定ファイル](/glossary/設定ファイル/)検証：**
+**3. Prometheus の[設定ファイル](/glossary/設定ファイル/)[検証](/glossary/検証/)：**
 
 ```bash
 ./prometheus --config.file=prometheus.yml --config.check

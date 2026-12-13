@@ -79,15 +79,15 @@ git merge-base HEAD origin/main
 
 [GitHub](/glossary/github/)でREADME付きの[リポジトリ](/glossary/リポジトリ/)を作り、手元でも別に`git init`して[コミット](/glossary/コミット/)すると、それぞれ独立した最初の[コミット](/glossary/コミット/)ができます。そこへ接続先を追加しても、過去の履歴の親子関係は変わりません。
 
-[GitHub DesktopのIssue #1484](https://github.com/desktop/desktop/issues/1484)には、[GitHub](/glossary/github/)側とローカル側をそれぞれREADME付きで[初期化](/glossary/初期化/)し、Pullで同じ[エラー](/glossary/エラー/)になった報告があります。これは2017年の報告であり、現在のDesktop全般の不具合を示すものではありません。
+[GitHub DesktopのIssue #1484](https://github.com/desktop/desktop/issues/1484)には、[GitHub](/glossary/github/)側とローカル側をそれぞれREADME付きで[初期化](/glossary/初期化/)し、Pullで同じ[エラー](/glossary/エラー/)になった報告があります。これは2017年の報告であり、現在のDesktop全般の[不具合](/glossary/不具合/)を示すものではありません。
 
-この記事では、外部へ接続せず、二つのローカルリポジトリを別々に[初期化](/glossary/初期化/)して[確認](/glossary/確認/)しました。各[リポジトリ](/glossary/リポジトリ/)に異なる内容のREADMEを[コミット](/glossary/コミット/)し、一方をもう一方の接続先として取得すると、通常の[マージ](/glossary/マージ/)は次の結果になりました。
+この記事では、外部へ[接続](/glossary/接続/)せず、二つのローカルリポジトリを別々に[初期化](/glossary/初期化/)して[確認](/glossary/確認/)しました。各[リポジトリ](/glossary/リポジトリ/)に異なる内容のREADMEを[コミット](/glossary/コミット/)し、一方をもう一方の接続先として取得すると、通常の[マージ](/glossary/マージ/)は次の結果になりました。
 
 ```text
 fatal: refusing to merge unrelated histories
 ```
 
-同じことは、別の[リポジトリ](/glossary/リポジトリ/)を誤って接続した場合や、履歴を独立したものとして作り直した場合にも、共通祖先が見つからなければ起こり得ます。[エラー](/glossary/エラー/)だけから、どの操作が原因だったかまでは断定できません。
+同じことは、別の[リポジトリ](/glossary/リポジトリ/)を誤って[接続](/glossary/接続/)した場合や、履歴を独立したものとして作り直した場合にも、共通祖先が見つからなければ起こり得ます。[エラー](/glossary/エラー/)だけから、どの操作が原因だったかまでは断定できません。
 
 ## 両方の履歴を残して結合する
 

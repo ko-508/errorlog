@@ -17,7 +17,7 @@ top_queries:
 
 ## 冒頭まとめ
 
-Nginx の 504 Gateway Time-out は、リバースプロキシとして上流（proxy_pass や fastcgi_pass の先）の応答を待ったが、時間内に届かなかったことを示します。時間切れになるタイマーは2つあり、どちらかは[エラーログ](/glossary/エラーログ/)の文言で判別できます。文言が while connecting to upstream で終わっていれば、接続の確立自体が時間切れです（proxy_connect_timeout。原因は経路の問題が典型）。while reading response header from upstream で終わっていれば、接続はできたが応答が返らない時間切れです（proxy_read_timeout。原因は上流の[処理](/glossary/処理/)の遅さが典型）。
+Nginx の 504 Gateway Time-out は、リバースプロキシとして上流（proxy_pass や fastcgi_pass の先）の応答を待ったが、時間内に届かなかったことを示します。時間切れになるタイマーは2つあり、どちらかは[エラーログ](/glossary/エラーログ/)の文言で判別できます。文言が while connecting to upstream で終わっていれば、[接続](/glossary/接続/)の確立自体が時間切れです（proxy_connect_timeout。原因は経路の問題が典型）。while reading response header from upstream で終わっていれば、[接続](/glossary/接続/)はできたが応答が返らない時間切れです（proxy_read_timeout。原因は上流の[処理](/glossary/処理/)の遅さが典型）。
 
 対処の本筋は、時間を延ばすことではなく、どのタイマーがなぜ切れたかを特定することです。応答待ちの時間切れなら遅い[処理](/glossary/処理/)の[改善](/glossary/改善/)が本筋で、正当に時間のかかる[処理](/glossary/処理/)に限って[タイムアウト](/glossary/タイムアウト/)を延ばします。その際、[設定](/glossary/設定/)したのに効かないという定番の落とし穴（別の location が[処理](/glossary/処理/)している、リロード漏れ）があるため、実効設定の[確認](/glossary/確認/)までを対処に含めます。
 
@@ -33,7 +33,7 @@ request: "GET /api/report HTTP/1.1", upstream: "http://127.0.0.1:8080/api/report
 
 関係するタイマーの正確な[仕様](/glossary/仕様/)を押さえておくと、対処を誤りません。公式[ドキュメント](/glossary/ドキュメント/)によると、proxy_connect_timeout（既定60秒）は上流との接続確立に対する制限で、通常75秒を超える値には[設定](/glossary/設定/)できません。proxy_read_timeout（既定60秒）は応答の読み取りに対する制限ですが、応答全体の転送時間の上限ではなく、連続する2つの読み取り操作の間隔に適用されます。つまり上流が少しずつでもデータを送り続けていれば、全体が60秒を超えても切れません。切れるのは「この時間、何も送られてこなかった」ときです。proxy_send_timeout（既定60秒）は同様に、上流への書き込み操作の間隔に適用されます。PHP-FPM などの FastCGI 構成では、[対応](/glossary/対応/)する fastcgi_read_timeout などが同じ意味を持ちます。
 
-なお、似た状況で別の[コード](/glossary/コード/)になる場合があります。上流への接続が即座に拒否された場合（[プロセス](/glossary/プロセス/)停止・[ポート](/glossary/ポート/)違い）は504ではなく502です。また、Nginx が待っている間に[クライアント](/glossary/クライアント/)側が先に諦めて切断した場合は、誰にも何も返らず、[アクセスログ](/glossary/アクセスログ/)に499が記録されます。
+なお、似た状況で別の[コード](/glossary/コード/)になる場合があります。上流への[接続](/glossary/接続/)が即座に拒否された場合（[プロセス](/glossary/プロセス/)停止・[ポート](/glossary/ポート/)違い）は504ではなく502です。また、Nginx が待っている間に[クライアント](/glossary/クライアント/)側が先に諦めて切断した場合は、誰にも何も返らず、[アクセスログ](/glossary/アクセスログ/)に499が記録されます。
 
 ## まず最初に：エラーログの文言でタイマーを特定する
 
@@ -85,7 +85,7 @@ sudo nginx -T | grep -nE "read_timeout|connect_timeout|send_timeout"
 
 ### 原因2：接続の確立が時間切れになる（経路の問題）
 
-while connecting to upstream の504は、上流に接続の要求を送ったのに応答（受諾も拒否も）が返らないまま proxy_connect_timeout が過ぎた状態です。典型は、[ファイアウォール](/glossary/ファイアウォール/)が[通信](/glossary/通信/)を黙って破棄している、経路がなく到達できない、上流ホストが電源断などで無応答、というケースです。上流の[プロセス](/glossary/プロセス/)が停止しているだけなら接続は即座に拒否されて502になるため、「504で、しかも connecting」という組み合わせは、拒否すら返ってこない経路の問題を指しています。
+while connecting to upstream の504は、上流に[接続](/glossary/接続/)の要求を送ったのに応答（受諾も拒否も）が返らないまま proxy_connect_timeout が過ぎた状態です。典型は、[ファイアウォール](/glossary/ファイアウォール/)が[通信](/glossary/通信/)を黙って破棄している、経路がなく到達できない、上流ホストが電源断などで無応答、というケースです。上流の[プロセス](/glossary/プロセス/)が停止しているだけなら[接続](/glossary/接続/)は即座に拒否されて502になるため、「504で、しかも connecting」という組み合わせは、拒否すら返ってこない経路の問題を指しています。
 
 切り分けは、Nginx の[サーバー](/glossary/サーバー/)から上流へ直接接続を試すことです。
 

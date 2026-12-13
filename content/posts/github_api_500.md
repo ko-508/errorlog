@@ -14,7 +14,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-[GitHub](/glossary/github/) [API](/glossary/api/) の 500 Internal Server Error は、[リクエスト](/glossary/リクエスト/)の綴りや[認証](/glossary/認証/)の問題ではなく、[GitHub](/glossary/github/) 側の内部で予期しない[エラー](/glossary/エラー/)が起きたことを示す[コード](/glossary/コード/)です。[クライアント](/glossary/クライアント/)側に起因する問題には別の[コード](/glossary/コード/)が割り当てられており（[トークン](/glossary/トークン/)の不備は 401、[レート制限](/glossary/レート制限/)は 403 または 429、不存在や権限不足は 404、入力の検証[エラー](/glossary/エラー/)は 422）、これらが500として返ることはありません。原因は2系統に整理できます。第一に、[GitHub](/glossary/github/) 側の一時的な[障害](/glossary/障害/)や内部[エラー](/glossary/エラー/)で、散発的に発生し、同じ[リクエスト](/glossary/リクエスト/)をやり直すと通ります。大半はこちらです。第二に、特定の[リクエスト](/glossary/リクエスト/)が [GitHub](/glossary/github/) 側の不具合を毎回踏んでいるケースで、同じ呼び出しだけが何度でも500になります。
+[GitHub](/glossary/github/) [API](/glossary/api/) の 500 Internal Server Error は、[リクエスト](/glossary/リクエスト/)の綴りや[認証](/glossary/認証/)の問題ではなく、[GitHub](/glossary/github/) 側の内部で予期しない[エラー](/glossary/エラー/)が起きたことを示す[コード](/glossary/コード/)です。[クライアント](/glossary/クライアント/)側に起因する問題には別の[コード](/glossary/コード/)が割り当てられており（[トークン](/glossary/トークン/)の不備は 401、[レート制限](/glossary/レート制限/)は 403 または 429、不存在や権限不足は 404、入力の[検証](/glossary/検証/)[エラー](/glossary/エラー/)は 422）、これらが500として返ることはありません。原因は2系統に整理できます。第一に、[GitHub](/glossary/github/) 側の一時的な[障害](/glossary/障害/)や内部[エラー](/glossary/エラー/)で、散発的に発生し、同じ[リクエスト](/glossary/リクエスト/)をやり直すと通ります。大半はこちらです。第二に、特定の[リクエスト](/glossary/リクエスト/)が [GitHub](/glossary/github/) 側の[不具合](/glossary/不具合/)を毎回踏んでいるケースで、同じ呼び出しだけが何度でも500になります。
 
 対処もこの2系統で決まります。散発なら、稼働状況の[確認](/glossary/確認/)と、間隔を空けた再試行です。再現するなら、[リクエスト](/glossary/リクエスト/)を最小化して引き金を特定し、応答に必ず含まれる x-github-request-id を添えて報告します。手元の[コード](/glossary/コード/)の[修正](/glossary/修正/)で500が直るのは、この引き金を特定して回避できた場合に限られます。500の調査は「散発か、再現か」の見極めから始めます。
 
@@ -82,7 +82,7 @@ def get_with_retry(url, headers, max_retries=3):
 
 ### 原因2：特定のリクエストが毎回500になる
 
-稼働状況が正常で、他の[リクエスト](/glossary/リクエスト/)は通るのに、特定の呼び出しだけが何度でも500になる場合は、その[リクエスト](/glossary/リクエスト/)が [GitHub](/glossary/github/) 側の不具合を踏んでいる状態です。不具合そのものは手元で直せませんが、引き金の特定と回避はできます。
+稼働状況が正常で、他の[リクエスト](/glossary/リクエスト/)は通るのに、特定の呼び出しだけが何度でも500になる場合は、その[リクエスト](/glossary/リクエスト/)が [GitHub](/glossary/github/) 側の[不具合](/glossary/不具合/)を踏んでいる状態です。[不具合](/glossary/不具合/)そのものは手元で直せませんが、引き金の特定と回避はできます。
 
 やり方は最小化です。失敗する[リクエスト](/glossary/リクエスト/)から、[パラメータ](/glossary/パラメータ/)や[フィールド](/glossary/フィールド/)を1つずつ削って通るかを試し、どの要素が500を引き起こすかを絞り込みます。
 
@@ -109,7 +109,7 @@ curl -i -H "Authorization: Bearer <your-github-token>" \
 
 ## 補足：500ではない類似コード
 
-500の原因として語られがちですが、[GitHub](/glossary/github/) の公式仕様では別の[コード](/glossary/コード/)が割り当てられている問題があります。[トークン](/glossary/トークン/)の誤り・失効は 401 Unauthorized（Bad credentials）です（[401 の記事](/posts/github_api_401/)）。[レート制限](/glossary/レート制限/)の超過は 403 または 429 で、x-ratelimit-remaining [ヘッダー](/glossary/ヘッダー/)が 0 になります（[403 の記事](/posts/github_api_403/)、[429 の記事](/posts/github_api_429/)）。[リソース](/glossary/リソース/)が存在しない、または[権限](/glossary/権限/)がない場合は、classic [トークン](/glossary/トークン/)の[スコープ](/glossary/スコープ/)不足を含めて 404 です（[404 の記事](/posts/github_api_404/)）。[リクエスト](/glossary/リクエスト/)本文の検証[エラー](/glossary/エラー/)や必須[パラメータ](/glossary/パラメータ/)の不足は 422 です（[400 の記事](/posts/github_api_400/)）。つまり「[JSON](/glossary/json/) の形式が悪いから500」「[レート制限](/glossary/レート制限/)を超えたから500」という説明は [GitHub](/glossary/github/) の[仕様](/glossary/仕様/)に合いません。また、応答の生成が時間内に終わらない場合は 502 や 504 で、特に [GraphQL](/glossary/graphql/) の重い[クエリ](/glossary/クエリ/)の時間切れは 502 として現れます（[502 の記事](/posts/github_api_502/)）。受け取った[コード](/glossary/コード/)がこれらであれば、500の調査ではなく、それぞれの原因の調査に切り替えてください。
+500の原因として語られがちですが、[GitHub](/glossary/github/) の公式仕様では別の[コード](/glossary/コード/)が割り当てられている問題があります。[トークン](/glossary/トークン/)の誤り・失効は 401 Unauthorized（Bad credentials）です（[401 の記事](/posts/github_api_401/)）。[レート制限](/glossary/レート制限/)の超過は 403 または 429 で、x-ratelimit-remaining [ヘッダー](/glossary/ヘッダー/)が 0 になります（[403 の記事](/posts/github_api_403/)、[429 の記事](/posts/github_api_429/)）。[リソース](/glossary/リソース/)が存在しない、または[権限](/glossary/権限/)がない場合は、classic [トークン](/glossary/トークン/)の[スコープ](/glossary/スコープ/)不足を含めて 404 です（[404 の記事](/posts/github_api_404/)）。[リクエスト](/glossary/リクエスト/)本文の[検証](/glossary/検証/)[エラー](/glossary/エラー/)や必須[パラメータ](/glossary/パラメータ/)の不足は 422 です（[400 の記事](/posts/github_api_400/)）。つまり「[JSON](/glossary/json/) の形式が悪いから500」「[レート制限](/glossary/レート制限/)を超えたから500」という説明は [GitHub](/glossary/github/) の[仕様](/glossary/仕様/)に合いません。また、応答の生成が時間内に終わらない場合は 502 や 504 で、特に [GraphQL](/glossary/graphql/) の重い[クエリ](/glossary/クエリ/)の時間切れは 502 として現れます（[502 の記事](/posts/github_api_502/)）。受け取った[コード](/glossary/コード/)がこれらであれば、500の調査ではなく、それぞれの原因の調査に切り替えてください。
 
 ## 切り分けの順序
 

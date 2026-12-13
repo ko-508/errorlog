@@ -33,7 +33,7 @@ Error: unable to connect to Podman socket: Get \"http://d/v4.0.0/libpod/_ping\":
 
 ### 原因1：Podman API ソケット（podman.socket）が起動していない
 
-Podman をシステムサービスとして動作させる場合、`podman.socket` がリッスンしていないと、すべての Podman [コマンド](/glossary/コマンド/)が 503 [エラー](/glossary/エラー/)で失敗します。特にリモート接続や複数[ユーザー](/glossary/ユーザー/)での Podman 利用時に発生しやすいです。
+Podman をシステムサービスとして動作させる場合、`podman.socket` がリッスンしていないと、すべての Podman [コマンド](/glossary/コマンド/)が 503 [エラー](/glossary/エラー/)で失敗します。特にリモート[接続](/glossary/接続/)や複数[ユーザー](/glossary/ユーザー/)での Podman 利用時に発生しやすいです。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -124,7 +124,7 @@ podman system df
 
 ### 原因4：ファイアウォール・プロキシ設定によるレジストリアクセス制限
 
-組織内の[ファイアウォール](/glossary/ファイアウォール/)や[プロキシ](/glossary/プロキシ/)が [HTTPS](/glossary/https/) [コネクション](/glossary/コネクション/)をブロックするか、[レジストリ](/glossary/レジストリ/)へのアクセスを制限しており、[デーモン](/glossary/デーモン/)が 503 と解釈する接続[エラー](/glossary/エラー/)を発生させています。
+組織内の[ファイアウォール](/glossary/ファイアウォール/)や[プロキシ](/glossary/プロキシ/)が [HTTPS](/glossary/https/) [コネクション](/glossary/コネクション/)をブロックするか、[レジストリ](/glossary/レジストリ/)へのアクセスを制限しており、[デーモン](/glossary/デーモン/)が 503 と解釈する[接続](/glossary/接続/)[エラー](/glossary/エラー/)を発生させています。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -176,7 +176,7 @@ ls -la /run/user/$(id -u)/podman/podman.sock
 
 ### リモート Podman 接続での接続タイムアウト
 
-Podman を SSH 経由でリモート接続する場合、SSH [キー](/glossary/キー/)が[設定](/glossary/設定/)されていないか、リモート側の Podman [API](/glossary/api/) サービスが起動していないと 503 が発生します。
+Podman を SSH 経由でリモート[接続](/glossary/接続/)する場合、SSH [キー](/glossary/キー/)が[設定](/glossary/設定/)されていないか、リモート側の Podman [API](/glossary/api/) サービスが起動していないと 503 が発生します。
 
 ```bash
 # リモート接続先の接続情報確認

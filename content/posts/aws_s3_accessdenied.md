@@ -252,7 +252,7 @@ S3 [コンソール](/glossary/コンソール/) → [バケット](/glossary/�
 
 **[IAM](/glossary/iam/) [ロール](/glossary/ロール/)経由でのアクセス：**
 
-EC2 [インスタンス](/glossary/インスタンス/)や Lambda [関数](/glossary/関数/)から S3 にアクセスする場合、インスタンスプロファイルまたは実行[ロール](/glossary/ロール/)に s3 [権限](/glossary/権限/)が付与されていることを[確認](/glossary/確認/)してください。`aws sts get-caller-identity` を実行し、実際に使用されている[ロール](/glossary/ロール/) ARN を[確認](/glossary/確認/)したうえで、その[ロール](/glossary/ロール/)の[ポリシー](/glossary/ポリシー/)を検証します。
+EC2 [インスタンス](/glossary/インスタンス/)や Lambda [関数](/glossary/関数/)から S3 にアクセスする場合、インスタンスプロファイルまたは実行[ロール](/glossary/ロール/)に s3 [権限](/glossary/権限/)が付与されていることを[確認](/glossary/確認/)してください。`aws sts get-caller-identity` を実行し、実際に使用されている[ロール](/glossary/ロール/) ARN を[確認](/glossary/確認/)したうえで、その[ロール](/glossary/ロール/)の[ポリシー](/glossary/ポリシー/)を[検証](/glossary/検証/)します。
 
 **[バージョン管理](/glossary/バージョン管理/)が有効な場合：**
 

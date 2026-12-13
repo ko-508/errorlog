@@ -220,7 +220,7 @@ Datadog WebUI 上部の[検索](/glossary/検索/)バーから **Metrics > Explo
    Get-Content "C:\ProgramData\Datadog\Logs\agent.log" -Tail 50
    ```
 
-   Agent が正常に[メトリクス](/glossary/メトリクス/)を[送信](/glossary/送信/)しているか、接続[エラー](/glossary/エラー/)や[タイムアウト](/glossary/タイムアウト/)が記録されていないか[確認](/glossary/確認/)してください。
+   Agent が正常に[メトリクス](/glossary/メトリクス/)を[送信](/glossary/送信/)しているか、[接続](/glossary/接続/)[エラー](/glossary/エラー/)や[タイムアウト](/glossary/タイムアウト/)が記録されていないか[確認](/glossary/確認/)してください。
 
 2. **[API](/glossary/api/) [リクエスト](/glossary/リクエスト/)の詳細確認**
 

@@ -213,7 +213,7 @@ GitLab [API](/glossary/api/)では[リソース](/glossary/リソース/)所有�
 
 **Self-hosted GitLab での[URL](/glossary/url/)[確認](/glossary/確認/)：**
 
-オンプレミスGitLab[環境](/glossary/環境/)では、WebUIで[確認](/glossary/確認/)した[URL](/glossary/url/)と[API](/glossary/api/) [エンドポイント](/glossary/エンドポイント/)のベース[URL](/glossary/url/)が一致しているか[確認](/glossary/確認/)します。リバースプロキシや[ロードバランサー](/glossary/ロードバランサー/)経由でアクセスしている場合、`gitlab.yml` の `external_url` [設定](/glossary/設定/)が正確か検証が必要です。
+オンプレミスGitLab[環境](/glossary/環境/)では、WebUIで[確認](/glossary/確認/)した[URL](/glossary/url/)と[API](/glossary/api/) [エンドポイント](/glossary/エンドポイント/)のベース[URL](/glossary/url/)が一致しているか[確認](/glossary/確認/)します。リバースプロキシや[ロードバランサー](/glossary/ロードバランサー/)経由でアクセスしている場合、`gitlab.yml` の `external_url` [設定](/glossary/設定/)が正確か[検証](/glossary/検証/)が必要です。
 
 **Legacy [API](/glossary/api/) vs [GraphQL](/glossary/graphql/)：**
 

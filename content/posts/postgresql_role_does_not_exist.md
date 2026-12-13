@@ -24,7 +24,7 @@ ERROR:  role "app_user" does not exist
 
 `app_user`という[ロール](/glossary/ロール/)を参照しましたが、接続先のPostgreSQLクラスタにその名前の[ロール](/glossary/ロール/)がありません。`GRANT ... TO app_user`、`ALTER TABLE ... OWNER TO app_user`、`SET ROLE app_user`、ダンプの[復元](/glossary/復元/)など、どの操作から発生したかによって直す場所は変わります。
 
-まず、**[エラー](/glossary/エラー/)直前の[SQL](/glossary/sql/)**と接続先を[確認](/glossary/確認/)してください。接続できる[ロール](/glossary/ロール/)で対象クラスタに入り、次の[SQL](/glossary/sql/)で[ロール](/glossary/ロール/)の存在を調べます。
+まず、**[エラー](/glossary/エラー/)直前の[SQL](/glossary/sql/)**と接続先を[確認](/glossary/確認/)してください。[接続](/glossary/接続/)できる[ロール](/glossary/ロール/)で対象クラスタに入り、次の[SQL](/glossary/sql/)で[ロール](/glossary/ロール/)の存在を調べます。
 
 ```sql
 SELECT rolname, rolcanlogin
@@ -36,11 +36,11 @@ WHERE rolname = 'app_user';
 
 ## role does not existとは
 
-PostgreSQLの[ロール](/glossary/ロール/)はクラスタ全体で共有されます。`pg_roles`は[ロール](/glossary/ロール/)の情報を参照できるビューで、[パスワード](/glossary/パスワード/)を隠した`pg_authid`の内容を表示します。[データベース](/glossary/データベース/)に接続できているなら、[公式の`pg_roles`の説明](https://www.postgresql.org/docs/current/view-pg-roles.html)に従い、このビューで対象名を[確認](/glossary/確認/)できます。
+PostgreSQLの[ロール](/glossary/ロール/)はクラスタ全体で共有されます。`pg_roles`は[ロール](/glossary/ロール/)の情報を参照できるビューで、[パスワード](/glossary/パスワード/)を隠した`pg_authid`の内容を表示します。[データベース](/glossary/データベース/)に[接続](/glossary/接続/)できているなら、[公式の`pg_roles`の説明](https://www.postgresql.org/docs/current/view-pg-roles.html)に従い、このビューで対象名を[確認](/glossary/確認/)できます。
 
-`ERROR: role "..." does not exist`は、すでに接続した[セッション](/glossary/セッション/)で、存在しない[ロール](/glossary/ロール/)名を[SQL](/glossary/sql/)が参照したときの一つの表示です。SQLSTATEは`42704`（`undefined_object`）です。PostgreSQL本体の[`get_role_oid()`](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/adt/acl.c)など、[ロール](/glossary/ロール/)名を解決する[処理](/glossary/処理/)で発生します。
+`ERROR: role "..." does not exist`は、すでに[接続](/glossary/接続/)した[セッション](/glossary/セッション/)で、存在しない[ロール](/glossary/ロール/)名を[SQL](/glossary/sql/)が参照したときの一つの表示です。SQLSTATEは`42704`（`undefined_object`）です。PostgreSQL本体の[`get_role_oid()`](https://github.com/postgres/postgres/blob/REL_18_STABLE/src/backend/utils/adt/acl.c)など、[ロール](/glossary/ロール/)名を解決する[処理](/glossary/処理/)で発生します。
 
-ただし、**`role "..." does not exist`という文字列だけで接続後の[エラー](/glossary/エラー/)と決めることはできません**。接続時に存在しない利用者を指定した場合、認証方式などによっては`FATAL: role "..." does not exist`と表示されます。先頭が`ERROR`か`FATAL`か、接続が成立したかを先に[確認](/glossary/確認/)してください。
+ただし、**`role "..." does not exist`という文字列だけで接続後の[エラー](/glossary/エラー/)と決めることはできません**。接続時に存在しない利用者を指定した場合、認証方式などによっては`FATAL: role "..." does not exist`と表示されます。先頭が`ERROR`か`FATAL`か、[接続](/glossary/接続/)が成立したかを先に[確認](/glossary/確認/)してください。
 
 ## どのSQLがロールを参照したか確認する
 
@@ -63,7 +63,7 @@ SELECT current_database(), current_user, inet_server_addr(), inet_server_port();
 SELECT rolname FROM pg_roles WHERE rolname = 'app_user';
 ```
 
-`inet_server_addr()`はUnixドメインソケット経由の接続では`NULL`になる場合があります。表示されないことだけで接続先を判断せず、接続文字列や`psql`の接続情報も照合してください。[ロール](/glossary/ロール/)はクラスタ単位なので、別[データベース](/glossary/データベース/)へ切り替えただけでは作成されません。
+`inet_server_addr()`はUnixドメインソケット経由の[接続](/glossary/接続/)では`NULL`になる場合があります。表示されないことだけで接続先を判断せず、接続文字列や`psql`の接続情報も照合してください。[ロール](/glossary/ロール/)はクラスタ単位なので、別[データベース](/glossary/データベース/)へ切り替えただけでは作成されません。
 
 ## 原因1：GRANTやSET ROLEより前に作成していない
 
@@ -109,7 +109,7 @@ pg_restore -h target_host -U admin_user -d target_db --exit-on-error backup.dump
 
 ## 所有者を引き継がない復元方法
 
-移行先では新しい所有者を使い、元の[ロール](/glossary/ロール/)を作らない設計もあります。カスタム形式の[アーカイブ](/glossary/アーカイブ/)であれば、`pg_restore --no-owner`を指定すると、元の所有者を[設定](/glossary/設定/)する[SQL](/glossary/sql/)を出さず、復元時の接続[ロール](/glossary/ロール/)が作成した[オブジェクト](/glossary/オブジェクト/)を所有します。
+移行先では新しい所有者を使い、元の[ロール](/glossary/ロール/)を作らない設計もあります。カスタム形式の[アーカイブ](/glossary/アーカイブ/)であれば、`pg_restore --no-owner`を指定すると、元の所有者を[設定](/glossary/設定/)する[SQL](/glossary/sql/)を出さず、復元時の[接続](/glossary/接続/)[ロール](/glossary/ロール/)が作成した[オブジェクト](/glossary/オブジェクト/)を所有します。
 
 ```bash
 pg_restore -h target_host -U target_owner -d target_db \

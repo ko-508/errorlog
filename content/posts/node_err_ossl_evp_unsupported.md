@@ -33,7 +33,7 @@ OpenSSLは、Node.jsが暗号処理などに使う部品です。この[エラ�
 
 ただし、Node.js 17以降なら必ず[エラー](/glossary/エラー/)になるわけではありません。呼び出す方式、依存する[パッケージ](/glossary/パッケージ/)の実装、OpenSSLの[設定](/glossary/設定/)によって結果が変わります。Node.jsをさらに新しくするだけで、古いMD4呼び出しが直るとも限りません。
 
-この記事では、Node.js 24.19.0・OpenSSL 3.5.7で、MD4の直接呼び出しによる同じ文言を[確認](/glossary/確認/)しました。通信先の[証明書](/glossary/証明書/)を検証する[エラー](/glossary/エラー/)とは区別します。
+この記事では、Node.js 24.19.0・OpenSSL 3.5.7で、MD4の直接呼び出しによる同じ文言を[確認](/glossary/確認/)しました。通信先の[証明書](/glossary/証明書/)を[検証](/glossary/検証/)する[エラー](/glossary/エラー/)とは区別します。
 
 ## Node.jsと原因パッケージを確認する
 
@@ -56,7 +56,7 @@ npm ls react-scripts @vue/cli-service
 
 [webpack 4.47.0のcreateHash実装](https://github.com/webpack/webpack/blob/v4.47.0/lib/util/createHash.js)では、`md4`指定に対し、Node.js 18以上ならwebpack自身のMD4実装を使います。18未満ではNode.jsの`crypto.createHash`へ[処理](/glossary/処理/)が渡ります。webpack 4でも、版と実行環境によって経路が異なります。
 
-webpackを直接管理している[プロジェクト](/glossary/プロジェクト/)なら、[webpackの移行ガイド](https://webpack.js.org/migrate/5/)を参照し、[設定](/glossary/設定/)・loader・pluginを含めて[更新](/glossary/更新/)します。webpack 4を維持する場合も、4.47.0の実装を[確認](/glossary/確認/)したうえで、[プロジェクト](/glossary/プロジェクト/)の対応範囲内で検証してください。
+webpackを直接管理している[プロジェクト](/glossary/プロジェクト/)なら、[webpackの移行ガイド](https://webpack.js.org/migrate/5/)を参照し、[設定](/glossary/設定/)・loader・pluginを含めて[更新](/glossary/更新/)します。webpack 4を維持する場合も、4.47.0の実装を[確認](/glossary/確認/)したうえで、[プロジェクト](/glossary/プロジェクト/)の対応範囲内で[検証](/glossary/検証/)してください。
 
 react-scriptsやVue [CLI](/glossary/cli/)などがwebpackを内部で管理している場合、webpackだけを追加しても、その道具の内部の依存が置き換わるとは限りません。管理元の道具と関連する依存を[確認](/glossary/確認/)します。
 
@@ -123,7 +123,7 @@ node --openssl-legacy-provider -e "console.log(require('node:crypto').createHash
 
 ## 証明書エラーやモジュールエラーとの違い
 
-`CERT_HAS_EXPIRED`や`CERTIFICATE_VERIFY_FAILED`は、通信相手の[証明書](/glossary/証明書/)の検証に関係する[エラー](/glossary/エラー/)です。今回のMD4の例は[通信](/glossary/通信/)を行わずに発生しています。証明書検証の無効化やnpmの`strict-ssl=false`は、このMD4呼び出しへの対処にはなりません。
+`CERT_HAS_EXPIRED`や`CERTIFICATE_VERIFY_FAILED`は、通信相手の[証明書](/glossary/証明書/)の[検証](/glossary/検証/)に関係する[エラー](/glossary/エラー/)です。今回のMD4の例は[通信](/glossary/通信/)を行わずに発生しています。証明書検証の無効化やnpmの`strict-ssl=false`は、このMD4呼び出しへの対処にはなりません。
 
 `ERR_REQUIRE_ESM`は、[モジュール](/glossary/モジュール/)を読み込む方式に関係する別の[エラー](/glossary/エラー/)です。legacy指定でCommonJSとES[モジュール](/glossary/モジュール/)の読み込み規則が変わるわけではありません。
 
@@ -135,7 +135,7 @@ Node.jsとOpenSSLの版、導入済みwebpackと周辺の道具、失敗した�
 
 一時的にlegacy指定を使った場合は、更新後にその指定を外して同じビルドや起動を[確認](/glossary/確認/)します。指定付きで成功するだけでは、古い方式への依存がなくなったとは判断できません。
 
-今回確認したのはNode.js 24.19.0・OpenSSL 3.5.7によるMD4の最小例です。webpackを追加[インストール](/glossary/インストール/)したビルド検証、Node.js 17での実行、[Windows](/glossary/windows/)での[環境変数](/glossary/環境変数/)の実行確認は行っていません。
+今回確認したのはNode.js 24.19.0・OpenSSL 3.5.7によるMD4の最小例です。webpackを追加[インストール](/glossary/インストール/)したビルド[検証](/glossary/検証/)、Node.js 17での実行、[Windows](/glossary/windows/)での[環境変数](/glossary/環境変数/)の実行確認は行っていません。
 
 ---
 

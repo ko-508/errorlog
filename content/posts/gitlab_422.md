@@ -13,7 +13,7 @@ top_queries:
 ---
 ## エラーの概要
 
-GitLabの422[エラー](/glossary/エラー/)は「Unprocessable Entity」を意味し、[リクエスト](/glossary/リクエスト/)自体は正しく到達したものの、[送信](/glossary/送信/)されたデータが検証ルールを満たしていないことを示します。[プロジェクト](/glossary/プロジェクト/)作成、マージリクエスト、イシューなどの[API](/glossary/api/)操作で頻繁に発生し、GitLab[サーバー](/glossary/サーバー/)側がデータの内容を受け入れられない状態です。
+GitLabの422[エラー](/glossary/エラー/)は「Unprocessable Entity」を意味し、[リクエスト](/glossary/リクエスト/)自体は正しく到達したものの、[送信](/glossary/送信/)されたデータが[検証](/glossary/検証/)ルールを満たしていないことを示します。[プロジェクト](/glossary/プロジェクト/)作成、マージリクエスト、イシューなどの[API](/glossary/api/)操作で頻繁に発生し、GitLab[サーバー](/glossary/サーバー/)側がデータの内容を受け入れられない状態です。
 
 ## 実際のエラーメッセージ例
 
@@ -41,7 +41,7 @@ Failed to create merge request: Title can't be blank
 
 ### 原因1：マージリクエストのタイトルが空白になっている
 
-マージリクエスト作成時にtitle[フィールド](/glossary/フィールド/)が空文字列または省略されると、GitLabの検証ルールに違反して422[エラー](/glossary/エラー/)が発生します。GitLab [API](/glossary/api/)ではtitleが必須[フィールド](/glossary/フィールド/)として定義されており、どのような値でも良いわけではなく「空でない文字列」という最小限の検証を通す必要があります。
+マージリクエスト作成時にtitle[フィールド](/glossary/フィールド/)が空文字列または省略されると、GitLabの[検証](/glossary/検証/)ルールに違反して422[エラー](/glossary/エラー/)が発生します。GitLab [API](/glossary/api/)ではtitleが必須[フィールド](/glossary/フィールド/)として定義されており、どのような値でも良いわけではなく「空でない文字列」という最小限の[検証](/glossary/検証/)を通す必要があります。
 
 **修正前（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -63,7 +63,7 @@ curl --request POST \
 
 ### 原因2：プロジェクト名がグループのルールに違反している
 
-グループレベルで名前の長さ制限や命名規則が[設定](/glossary/設定/)されている場合、その規則に適合しない[プロジェクト](/glossary/プロジェクト/)名で作成しようとすると422[エラー](/glossary/エラー/)が返されます。特に大規模な組織では、[プロジェクト](/glossary/プロジェクト/)命名を統一するためにグループ管理者が検証ルールを配置していることがあります。
+グループレベルで名前の長さ制限や命名規則が[設定](/glossary/設定/)されている場合、その規則に適合しない[プロジェクト](/glossary/プロジェクト/)名で作成しようとすると422[エラー](/glossary/エラー/)が返されます。特に大規模な組織では、[プロジェクト](/glossary/プロジェクト/)命名を統一するためにグループ管理者が[検証](/glossary/検証/)ルールを配置していることがあります。
 
 **修正前（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -111,15 +111,15 @@ GitLabで定義されたカスタムフィールドやEpic、ボード、パイ�
 
 ## ツール固有の注意点
 
-GitLabでは422[エラー](/glossary/エラー/)が返る際、レスポンスボディの`errors`[フィールド](/glossary/フィールド/)に検証に失敗した[フィールド](/glossary/フィールド/)と理由が詳細に記載されます。[API](/glossary/api/)利用時は必ずこの[フィールド](/glossary/フィールド/)を[確認](/glossary/確認/)して、具体的にどの[フィールド](/glossary/フィールド/)が問題かを特定することが重要です。
+GitLabでは422[エラー](/glossary/エラー/)が返る際、レスポンスボディの`errors`[フィールド](/glossary/フィールド/)に[検証](/glossary/検証/)に失敗した[フィールド](/glossary/フィールド/)と理由が詳細に記載されます。[API](/glossary/api/)利用時は必ずこの[フィールド](/glossary/フィールド/)を[確認](/glossary/確認/)して、具体的にどの[フィールド](/glossary/フィールド/)が問題かを特定することが重要です。
 
-[ブラウザ](/glossary/ブラウザ/)のデベロッパーツール（F12[キー](/glossary/キー/)）のネットワークタブで、失敗した[リクエスト](/glossary/リクエスト/)の[レスポンス](/glossary/レスポンス/)を[確認](/glossary/確認/)すれば、[エラー](/glossary/エラー/)詳細を即座に把握できます。また、グループやプロジェクトレベルでカスタム検証ルールが[設定](/glossary/設定/)されている場合、GitLab管理画面の「グループ[設定](/glossary/設定/)」→「詳細」または「[プロジェクト](/glossary/プロジェクト/)[設定](/glossary/設定/)」から確認可能です。
+[ブラウザ](/glossary/ブラウザ/)のデベロッパーツール（F12[キー](/glossary/キー/)）のネットワークタブで、失敗した[リクエスト](/glossary/リクエスト/)の[レスポンス](/glossary/レスポンス/)を[確認](/glossary/確認/)すれば、[エラー](/glossary/エラー/)詳細を即座に把握できます。また、グループやプロジェクトレベルでカスタム[検証](/glossary/検証/)ルールが[設定](/glossary/設定/)されている場合、GitLab管理画面の「グループ[設定](/glossary/設定/)」→「詳細」または「[プロジェクト](/glossary/プロジェクト/)[設定](/glossary/設定/)」から確認可能です。
 
 マージリクエストテンプレートが[設定](/glossary/設定/)されている[プロジェクト](/glossary/プロジェクト/)では、[テンプレート](/glossary/テンプレート/)の必須[フィールド](/glossary/フィールド/)を満たさないと422[エラー](/glossary/エラー/)が発生することもあります。この場合、[プロジェクト](/glossary/プロジェクト/)[設定](/glossary/設定/)の「マージリクエスト」セクションで[テンプレート](/glossary/テンプレート/)内容を[確認](/glossary/確認/)してください。
 
 ## それでも解決しない場合
 
-GitLabの[API](/glossary/api/)[レスポンス](/glossary/レスポンス/)に記載されている`errors`[フィールド](/glossary/フィールド/)の内容をそのまま[確認](/glossary/確認/)することで、検証ルールの具体的な[要件](/glossary/要件/)を明確にできます。以下の[コマンド](/glossary/コマンド/)で[JSON](/glossary/json/)整形済みの[エラー](/glossary/エラー/)詳細を[確認](/glossary/確認/)してください。
+GitLabの[API](/glossary/api/)[レスポンス](/glossary/レスポンス/)に記載されている`errors`[フィールド](/glossary/フィールド/)の内容をそのまま[確認](/glossary/確認/)することで、[検証](/glossary/検証/)ルールの具体的な[要件](/glossary/要件/)を明確にできます。以下の[コマンド](/glossary/コマンド/)で[JSON](/glossary/json/)整形済みの[エラー](/glossary/エラー/)詳細を[確認](/glossary/確認/)してください。
 
 ```bash
 curl -i --request POST \
@@ -128,7 +128,7 @@ curl -i --request POST \
   --data "name=test&namespace_id=<group-id>" | jq '.errors'
 ```
 
-GitLab[インスタンス](/glossary/インスタンス/)の管理者[ログ](/glossary/ログ/)（通常は `/var/log/gitlab/gitlab-rails/production.log`）を[確認](/glossary/確認/)することで、[サーバー](/glossary/サーバー/)側での検証処理の詳細が記録されている場合があります。また、カスタムプラグインや検証ルールが導入されている場合は、[Git](/glossary/git/)管理者に[確認](/glossary/確認/)してください。
+GitLab[インスタンス](/glossary/インスタンス/)の管理者[ログ](/glossary/ログ/)（通常は `/var/log/gitlab/gitlab-rails/production.log`）を[確認](/glossary/確認/)することで、[サーバー](/glossary/サーバー/)側での検証処理の詳細が記録されている場合があります。また、カスタムプラグインや[検証](/glossary/検証/)ルールが導入されている場合は、[Git](/glossary/git/)管理者に[確認](/glossary/確認/)してください。
 
 公式[ドキュメント](/glossary/ドキュメント/)「[GitLab API - Error responses](https://docs.gitlab.com/ee/api/#error-responses)」に各[HTTP](/glossary/http/)[ステータスコード](/glossary/ステータスコード/)の標準的な意味が記載されており、[プロジェクト](/glossary/プロジェクト/)固有のルール[設定](/glossary/設定/)については「[Projects API](https://docs.gitlab.com/ee/api/projects.html)」を参照してください。
 

@@ -178,7 +178,7 @@ terraform apply
 
 ## ツール固有の注意点
 
-Terraform の 400 [エラー](/glossary/エラー/)は、HCL の構文チェック（`terraform validate`）では検出されません。`validate` は HCL の文法チェックのみで、プロバイダー側の[要件](/glossary/要件/)チェックは行わないためです。そのため必ず `terraform plan` で実際の[リクエスト](/glossary/リクエスト/)生成をシミュレートして、プロバイダーの[要件](/glossary/要件/)に適合しているか[確認](/glossary/確認/)する必要があります。
+Terraform の 400 [エラー](/glossary/エラー/)は、HCL の構文[チェック](/glossary/チェック/)（`terraform validate`）では検出されません。`validate` は HCL の文法[チェック](/glossary/チェック/)のみで、プロバイダー側の[要件](/glossary/要件/)[チェック](/glossary/チェック/)は行わないためです。そのため必ず `terraform plan` で実際の[リクエスト](/glossary/リクエスト/)生成をシミュレートして、プロバイダーの[要件](/glossary/要件/)に適合しているか[確認](/glossary/確認/)する必要があります。
 
 [AWS](/glossary/aws/)、Azure、Google Cloud など、各クラウドプロバイダーの Terraform プロバイダーは定期的に[更新](/glossary/更新/)されます。プロバイダーの[バージョン](/glossary/バージョン/)を固定せずに `version = ">= 5.0"` のように範囲指定している場合、[CI/CD](/glossary/ci-cd/) パイプラインで異なる[バージョン](/glossary/バージョン/)が使用される可能性があります。[本番環境](/glossary/本番環境/)では `version = "= 5.12.0"` のように完全な[バージョン](/glossary/バージョン/)指定を検討してください。
 

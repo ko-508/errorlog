@@ -50,7 +50,7 @@ python -m pip show requests
 | `No module named 'foo.bar'; 'foo' is not a package` | `foo`は読み込まれたが、子[モジュール](/glossary/モジュール/)を持つ[パッケージ](/glossary/パッケージ/)として扱えない |
 | `import of foo halted; None in sys.modules` | `sys.modules['foo']`が`None`で、読み込みが拒まれている |
 
-これらの分岐は、CPythonの[importlib実装](https://github.com/python/cpython/blob/3.13/Lib/importlib/_bootstrap.py)で[確認](/glossary/確認/)できます。`None in sys.modules`という文言だけで、別スレッドの失敗が原因だとは判断できません。
+これらの分岐は、CPythonの[importlib実装](https://github.com/python/cpython/blob/3.13/Lib/importlib/_bootstrap.py)で[確認](/glossary/確認/)できます。`None in sys.modules`という文言だけで、別[スレッド](/glossary/スレッド/)の失敗が原因だとは判断できません。
 
 最後に表示された名前も[確認](/glossary/確認/)してください。`import requests`を実行していても、内部で必要な別[モジュール](/glossary/モジュール/)を読み込めずに停止する場合があります。[エラー](/glossary/エラー/)の直前に並ぶ[ファイル名](/glossary/ファイル名/)と[行番号](/glossary/行番号/)を読むと、どの読み込みで止まったかが分かります。
 

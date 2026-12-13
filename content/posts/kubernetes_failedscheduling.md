@@ -228,4 +228,4 @@ kubectl get nodes
 
 複数の理由が並んでいるときは、すべてを解消する必要があります。Podの[設定](/glossary/設定/)を変える場合は、実行中のPodではなく、DeploymentやJobなど作成元の[マニフェスト](/glossary/マニフェスト/)を[修正](/glossary/修正/)してください。
 
-免責事項：本記事の内容は一般的な[Kubernetes](/glossary/kubernetes/)[環境](/glossary/環境/)を前提としています。[リソース](/glossary/リソース/)要求、配置条件、Taint、ノード構成を[本番環境](/glossary/本番環境/)で変更する前に、[可用性](/glossary/可用性/)、費用、[セキュリティ](/glossary/セキュリティ/)方針への影響を検証してください。
+免責事項：本記事の内容は一般的な[Kubernetes](/glossary/kubernetes/)[環境](/glossary/環境/)を前提としています。[リソース](/glossary/リソース/)要求、配置条件、Taint、ノード構成を[本番環境](/glossary/本番環境/)で変更する前に、[可用性](/glossary/可用性/)、費用、[セキュリティ](/glossary/セキュリティ/)方針への影響を[検証](/glossary/検証/)してください。

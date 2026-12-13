@@ -18,7 +18,7 @@ trend_incident: false
 
 特定の手がかりは、文言の末尾です。3通りあります。
 
-括弧が何も付かず `context deadline exceeded` だけの場合、切れたのは呼び出し側が[設定](/glossary/設定/)した締め切りです。末尾に `(Client.Timeout exceeded while awaiting headers)` が付く場合、[クライアント](/glossary/クライアント/)自身の制限時間が、応答の見出し部分が届く前に切れています。末尾が `(Client.Timeout or context cancellation while reading body)` の場合、見出しは届いており、本体の転送の途中で切れています。この2つの接尾辞は、Go の [HTTP](/glossary/http/) の実装の中でそれぞれ別の場所に定義されており、付く条件も違います。前者なら接続・名前解決・[プロキシ](/glossary/プロキシ/)・相手の無応答を、後者なら転送速度と転送量を疑う、という具合に、見るべき場所が変わります。
+括弧が何も付かず `context deadline exceeded` だけの場合、切れたのは呼び出し側が[設定](/glossary/設定/)した締め切りです。末尾に `(Client.Timeout exceeded while awaiting headers)` が付く場合、[クライアント](/glossary/クライアント/)自身の制限時間が、応答の見出し部分が届く前に切れています。末尾が `(Client.Timeout or context cancellation while reading body)` の場合、見出しは届いており、本体の転送の途中で切れています。この2つの接尾辞は、Go の [HTTP](/glossary/http/) の実装の中でそれぞれ別の場所に定義されており、付く条件も違います。前者なら[接続](/glossary/接続/)・名前解決・[プロキシ](/glossary/プロキシ/)・相手の無応答を、後者なら転送速度と転送量を疑う、という具合に、見るべき場所が変わります。
 
 もう1つ、先に否定しておくべき助言があります。「`COMPOSE_HTTP_TIMEOUT` を大きくする」という案内が今も多く見つかりますが、[Docker](/glossary/docker/) Compose の公式文書には「Compose V2 では効果がない[環境変数](/glossary/環境変数/)」という一覧があり、この[環境変数](/glossary/環境変数/)はそこに挙げられています。[設定](/glossary/設定/)しても何も変わりません。
 
@@ -167,7 +167,7 @@ docker build \
 
 `context canceled` は取り消しで、時間切れではありません。Go のソースでも別の値として定義されています。利用者による中断や、上位の[処理](/glossary/処理/)が畳まれたことによる巻き添えで出ます。締め切りを延ばしても意味がありません。
 
-`dial tcp <アドレス>: i/o timeout` は、接続そのものが確立できずに切れた形です。相手のアドレスには到達しようとしているが、応答がない状態を指します。`proxyconnect tcp:` が前に付いていれば、[プロキシ](/glossary/プロキシ/)への接続で止まっています。
+`dial tcp <アドレス>: i/o timeout` は、[接続](/glossary/接続/)そのものが確立できずに切れた形です。相手のアドレスには到達しようとしているが、応答がない状態を指します。`proxyconnect tcp:` が前に付いていれば、[プロキシ](/glossary/プロキシ/)への[接続](/glossary/接続/)で止まっています。
 
 [HTTP](/glossary/http/) の状態[コード](/glossary/コード/)として返る時間切れは、また別です。[Docker](/glossary/docker/) の応答に 504 が現れた場合の切り分けは別記事にあります（[Docker の 504 の記事](/posts/docker_504/)）。取得の頻度が多すぎて弾かれている場合は、時間切れではなく制限です（[Docker の 429 の記事](/posts/docker_429/)）。常駐側そのものに繋がらない場合は、時間切れの前に `Cannot connect to the Docker daemon` として現れます（[Docker の 500 の記事](/posts/docker_500/)）。
 

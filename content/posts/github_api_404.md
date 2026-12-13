@@ -115,7 +115,7 @@ fine-grained personal access token や [GitHub](/glossary/github/) App の[ト�
 ## 切り分けの順序
 
 1. /user で[トークン](/glossary/トークン/)の生死を[確認](/glossary/確認/)する。401なら[トークン](/glossary/トークン/)の値・失効の問題として先に解決する。
-2. 公開[リポジトリ](/glossary/リポジトリ/)への同じ形の[リクエスト](/glossary/リクエスト/)で、[URL](/glossary/url/) の組み立てを検証する（原因1）。末尾スラッシュとパスパラメータの[エンコード](/glossary/エンコード/)もここで[確認](/glossary/確認/)する。
+2. 公開[リポジトリ](/glossary/リポジトリ/)への同じ形の[リクエスト](/glossary/リクエスト/)で、[URL](/glossary/url/) の組み立てを[検証](/glossary/検証/)する（原因1）。末尾スラッシュとパスパラメータの[エンコード](/glossary/エンコード/)もここで[確認](/glossary/確認/)する。
 3. 対象が非公開かどうかを[確認](/glossary/確認/)する。非公開なら、[認証](/glossary/認証/)[ヘッダー](/glossary/ヘッダー/)の有無（原因2）と、[トークン](/glossary/トークン/)の scope・[権限](/glossary/権限/)・対象範囲（原因3）を順に[確認](/glossary/確認/)する。
 4. 応答の documentation_url が指すリファレンスで、その[エンドポイント](/glossary/エンドポイント/)が要求する[権限](/glossary/権限/)・役割と、[URL](/glossary/url/) の正しい形を[確認](/glossary/確認/)する。
 

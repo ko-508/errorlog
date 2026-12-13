@@ -19,11 +19,11 @@ publish_zenn: true
 
 ## 冒頭まとめ
 
-`SSL: CERTIFICATE_VERIFY_FAILED`は、[HTTPS](/glossary/https/)接続先の[証明書](/glossary/証明書/)を検証できなかったときに出ます。まず、`certificate verify failed:`の後ろにある理由を[確認](/glossary/確認/)してください。発行者の[証明書](/glossary/証明書/)が見つからない場合、期限切れの場合、接続先の名前が違う場合では、直す場所が変わります。
+`SSL: CERTIFICATE_VERIFY_FAILED`は、[HTTPS](/glossary/https/)接続先の[証明書](/glossary/証明書/)を[検証](/glossary/検証/)できなかったときに出ます。まず、`certificate verify failed:`の後ろにある理由を[確認](/glossary/確認/)してください。発行者の[証明書](/glossary/証明書/)が見つからない場合、期限切れの場合、接続先の名前が違う場合では、直す場所が変わります。
 
 macOSでpython.org版を入れた直後なら、`Install Certificates.command`の実行を[確認](/glossary/確認/)します。社内[ネットワーク](/glossary/ネットワーク/)だけで失敗するなら、管理者が提供するCA[証明書](/glossary/証明書/)と、そのPythonが使う[設定](/glossary/設定/)を[確認](/glossary/確認/)してください。
 
-`verify=False`で通っても[証明書](/glossary/証明書/)の問題は解消していません。相手の[確認](/glossary/確認/)を省略しただけなので、検証を有効にしたまま接続できる状態へ直すのが基本です。
+`verify=False`で通っても[証明書](/glossary/証明書/)の問題は解消していません。相手の[確認](/glossary/確認/)を省略しただけなので、[検証](/glossary/検証/)を有効にしたまま[接続](/glossary/接続/)できる状態へ直すのが基本です。
 
 ## エラー文の末尾で原因を切り分ける
 
@@ -65,7 +65,7 @@ python -c "import requests; print(requests.certs.where())"
 
 [ブラウザ](/glossary/ブラウザ/)で開けるかも比較材料になりますが、開けるだけで証明書全体が正常とは断定できません。利用する[証明書](/glossary/証明書/)や通信経路の違いも[確認](/glossary/確認/)してください。
 
-実例として、[CPythonのIssue #83107](https://github.com/python/cpython/issues/83107)には、macOSで証明書導入[スクリプト](/glossary/スクリプト/)を実行してもPythonの[通信](/glossary/通信/)が失敗し、CA[ファイル](/glossary/ファイル/)の指定で接続できたという報告があります。ただし根本原因は確定していません。この報告を特定の[パス](/glossary/パス/)へ変更すれば必ず直るという根拠にはせず、実際に参照しているCA[設定](/glossary/設定/)を調べる材料として扱います。
+実例として、[CPythonのIssue #83107](https://github.com/python/cpython/issues/83107)には、macOSで証明書導入[スクリプト](/glossary/スクリプト/)を実行してもPythonの[通信](/glossary/通信/)が失敗し、CA[ファイル](/glossary/ファイル/)の指定で[接続](/glossary/接続/)できたという報告があります。ただし根本原因は確定していません。この報告を特定の[パス](/glossary/パス/)へ変更すれば必ず直るという根拠にはせず、実際に参照しているCA[設定](/glossary/設定/)を調べる材料として扱います。
 
 ## macOSのpython.org版では導入手順を確認する
 
@@ -140,9 +140,9 @@ export REQUESTS_CA_BUNDLE=/path/to/company-ca-bundle.pem
 
 ## 補足：検証の無効化と近いエラー
 
-`verify=False`は、Requestsの証明書検証を省略する指定です。[Requests公式文書](https://requests.readthedocs.io/en/latest/user/advanced/#ssl-cert-verification)は、期限切れや名前の不一致も無視し、中間者攻撃の危険があると説明しています。第三者が[通信](/glossary/通信/)へ割り込んでも相手を確かめられないため、公開サービスへ接続する通常の解決手順には使いません。
+`verify=False`は、Requestsの証明書検証を省略する指定です。[Requests公式文書](https://requests.readthedocs.io/en/latest/user/advanced/#ssl-cert-verification)は、期限切れや名前の不一致も無視し、中間者攻撃の危険があると説明しています。第三者が[通信](/glossary/通信/)へ割り込んでも相手を確かめられないため、公開サービスへ[接続](/glossary/接続/)する通常の解決手順には使いません。
 
-`InsecureRequestWarning`を消しても検証は復活しません。[エラー](/glossary/エラー/)や警告を非表示にする操作と、[証明書](/glossary/証明書/)を検証できるようにする操作を区別してください。
+`InsecureRequestWarning`を消しても[検証](/glossary/検証/)は復活しません。[エラー](/glossary/エラー/)や警告を非表示にする操作と、[証明書](/glossary/証明書/)を[検証](/glossary/検証/)できるようにする操作を区別してください。
 
 `SSLError`は証明書以外の[TLS](/glossary/tls/)の失敗も含みます。[TLS](/glossary/tls/)は[HTTPS](/glossary/https/)で[通信](/glossary/通信/)を保護する仕組みです。`WRONG_VERSION_NUMBER`など別の理由が出ている場合は、CA[証明書](/glossary/証明書/)の追加だけで解決すると判断せず、接続先の[プロトコル](/glossary/プロトコル/)や[プロキシ](/glossary/プロキシ/)[設定](/glossary/設定/)を[確認](/glossary/確認/)します。
 
@@ -152,8 +152,8 @@ export REQUESTS_CA_BUNDLE=/path/to/company-ca-bundle.pem
 
 最初に[エラー](/glossary/エラー/)末尾の理由を読み、発行者の[確認](/glossary/確認/)、期限、名前のどこで失敗したかを切り分けます。次に、失敗した[処理](/glossary/処理/)と同じ[環境](/glossary/環境/)でPythonの実行場所とCA[設定](/glossary/設定/)を[確認](/glossary/確認/)します。
 
-python.org版のmacOSなら証明書導入手順を[確認](/glossary/確認/)し、社内CAが必要なら管理された[証明書](/glossary/証明書/)を検証へ追加します。[サーバー](/glossary/サーバー/)の中間証明書不足、期限切れ、名前の不一致なら、接続先の[設定](/glossary/設定/)や[URL](/glossary/url/)を直してください。
+python.org版のmacOSなら証明書導入手順を[確認](/glossary/確認/)し、社内CAが必要なら管理された[証明書](/glossary/証明書/)を[検証](/glossary/検証/)へ追加します。[サーバー](/glossary/サーバー/)の中間証明書不足、期限切れ、名前の不一致なら、接続先の[設定](/glossary/設定/)や[URL](/glossary/url/)を直してください。
 
-検証を有効にした状態で元の要求が成功することを[確認](/glossary/確認/)して完了とします。本文の[コード](/glossary/コード/)は設定方法の例であり、掲載した接続先への実通信結果を示すものではありません。
+[検証](/glossary/検証/)を有効にした状態で元の要求が成功することを[確認](/glossary/確認/)して完了とします。本文の[コード](/glossary/コード/)は設定方法の例であり、掲載した接続先への実通信結果を示すものではありません。
 
-免責事項：本記事の内容は一般的なPythonの[HTTPS](/glossary/https/)接続を前提としています。[証明書](/glossary/証明書/)の参照先や検証の挙動は、Pythonの配布元、[ライブラリ](/glossary/ライブラリ/)、[OS](/glossary/os/)、OpenSSLの版によって異なります。信頼するCAを変更する前に、組織の管理方針と接続先の構成を[確認](/glossary/確認/)してください。
+免責事項：本記事の内容は一般的なPythonの[HTTPS](/glossary/https/)[接続](/glossary/接続/)を前提としています。[証明書](/glossary/証明書/)の参照先や[検証](/glossary/検証/)の挙動は、Pythonの配布元、[ライブラリ](/glossary/ライブラリ/)、[OS](/glossary/os/)、OpenSSLの版によって異なります。信頼するCAを変更する前に、組織の管理方針と接続先の構成を[確認](/glossary/確認/)してください。

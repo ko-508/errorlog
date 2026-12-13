@@ -91,7 +91,7 @@ CREATE POLICY "Users can create their own posts"
 
 ### 原因2：ログイン済みユーザーが他ユーザーのデータにアクセスしようとしている
 
-認証済みのユーザートークンで[リクエスト](/glossary/リクエスト/)を[送信](/glossary/送信/)した場合、RLS [ポリシー](/glossary/ポリシー/)がその[ユーザー](/glossary/ユーザー/)に該当データへのアクセスを許可しているかが厳密にチェックされます。[ポリシー](/glossary/ポリシー/)で `auth.uid()` を使った条件が正しく[設定](/glossary/設定/)されていないと、自分以外のデータにアクセスできず 403 [エラー](/glossary/エラー/)が発生します。
+認証済みのユーザートークンで[リクエスト](/glossary/リクエスト/)を[送信](/glossary/送信/)した場合、RLS [ポリシー](/glossary/ポリシー/)がその[ユーザー](/glossary/ユーザー/)に該当データへのアクセスを許可しているかが厳密に[チェック](/glossary/チェック/)されます。[ポリシー](/glossary/ポリシー/)で `auth.uid()` を使った条件が正しく[設定](/glossary/設定/)されていないと、自分以外のデータにアクセスできず 403 [エラー](/glossary/エラー/)が発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -206,7 +206,7 @@ if (!user) {
 
 **[ログ](/glossary/ログ/)を[確認](/glossary/確認/)する方法**
 
-Supabase [ダッシュボード](/glossary/ダッシュボード/)の「Logs」セクションで、403 [エラー](/glossary/エラー/)の詳細を[確認](/glossary/確認/)できます。特に以下の情報をチェックしてください：
+Supabase [ダッシュボード](/glossary/ダッシュボード/)の「Logs」セクションで、403 [エラー](/glossary/エラー/)の詳細を[確認](/glossary/確認/)できます。特に以下の情報を[チェック](/glossary/チェック/)してください：
 
 - **Policy name**：どの[ポリシー](/glossary/ポリシー/)が拒否したか
 - **USING/WITH CHECK clause**：実際に評価された条件
@@ -230,7 +230,7 @@ WHERE tablename = 'your_table_name';
 **[バックアップ](/glossary/バックアップ/)としての[確認](/glossary/確認/)**
 
 - [フロントエンド](/glossary/フロントエンド/)で使用している [API](/glossary/api/) [キー](/glossary/キー/)が本当に `anon キー` か `service_role キー` か再確認
-- `auth.uid()` の代わりに硬定値で[テスト](/glossary/テスト/)し、[ポリシー](/glossary/ポリシー/)評価自体は正常に機能しているか検証
+- `auth.uid()` の代わりに硬定値で[テスト](/glossary/テスト/)し、[ポリシー](/glossary/ポリシー/)評価自体は正常に機能しているか[検証](/glossary/検証/)
 - 公式[ドキュメント](/glossary/ドキュメント/)（https://supabase.com/docs/guides/auth/row-level-security）を参照し、最新のベストプラクティスを確認
 
 ---

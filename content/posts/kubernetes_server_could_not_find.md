@@ -48,7 +48,7 @@ kubectl api-resources --cached=false
 
 **すべての404がこの固定文言になるわけではありません。** [client-goの応答処理](https://github.com/kubernetes/client-go/blob/master/rest/request.go)は、[Kubernetes](/glossary/kubernetes/)の形式で返された[エラー](/glossary/エラー/)情報を利用し、読み取れない応答には汎用的な[エラー](/glossary/エラー/)を作ります。そのため、固定文言だけで、[リソース](/glossary/リソース/)の種類がないのか、個別の名前がないのか、別の[サーバー](/glossary/サーバー/)が応答しているのかを決めないでください。
 
-残りの2つは、[RESTMapperのエラー定義](https://github.com/kubernetes/apimachinery/blob/master/pkg/api/meta/errors.go)と[kubectlの表示処理](https://github.com/kubernetes/kubectl/blob/master/pkg/cmd/util/helpers.go)に由来します。RESTMapperは、種類や[リソース](/glossary/リソース/)名を[API](/glossary/api/)の宛先へ対応付ける仕組みです。対象[オブジェクト](/glossary/オブジェクト/)の操作へ進む前に失敗しますが、対応付けに使う[API](/glossary/api/)一覧を[サーバー](/glossary/サーバー/)から取得することがあります。接続を一度も試していないという意味ではありません。
+残りの2つは、[RESTMapperのエラー定義](https://github.com/kubernetes/apimachinery/blob/master/pkg/api/meta/errors.go)と[kubectlの表示処理](https://github.com/kubernetes/kubectl/blob/master/pkg/cmd/util/helpers.go)に由来します。RESTMapperは、種類や[リソース](/glossary/リソース/)名を[API](/glossary/api/)の宛先へ対応付ける仕組みです。対象[オブジェクト](/glossary/オブジェクト/)の操作へ進む前に失敗しますが、対応付けに使う[API](/glossary/api/)一覧を[サーバー](/glossary/サーバー/)から取得することがあります。[接続](/glossary/接続/)を一度も試していないという意味ではありません。
 
 ## 接続先とAPI一覧を確認する
 
@@ -131,7 +131,7 @@ kind: CronJob
 
 Helmのchartは、[アプリケーション](/glossary/アプリケーション/)の導入に使う定義一式です。[Helm公式のCRD説明](https://helm.sh/docs/chart_best_practices/custom_resource_definitions/)では、chartの`crds/`に配置されたCRDを`helm install`で先に導入する方式を説明しています。一方、`--skip-crds`を付けるとこの導入を省き、既存CRDの[更新](/glossary/更新/)も自動で済むとは限りません。chartがCRDを別配布している場合は、その導入手順に従います。
 
-`--set crds.install=true`はすべてのchartに共通する指定ではありません。chartがその[設定](/glossary/設定/)を実装している場合にだけ使えます。`--wait`を追加するだけで、CRD不足や旧[API](/glossary/api/)の使用が解消すると考えないでください。また、`--dry-run`ではCRD自体を[登録](/glossary/登録/)できないため、まだ存在しないカスタムリソースを検証できない場合があります。
+`--set crds.install=true`はすべてのchartに共通する指定ではありません。chartがその[設定](/glossary/設定/)を実装している場合にだけ使えます。`--wait`を追加するだけで、CRD不足や旧[API](/glossary/api/)の使用が解消すると考えないでください。また、`--dry-run`ではCRD自体を[登録](/glossary/登録/)できないため、まだ存在しないカスタムリソースを[検証](/glossary/検証/)できない場合があります。
 
 実例として、[Argo Workflowsの報告](https://github.com/argoproj/argo-helm/issues/2751)では、CRDの導入時に`no matches for kind "CustomResourceDefinition" in version "apiextensions.k8s.io/v1beta1"`が出ています。[返信](https://github.com/argoproj/argo-helm/issues/2751#issuecomment-2155989787)では、当時の新しいchartがその旧[API](/glossary/api/)を使っていないことと、導入できた検証結果が示されています。
 
@@ -152,7 +152,7 @@ kubectl get deployments.apps -A
 
 `-A`はすべての名前空間を調べる指定で、その範囲を読む[権限](/glossary/権限/)が必要です。[オブジェクト](/glossary/オブジェクト/)が別の名前空間にあるなら、[コマンド](/glossary/コマンド/)の`-n`や[マニフェスト](/glossary/マニフェスト/)の`metadata.namespace`を合わせます。名前空間を変えても、クラスターが提供していない[API](/glossary/api/)の版は使えるようになりません。
 
-`Unable to connect to the server`は、接続や[TLS](/glossary/tls/)などの失敗を調べる文言です。今回の404は[HTTP](/glossary/http/)応答を受けている点が異なります。ただし、期待した[API](/glossary/api/)[サーバー](/glossary/サーバー/)から返っているかは別途確認が必要です。`Error from server (Forbidden)`なら、表示された操作に対する[権限](/glossary/権限/)を[確認](/glossary/確認/)してください。
+`Unable to connect to the server`は、[接続](/glossary/接続/)や[TLS](/glossary/tls/)などの失敗を調べる文言です。今回の404は[HTTP](/glossary/http/)応答を受けている点が異なります。ただし、期待した[API](/glossary/api/)[サーバー](/glossary/サーバー/)から返っているかは別途確認が必要です。`Error from server (Forbidden)`なら、表示された操作に対する[権限](/glossary/権限/)を[確認](/glossary/確認/)してください。
 
 ## 解決手順のまとめ
 

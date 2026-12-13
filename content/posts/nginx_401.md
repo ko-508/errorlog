@@ -96,7 +96,7 @@ sudo htpasswd -v /etc/nginx/htpasswd alice
 
 `auth_request` は、別の [URL](/glossary/url/) への認証確認の結果でアクセスを判断します。[公式資料](https://nginx.org/en/docs/http/ngx_http_auth_request_module.html)によると、確認先が 2xx を返すと許可し、401 または 403 を返すと、その番号で拒否します。401 の場合は確認先の `WWW-Authenticate` [ヘッダー](/glossary/ヘッダー/)も利用者へ渡します。
 
-認証確認先の[ログ](/glossary/ログ/)と、そこへ渡している Cookie や[認証](/glossary/認証/)[ヘッダー](/glossary/ヘッダー/)の[設定](/glossary/設定/)を[確認](/glossary/確認/)してください。単に確認用 [URL](/glossary/url/) へアクセスするだけでなく、元の要求と同じ条件が渡っているかを見る必要があります。
+認証確認先の[ログ](/glossary/ログ/)と、そこへ渡している [Cookie](/glossary/cookie/) や[認証](/glossary/認証/)[ヘッダー](/glossary/ヘッダー/)の[設定](/glossary/設定/)を[確認](/glossary/確認/)してください。単に確認用 [URL](/glossary/url/) へアクセスするだけでなく、元の要求と同じ条件が渡っているかを見る必要があります。
 
 確認先が成功時に[ログイン](/glossary/ログイン/)画面へリダイレクトするなど、2xx・401・403 以外を返していないかも調べます。[実装](https://github.com/nginx/nginx/blob/master/src/http/modules/ngx_http_auth_request_module.c)では、想定外の状態[コード](/glossary/コード/)は 500 として扱われます。
 

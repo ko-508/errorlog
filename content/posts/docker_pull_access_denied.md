@@ -535,7 +535,7 @@ connect: connection refused
 i/o timeout
 ```
 
-これらは、Registryへの[TLS](/glossary/tls/)検証、接続、通信時間切れです。Registryから `DENIED` や `NAME_UNKNOWN` を受け取る前の失敗なので、権限追加ではなく[証明書](/glossary/証明書/)、ホスト名、port、proxy、firewallを[確認](/glossary/確認/)します。
+これらは、Registryへの[TLS](/glossary/tls/)[検証](/glossary/検証/)、[接続](/glossary/接続/)、通信時間切れです。Registryから `DENIED` や `NAME_UNKNOWN` を受け取る前の失敗なので、権限追加ではなく[証明書](/glossary/証明書/)、ホスト名、port、proxy、firewallを[確認](/glossary/確認/)します。
 
 ### requested access to the resource is deniedがpushで出る
 

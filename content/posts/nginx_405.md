@@ -65,7 +65,7 @@ location ^~ /api/ {
 }
 ```
 
-接続先と[ポート番号](/glossary/ポート番号/)は例です。[Docker](/glossary/docker/) など別の構成では、Nginx から接続できる実際の[アプリ](/glossary/アプリ/)のアドレスに置き換えてください。
+接続先と[ポート番号](/glossary/ポート番号/)は例です。[Docker](/glossary/docker/) など別の構成では、Nginx から[接続](/glossary/接続/)できる実際の[アプリ](/glossary/アプリ/)のアドレスに置き換えてください。
 
 [proxy_pass の公式資料](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass)によると、転送先に URI を付けない場合、元の要求 URI が転送されます。この例では `/api/contact` を[アプリ](/glossary/アプリ/)側でも受け付ける必要があります。末尾に `/` を追加すると URI の扱いが変わるため、[アプリ](/glossary/アプリ/)が待ち受ける[パス](/glossary/パス/)に合わせて[設定](/glossary/設定/)します。
 

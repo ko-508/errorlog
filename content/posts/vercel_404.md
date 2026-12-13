@@ -147,7 +147,7 @@ vercel.json でルーティング[設定](/glossary/設定/)を誤ると、存�
 }
 ```
 
-[ファイル](/glossary/ファイル/)構造をあらかじめ[確認](/glossary/確認/)し、リライト・リダイレクトの[パターン](/glossary/パターン/)が実際のファイルパスと一致するか検証してください。Vercel では、`source` と `destination` の対応関係を厳密にチェックします。SPA（単一ページアプリケーション）の場合、すべてのルートを `index.html` にリライトする[設定](/glossary/設定/)が必須です。
+[ファイル](/glossary/ファイル/)構造をあらかじめ[確認](/glossary/確認/)し、リライト・リダイレクトの[パターン](/glossary/パターン/)が実際のファイルパスと一致するか[検証](/glossary/検証/)してください。Vercel では、`source` と `destination` の対応関係を厳密に[チェック](/glossary/チェック/)します。SPA（単一ページアプリケーション）の場合、すべてのルートを `index.html` にリライトする[設定](/glossary/設定/)が必須です。
 
 ## ツール固有の注意点
 
@@ -194,7 +194,7 @@ vercel dev
 # ブラウザで http://localhost:3000 にアクセスし、同じリクエストを試す
 ```
 
-**vercel.json の検証：**
+**vercel.json の[検証](/glossary/検証/)：**
 
 [JSON](/glossary/json/) の文法[エラー](/glossary/エラー/)がないか[確認](/glossary/確認/)してください。Vercel では[デプロイ](/glossary/デプロイ/)時に [JSON](/glossary/json/) [バリデーション](/glossary/バリデーション/)を行い、[エラー](/glossary/エラー/)があるとビルドが失敗します。
 

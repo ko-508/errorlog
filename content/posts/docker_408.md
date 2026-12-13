@@ -206,7 +206,7 @@ docker run --rm alpine ping -c 3 registry.docker.io
 
 ### Docker Registry の接続テスト
 
-大規模[イメージ](/glossary/イメージ/)の[プッシュ](/glossary/プッシュ/)前に、[レジストリ](/glossary/レジストリ/)への基本的な接続を[確認](/glossary/確認/)することが重要です：
+大規模[イメージ](/glossary/イメージ/)の[プッシュ](/glossary/プッシュ/)前に、[レジストリ](/glossary/レジストリ/)への基本的な[接続](/glossary/接続/)を[確認](/glossary/確認/)することが重要です：
 
 ```bash
 # Docker Hub への接続確認
@@ -233,7 +233,7 @@ RUN apt-get update && \
 
 ### Docker Desktop のリソース制限
 
-Mac と [Windows](/glossary/windows/) 上の [Docker](/glossary/docker/) Desktop では、割り当てられた[メモリ](/glossary/メモリ/)や[CPU](/glossary/cpu/)が不足していると、[処理](/glossary/処理/)の[遅延](/glossary/遅延/)が408[エラー](/glossary/エラー/)につながります：
+[Mac](/glossary/mac/) と [Windows](/glossary/windows/) 上の [Docker](/glossary/docker/) Desktop では、割り当てられた[メモリ](/glossary/メモリ/)や[CPU](/glossary/cpu/)が不足していると、[処理](/glossary/処理/)の[遅延](/glossary/遅延/)が408[エラー](/glossary/エラー/)につながります：
 
 ```bash
 # Docker Desktop の設定確認（Mac の場合）

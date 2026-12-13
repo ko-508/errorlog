@@ -27,7 +27,7 @@ unix:///var/run/docker.sock: dial unix /var/run/docker.sock:
 connect: permission denied
 ```
 
-これは、**daemon の停止を[確認](/glossary/確認/)する前に、利用者がソケットへ接続する[権限](/glossary/権限/)を疑うべき文言**です。[Linux](/glossary/linux/)では通常、`/var/run/docker.sock` を通して[Docker](/glossary/docker/) [API](/glossary/api/)を呼びます。ソケットが `root:docker` の所有で、現在の利用者が有効な `docker` グループに入っていなければ、接続の時点で拒否されます。
+これは、**daemon の停止を[確認](/glossary/確認/)する前に、利用者がソケットへ[接続](/glossary/接続/)する[権限](/glossary/権限/)を疑うべき文言**です。[Linux](/glossary/linux/)では通常、`/var/run/docker.sock` を通して[Docker](/glossary/docker/) [API](/glossary/api/)を呼びます。ソケットが `root:docker` の所有で、現在の利用者が有効な `docker` グループに入っていなければ、[接続](/glossary/接続/)の時点で拒否されます。
 
 2つは同じ接続失敗の系統ですが、同じ原因ではありません。読むべき部分は末尾です。
 
@@ -37,7 +37,7 @@ connect: no such file ...   → 接続先またはdaemonの起動を確認する
 connection refused          → 接続先に受け手がいるかを確認する
 ```
 
-つまり、**`Is the docker daemon running?` という問いをそのまま答えにしない**ことが重要です。まず[クライアント](/glossary/クライアント/)がどこへ接続しようとしているかを確定し、次にその接続先でdaemonが動いているか、最後に現在の利用者が接続できるかを見ます。
+つまり、**`Is the docker daemon running?` という問いをそのまま答えにしない**ことが重要です。まず[クライアント](/glossary/クライアント/)がどこへ[接続](/glossary/接続/)しようとしているかを確定し、次にその接続先でdaemonが動いているか、最後に現在の利用者が[接続](/glossary/接続/)できるかを見ます。
 
 ## エラーの概要
 
@@ -59,7 +59,7 @@ unix:///var/run/docker.sock: Get
 dial unix /var/run/docker.sock: connect: permission denied
 ```
 
-途中の `http://%2Fvar%2Frun%2Fdocker.sock/...` は、外部のWebサイトへ接続しているという意味ではありません。[Docker](/glossary/docker/) [CLI](/glossary/cli/)がUnixソケット上で[HTTP](/glossary/http/)形式の[API](/glossary/api/)を使うため、その内部表現が[エラー](/glossary/エラー/)に出ています。原因を示すのは末尾の `dial unix ... permission denied` です。
+途中の `http://%2Fvar%2Frun%2Fdocker.sock/...` は、外部のWebサイトへ[接続](/glossary/接続/)しているという意味ではありません。[Docker](/glossary/docker/) [CLI](/glossary/cli/)がUnixソケット上で[HTTP](/glossary/http/)形式の[API](/glossary/api/)を使うため、その内部表現が[エラー](/glossary/エラー/)に出ています。原因を示すのは末尾の `dial unix ... permission denied` です。
 
 この[エラー](/glossary/エラー/)は、[イメージ](/glossary/イメージ/)の取得や[コンテナ](/glossary/コンテナ/)の作成より前に起きます。したがって、Dockerfile、Compose[ファイル](/glossary/ファイル/)、対象[コンテナ](/glossary/コンテナ/)の[設定](/glossary/設定/)を直しても解決しません。
 
@@ -75,7 +75,7 @@ env | grep -E '^DOCKER_(HOST|CONTEXT)='
 
 第二に、その接続先に合った方法でdaemonの稼働状態を[確認](/glossary/確認/)します。通常の[Linux](/glossary/linux/)版[Docker](/glossary/docker/) Engineなら `systemctl`、Rootless modeなら `systemctl --user`、[Docker](/glossary/docker/) Desktopなら[アプリ](/glossary/アプリ/)本体の状態を見ます。
 
-第三に、[Linux](/glossary/linux/)の `/var/run/docker.sock` へ接続している場合だけ、ソケットの所有者と現在のグループを[確認](/glossary/確認/)します。
+第三に、[Linux](/glossary/linux/)の `/var/run/docker.sock` へ[接続](/glossary/接続/)している場合だけ、ソケットの所有者と現在のグループを[確認](/glossary/確認/)します。
 
 ```bash
 stat -c '%A %U %G %n' /var/run/docker.sock
@@ -114,7 +114,7 @@ sudo systemctl enable containerd.service
 sudo journalctl -u docker.service -n 100 --no-pager
 ```
 
-代表例は `/etc/docker/daemon.json` の誤りです。とくに `hosts` を[設定ファイル](/glossary/設定ファイル/)と起動引数の両方で指定すると、競合してdaemonが起動できない場合があります。この場合、接続[エラー](/glossary/エラー/)は結果であり、原因はdaemonの[ログ](/glossary/ログ/)に出ています。
+代表例は `/etc/docker/daemon.json` の誤りです。とくに `hosts` を[設定ファイル](/glossary/設定ファイル/)と起動引数の両方で指定すると、競合してdaemonが起動できない場合があります。この場合、[接続](/glossary/接続/)[エラー](/glossary/エラー/)は結果であり、原因はdaemonの[ログ](/glossary/ログ/)に出ています。
 
 ### 原因2：`docker` グループが現在の接続に反映されていない
 
@@ -127,7 +127,7 @@ id -nG
 # user sudo ...
 ```
 
-**After（グループを追加して、現在の接続へ反映する）：**
+**After（グループを追加して、現在の[接続](/glossary/接続/)へ反映する）：**
 
 ```bash
 getent group docker >/dev/null || sudo groupadd docker
@@ -211,7 +211,7 @@ docker info
 export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
 ```
 
-通常版とRootless版を同時に置くと、動いているdaemonと[CLI](/glossary/cli/)が見ているdaemonを取り違えやすくなります。`sudo docker ps` と `docker ps` で別の一覧が出る場合は、権限差ではなく別daemonへ接続している可能性があります。
+通常版とRootless版を同時に置くと、動いているdaemonと[CLI](/glossary/cli/)が見ているdaemonを取り違えやすくなります。`sudo docker ps` と `docker ps` で別の一覧が出る場合は、権限差ではなく別daemonへ[接続](/glossary/接続/)している可能性があります。
 
 ### 原因6：Docker Desktopが停止している、またはcontextがずれている
 
@@ -257,11 +257,11 @@ sudo chmod g+rwx "$HOME/.docker" -R
 
 ## 補足：似ているが別のもの
 
-`error during connect` の後に[証明書](/glossary/証明書/)の検証[エラー](/glossary/エラー/)が出る場合は、TCP接続と[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の問題です。daemon停止やUnixソケットのグループ[設定](/glossary/設定/)ではありません。遠隔接続を[HTTP](/glossary/http/)で公開する場合、[Docker](/glossary/docker/)公式は[TLS](/glossary/tls/)と[クライアント](/glossary/クライアント/)[証明書](/glossary/証明書/)で保護するよう案内しています。
+`error during connect` の後に[証明書](/glossary/証明書/)の[検証](/glossary/検証/)[エラー](/glossary/エラー/)が出る場合は、TCP[接続](/glossary/接続/)と[TLS](/glossary/tls/)[証明書](/glossary/証明書/)の問題です。daemon停止やUnixソケットのグループ[設定](/glossary/設定/)ではありません。遠隔接続を[HTTP](/glossary/http/)で公開する場合、[Docker](/glossary/docker/)公式は[TLS](/glossary/tls/)と[クライアント](/glossary/クライアント/)[証明書](/glossary/証明書/)で保護するよう案内しています。
 
 `Cannot connect` の前後に `context deadline exceeded` が出る場合は、接続先が無応答または到達不能になっている可能性があります。ローカルのソケット[権限](/glossary/権限/)だけでなく、遠隔ホスト、SSH、[ネットワーク](/glossary/ネットワーク/)を[確認](/glossary/確認/)します。
 
-`docker: command not found` は[クライアント](/glossary/クライアント/)自体がない状態です。daemonへの接続はまだ試されていません。
+`docker: command not found` は[クライアント](/glossary/クライアント/)自体がない状態です。daemonへの[接続](/glossary/接続/)はまだ試されていません。
 
 `permission denied` が[コンテナ](/glossary/コンテナ/)内の[ファイル](/glossary/ファイル/)、マウント先、`entrypoint.sh` などを指している場合も、本記事の[エラー](/glossary/エラー/)とは別です。`Docker daemon socket at ...` または `dial unix ...` が含まれているかで判断してください。
 
@@ -272,7 +272,7 @@ sudo chmod g+rwx "$HOME/.docker" -R
 3. 通常版、Rootless版、Desktop版のどのdaemonを使うのか決める。
 4. 接続先に合った方法でdaemonの稼働状態を[確認](/glossary/確認/)する。
 5. `/var/run/docker.sock` への `permission denied` なら、ソケットの所有グループと `id -nG` を比べる。
-6. グループを追加した直後なら、[ログイン](/glossary/ログイン/)し直すか `newgrp docker` で現在の接続へ反映する。
+6. グループを追加した直後なら、[ログイン](/glossary/ログイン/)し直すか `newgrp docker` で現在の[接続](/glossary/接続/)へ反映する。
 7. `sudo docker info` は原因を絞る診断にだけ使う。常用して[設定ファイル](/glossary/設定ファイル/)の所有権問題を増やさない。
 8. `chmod 666` でソケットを全利用者へ開放しない。起動方法、context、正しいグループ[設定](/glossary/設定/)を直す。
 
@@ -326,7 +326,7 @@ docker info
 
 この記録だけから最終原因は確定できません。ただし、現在も重要な落とし穴がそのまま現れています。**グループの登録情報と、すでに開いている端末に反映済みのグループは同じとは限りません**。そのため現在の公式手順にも、追加後に[ログイン](/glossary/ログイン/)し直すか `newgrp docker` を実行する工程が残っています。
 
-2024年10月には、同じ `permission denied while trying to connect ... /var/run/docker.sock` を見た利用者が、[Docker](/glossary/docker/) Desktopを追加で入れる必要があるのかと尋ねる課題を[登録](/glossary/登録/)しています（[Permission denied](https://github.com/docker/for-linux/issues/1502)）。少なくとも[Docker](/glossary/docker/) [CLI](/glossary/cli/)は実行できており、拒否された場所は`docker load`する[イメージ](/glossary/イメージ/)ではありません。[CLI](/glossary/cli/)から `/var/run/docker.sock` へ接続する段階です。
+2024年10月には、同じ `permission denied while trying to connect ... /var/run/docker.sock` を見た利用者が、[Docker](/glossary/docker/) Desktopを追加で入れる必要があるのかと尋ねる課題を[登録](/glossary/登録/)しています（[Permission denied](https://github.com/docker/for-linux/issues/1502)）。少なくとも[Docker](/glossary/docker/) [CLI](/glossary/cli/)は実行できており、拒否された場所は`docker load`する[イメージ](/glossary/イメージ/)ではありません。[CLI](/glossary/cli/)から `/var/run/docker.sock` へ[接続](/glossary/接続/)する段階です。
 
 10年を隔てた2つの報告は、同じ読み違いを示します。利用者は `docker` という1つの道具を実行しているように見えますが、内部では**[クライアント](/glossary/クライアント/)、接続先、[権限](/glossary/権限/)、daemon**が分かれています。`permission denied` は「[Docker](/glossary/docker/)が壊れた」ではなく、その境界で[OS](/glossary/os/)に拒否されたという記録です。
 

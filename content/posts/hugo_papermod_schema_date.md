@@ -81,7 +81,7 @@ cp themes/PaperMod/layouts/_partials/templates/schema_json.html \
 **[修正](/glossary/修正/)のポイント：**
 
 - `.PublishDate` の代わりに `.Date` を使う（フロントマターの `date:` [フィールド](/glossary/フィールド/)を確実に参照する）
-- `.Lastmod.IsZero` で未設定チェックをして、ゼロ値の場合は `.Date` にフォールバックする
+- `.Lastmod.IsZero` で未設定[チェック](/glossary/チェック/)をして、ゼロ値の場合は `.Date` にフォールバックする
 - `jsonify` フィルタで文字列として正しくクォートする
 - `.UTC.Format "2006-01-02T15:04:05Z"` で ISO 8601 フルフォーマットに変換する（Go の時刻[フォーマット](/glossary/フォーマット/)は参照日時 `2006-01-02T15:04:05Z07:00` を使う点に注意）
 

@@ -167,7 +167,7 @@ output "value" {
 
 [エラー](/glossary/エラー/)の説明文から型名とラベル名を取り出し、現在の[モジュール](/glossary/モジュール/)内に同じ宣言があるかを[確認](/glossary/確認/)します。宣言があるなら参照名と`data.`の有無を直し、別[モジュール](/glossary/モジュール/)ならoutputを経由してください。宣言を[削除](/glossary/削除/)した場合は、残っている利用側も見直します。
 
-修正後は、対象[ディレクトリ](/glossary/ディレクトリ/)で[設定](/glossary/設定/)を検証します。
+修正後は、対象[ディレクトリ](/glossary/ディレクトリ/)で[設定](/glossary/設定/)を[検証](/glossary/検証/)します。
 
 ```bash
 terraform validate
@@ -182,6 +182,6 @@ terraform validate
 
 [validateの公式文書](https://developer.hashicorp.com/terraform/cli/commands/validate)は、検証前に必要な[モジュール](/glossary/モジュール/)とプロバイダーの[インストール](/glossary/インストール/)が必要で、[バックエンド](/glossary/バックエンド/)を使わず[初期化](/glossary/初期化/)する場合に`-backend=false`を使えると説明しています。validate自体はリモートの[リソース](/glossary/リソース/)を変更しません。
 
-通常の運用環境では、[バックエンド](/glossary/バックエンド/)などの[初期化](/glossary/初期化/)を済ませたうえで`terraform plan`も[確認](/glossary/確認/)してください。検証が通ることと、意図した変更だけが計画されることは別です。この記事の[コード](/glossary/コード/)例は公式文書と実装を照合した説明用の例で、実行結果は掲載していません。
+通常の運用環境では、[バックエンド](/glossary/バックエンド/)などの[初期化](/glossary/初期化/)を済ませたうえで`terraform plan`も[確認](/glossary/確認/)してください。[検証](/glossary/検証/)が通ることと、意図した変更だけが計画されることは別です。この記事の[コード](/glossary/コード/)例は公式文書と実装を照合した説明用の例で、実行結果は掲載していません。
 
 免責事項：本記事の内容は一般的な情報提供を目的としています。実際の[設定変更](/glossary/設定変更/)は、利用しているTerraformの[バージョン](/glossary/バージョン/)と[環境](/glossary/環境/)を[確認](/glossary/確認/)したうえで行ってください。

@@ -16,7 +16,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-PHPでPDOを使って[データベース](/glossary/データベース/)へ接続しようとすると、次の例外が出ることがあります。
+PHPでPDOを使って[データベース](/glossary/データベース/)へ[接続](/glossary/接続/)しようとすると、次の例外が出ることがあります。
 
 ```text
 PDOException: could not find driver
@@ -106,19 +106,19 @@ Dockerfileを変えた後は[イメージ](/glossary/イメージ/)を作り直�
 
 ## ドライバが見えた後に接続結果を確認する
 
-必要な名前が `PDO::getAvailableDrivers()` に現れたら、同じWeb[処理](/glossary/処理/)や[CLI](/glossary/cli/)[コマンド](/glossary/コマンド/)で接続を再試行します。[CLI](/glossary/cli/)だけ成功してWebが同じ[エラー](/glossary/エラー/)なら、Web側の[設定](/glossary/設定/)や起動中のPHPを再確認します。
+必要な名前が `PDO::getAvailableDrivers()` に現れたら、同じWeb[処理](/glossary/処理/)や[CLI](/glossary/cli/)[コマンド](/glossary/コマンド/)で[接続](/glossary/接続/)を再試行します。[CLI](/glossary/cli/)だけ成功してWebが同じ[エラー](/glossary/エラー/)なら、Web側の[設定](/glossary/設定/)や起動中のPHPを再確認します。
 
 [ドライバ](/glossary/ドライバ/)が見つかった後は、[認証](/glossary/認証/)や接続先の問題が別の[エラー](/glossary/エラー/)として現れる場合があります。[PostgreSQLのconnection refused](/posts/postgresql_connection_refused/)は接続先に到達できない問題、[password authentication failed](/posts/postgresql_password_authentication_failed/)は[認証](/glossary/認証/)の問題です。
 
 [database does not exist](/posts/postgresql_database_does_not_exist/)は、[サーバー](/glossary/サーバー/)側に指定の[データベース](/glossary/データベース/)が無い場合です。本件の[ドライバ](/glossary/ドライバ/)不足とは、[確認](/glossary/確認/)する段階が異なります。
 
-[エラーメッセージ](/glossary/エラーメッセージ/)が変わった場合は、新しい文言を記録して次の問題を調べてください。[ドライバ](/glossary/ドライバ/)の有効化と、[データベース](/glossary/データベース/)接続の成功は分けて[確認](/glossary/確認/)します。
+[エラーメッセージ](/glossary/エラーメッセージ/)が変わった場合は、新しい文言を記録して次の問題を調べてください。[ドライバ](/glossary/ドライバ/)の有効化と、[データベース](/glossary/データベース/)[接続](/glossary/接続/)の成功は分けて[確認](/glossary/確認/)します。
 
 ## 解決手順のまとめ
 
 DSNの先頭と、[エラー](/glossary/エラー/)を出したPHPの利用可能な[ドライバ](/glossary/ドライバ/)名を照合します。必要な[ドライバ](/glossary/ドライバ/)が無ければ、[Windows](/glossary/windows/)の拡張設定、[Linux](/glossary/linux/)の[対応](/glossary/対応/)[パッケージ](/glossary/パッケージ/)、[Docker](/glossary/docker/)の[イメージ](/glossary/イメージ/)構成など、導入方法に合わせて追加します。
 
-設定反映後は同じ実行環境で[ドライバ](/glossary/ドライバ/)一覧を再確認し、接続を試します。[CLI](/glossary/cli/)での[確認](/glossary/確認/)だけでWeb側も直ったと判断せず、実際に失敗していた[処理](/glossary/処理/)の結果まで[確認](/glossary/確認/)してください。
+設定反映後は同じ実行環境で[ドライバ](/glossary/ドライバ/)一覧を再確認し、[接続](/glossary/接続/)を試します。[CLI](/glossary/cli/)での[確認](/glossary/確認/)だけでWeb側も直ったと判断せず、実際に失敗していた[処理](/glossary/処理/)の結果まで[確認](/glossary/確認/)してください。
 
 本記事は2026年10月25日に[確認](/glossary/確認/)した公式資料とPHP 8.5.12の実装に基づきます。掲載[コード](/glossary/コード/)・[コマンド](/glossary/コマンド/)、[Docker](/glossary/docker/)[イメージ](/glossary/イメージ/)の組み立てと接続処理は実行未検証です。
 

@@ -215,7 +215,7 @@ gcloud iam service-accounts get-iam-policy <サービスアカウントのメー
 
 **最低限覚える概念**：[VPC](/glossary/vpc/)には[削除](/glossary/削除/)できない暗黙の規則があります。公式[ドキュメント](/glossary/ドキュメント/)によれば、受信方向の暗黙の動作は拒否で、送信方向の暗黙の動作は許可です（[Evaluation order for firewall policies and rules](https://cloud.google.com/firewall/docs/firewall-policies-rule-eval-order)）。つまり外から入る[通信](/glossary/通信/)は明示的に許可しない限り届かず、中から出る[通信](/glossary/通信/)は明示的に拒否しない限り通ります。
 
-そして状態の扱いです。公式[ドキュメント](/glossary/ドキュメント/)は、あるVMが送った[通信](/glossary/通信/)に対する応答が許可される理由として、[ファイアウォール](/glossary/ファイアウォール/)規則が状態を持つためだと説明しています（[VPC firewall rules](https://cloud.google.com/firewall/docs/firewalls)）。したがって、接続を開始する向きにだけ規則を書けば、戻りの[通信](/glossary/通信/)は自動的に通ります。
+そして状態の扱いです。公式[ドキュメント](/glossary/ドキュメント/)は、あるVMが送った[通信](/glossary/通信/)に対する応答が許可される理由として、[ファイアウォール](/glossary/ファイアウォール/)規則が状態を持つためだと説明しています（[VPC firewall rules](https://cloud.google.com/firewall/docs/firewalls)）。したがって、[接続](/glossary/接続/)を開始する向きにだけ規則を書けば、戻りの[通信](/glossary/通信/)は自動的に通ります。
 
 優先順位も押さえてください。数値が小さいほど優先度が高く、同じ優先度で動作が異なる規則が両方一致した場合は拒否が適用されます。
 
@@ -243,7 +243,7 @@ gcloud network-management connectivity-tests create <テスト名> \
 
 **次の段階へ進む目安**：応答が返らない場合に、規則の優先順位と[タグ](/glossary/タグ/)の一致を[確認](/glossary/確認/)する手順を言えることです。
 
-**関連して発生しやすい[エラー](/glossary/エラー/)**：接続が拒否される場合は相手まで届いています。応答が返らないまま時間切れになる場合は、経路のどこかで破棄されています。この2つは調べる場所が違います。
+**関連して発生しやすい[エラー](/glossary/エラー/)**：[接続](/glossary/接続/)が拒否される場合は相手まで届いています。応答が返らないまま時間切れになる場合は、経路のどこかで破棄されています。この2つは調べる場所が違います。
 
 ## 学習ステップ6：失敗時の確認順序
 

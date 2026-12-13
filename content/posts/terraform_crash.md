@@ -14,7 +14,7 @@ trend_incident: false
 
 ## 冒頭まとめ
 
-Terraform の crash は、[設定](/glossary/設定/)の誤りではなく[ソフトウェア](/glossary/ソフトウェア/)側の不具合を示します。ただし「Terraform が落ちた」と一口に言っても、中身は2種類あります。Terraform 本体が落ちた場合と、[プロバイダ](/glossary/プロバイダ/)の[プラグイン](/glossary/プラグイン/)が落ちた場合です。文言も、[確認](/glossary/確認/)する場所も、報告する相手も違います。ソースを読むと、この2つには別々の出力文が定義されています。本体が落ちた場合は `TERRAFORM CRASH` という帯で囲まれた文が出て、報告先は Terraform 本体です。[プラグイン](/glossary/プラグイン/)が落ちた場合は `Stack trace from the <プラグイン名> plugin:` に続けてスタックトレースが出て、末尾に `Error: The <プラグイン名> plugin crashed!` が付き、報告先はその[プラグイン](/glossary/プラグイン/)の保守者です。
+Terraform の crash は、[設定](/glossary/設定/)の誤りではなく[ソフトウェア](/glossary/ソフトウェア/)側の[不具合](/glossary/不具合/)を示します。ただし「Terraform が落ちた」と一口に言っても、中身は2種類あります。Terraform 本体が落ちた場合と、[プロバイダ](/glossary/プロバイダ/)の[プラグイン](/glossary/プラグイン/)が落ちた場合です。文言も、[確認](/glossary/確認/)する場所も、報告する相手も違います。ソースを読むと、この2つには別々の出力文が定義されています。本体が落ちた場合は `TERRAFORM CRASH` という帯で囲まれた文が出て、報告先は Terraform 本体です。[プラグイン](/glossary/プラグイン/)が落ちた場合は `Stack trace from the <プラグイン名> plugin:` に続けてスタックトレースが出て、末尾に `Error: The <プラグイン名> plugin crashed!` が付き、報告先はその[プラグイン](/glossary/プラグイン/)の保守者です。
 
 実務で頻度が高いのは後者です。そして厄介なのは、[プラグイン](/glossary/プラグイン/)が落ちると、その[プラグイン](/glossary/プラグイン/)を使っていた他の[処理](/glossary/処理/)が巻き添えで失敗し、`Plugin did not respond` や `Request cancelled` という[エラー](/glossary/エラー/)が大量に並ぶことです。これらは結果であって原因ではありません。原因は、その下に1つだけ出ているスタックトレースです。
 
@@ -65,7 +65,7 @@ panic: ...
 
 第一に、出力全体からスタックトレースを探します。`Stack trace from the` で始まる行があれば[プラグイン](/glossary/プラグイン/)が落ちています。`TERRAFORM CRASH` の帯があれば本体です。どちらも無く `Plugin did not respond` だけが並んでいるなら、パニックを伴わない異常終了です。
 
-第二に、スタックトレースの1行目を読みます。`panic: runtime error: invalid memory address or nil pointer dereference` であれば、値が無い状態を参照した不具合です。`index out of range` であれば範囲外の参照、`interface conversion` であれば型の取り違えです。この1行が、報告時に最も重要な情報になります。
+第二に、スタックトレースの1行目を読みます。`panic: runtime error: invalid memory address or nil pointer dereference` であれば、値が無い状態を参照した[不具合](/glossary/不具合/)です。`index out of range` であれば範囲外の参照、`interface conversion` であれば型の取り違えです。この1行が、報告時に最も重要な情報になります。
 
 第三に、スタックトレースの中で[プラグイン](/glossary/プラグイン/)の[ファイル](/glossary/ファイル/)名と[行番号](/glossary/行番号/)が出ている箇所を探します。どの資源の[処理](/glossary/処理/)で落ちたかがここで分かります。該当する資源を[設定](/glossary/設定/)から一時的に外せば、原因が確定するとともに、当座の回避策にもなります。
 
@@ -75,7 +75,7 @@ panic: ...
 
 ### 原因1：プロバイダのプラグインが落ちた
 
-最も頻度の高い形です。特定の資源の読み取りや[更新](/glossary/更新/)で、[プラグイン](/glossary/プラグイン/)側が値の無い状態を扱いきれずに落ちます。[プラグイン](/glossary/プラグイン/)の[バージョン](/glossary/バージョン/)を上げた直後に出始めた場合は、その[バージョン](/glossary/バージョン/)の不具合である可能性が高くなります。
+最も頻度の高い形です。特定の資源の読み取りや[更新](/glossary/更新/)で、[プラグイン](/glossary/プラグイン/)側が値の無い状態を扱いきれずに落ちます。[プラグイン](/glossary/プラグイン/)の[バージョン](/glossary/バージョン/)を上げた直後に出始めた場合は、その[バージョン](/glossary/バージョン/)の[不具合](/glossary/不具合/)である可能性が高くなります。
 
 **Before（版を固定せず、落ちた原因が追えない）：**
 
@@ -150,7 +150,7 @@ dmesg -T | grep -i "killed process"
 journalctl -k | grep -i "out of memory"
 ```
 
-該当する記録があれば、原因は[ソフトウェア](/glossary/ソフトウェア/)の不具合ではなく資源の不足です。同時に動かす数を減らすと収まることがあります。
+該当する記録があれば、原因は[ソフトウェア](/glossary/ソフトウェア/)の[不具合](/glossary/不具合/)ではなく資源の不足です。同時に動かす数を減らすと収まることがあります。
 
 ```bash
 terraform apply -parallelism=5
@@ -170,7 +170,7 @@ terraform plan -target=module.example
 
 落ちる対象が特定できたら、その部分だけを別の[ディレクトリ](/glossary/ディレクトリ/)に切り出し、最小の[設定](/glossary/設定/)で再現するかを確かめます。再現できれば、その[設定](/glossary/設定/)と[バージョン](/glossary/バージョン/)、スタックトレースを添えて Terraform 本体へ報告できます。出力にも報告先の場所が書かれています。
 
-また、本体を新しい[バージョン](/glossary/バージョン/)に上げると直っている場合があります。落ちた[バージョン](/glossary/バージョン/)は `terraform version` で[確認](/glossary/確認/)し、変更履歴でその不具合が修正済みかを調べてから上げてください。
+また、本体を新しい[バージョン](/glossary/バージョン/)に上げると直っている場合があります。落ちた[バージョン](/glossary/バージョン/)は `terraform version` で[確認](/glossary/確認/)し、変更履歴でその[不具合](/glossary/不具合/)が修正済みかを調べてから上げてください。
 
 ## 補足：crash に見えて crash ではないもの
 

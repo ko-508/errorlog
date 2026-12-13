@@ -14,7 +14,7 @@ trend_incident: true
 
 ## 冒頭まとめ
 
-[Docker](/glossary/docker/) の 400 Bad Request は、[デーモン](/glossary/デーモン/)まで届いた[リクエスト](/glossary/リクエスト/)の形式や値が不正で、[デーモン](/glossary/デーモン/)が[処理](/glossary/処理/)を始められなかったことを示します。実際の[環境](/glossary/環境/)で最も多いのは、[クライアント](/glossary/クライアント/)と[デーモン](/glossary/デーモン/)の [API](/glossary/api/) [バージョン](/glossary/バージョン/)不一致です。[エラー](/glossary/エラー/)文言が client version <番号> is too new（[クライアント](/glossary/クライアント/)が新しすぎる）または too old（古すぎる）なら、これに該当します。新しい [CLI](/glossary/cli/) や[ツール](/glossary/ツール/)と古い[デーモン](/glossary/デーモン/)の組み合わせ、CI の [Docker](/glossary/docker/)-in-[Docker](/glossary/docker/) 構成、DOCKER_[API](/glossary/api/)_VERSION [環境変数](/glossary/環境変数/)の固定ミスが典型です。そのほか、[デーモン](/glossary/デーモン/)の [API](/glossary/api/) を直接呼び出す場合の壊れた [JSON](/glossary/json/) や、[設定値](/glossary/設定値/)の検証で弾かれるケースが400になります。
+[Docker](/glossary/docker/) の 400 Bad Request は、[デーモン](/glossary/デーモン/)まで届いた[リクエスト](/glossary/リクエスト/)の形式や値が不正で、[デーモン](/glossary/デーモン/)が[処理](/glossary/処理/)を始められなかったことを示します。実際の[環境](/glossary/環境/)で最も多いのは、[クライアント](/glossary/クライアント/)と[デーモン](/glossary/デーモン/)の [API](/glossary/api/) [バージョン](/glossary/バージョン/)不一致です。[エラー](/glossary/エラー/)文言が client version <番号> is too new（[クライアント](/glossary/クライアント/)が新しすぎる）または too old（古すぎる）なら、これに該当します。新しい [CLI](/glossary/cli/) や[ツール](/glossary/ツール/)と古い[デーモン](/glossary/デーモン/)の組み合わせ、CI の [Docker](/glossary/docker/)-in-[Docker](/glossary/docker/) 構成、DOCKER_[API](/glossary/api/)_VERSION [環境変数](/glossary/環境変数/)の固定ミスが典型です。そのほか、[デーモン](/glossary/デーモン/)の [API](/glossary/api/) を直接呼び出す場合の壊れた [JSON](/glossary/json/) や、[設定値](/glossary/設定値/)の[検証](/glossary/検証/)で弾かれるケースが400になります。
 
 逆に、400と誤解されやすいが400ではないものも押さえておくと迷いません。Dockerfile の構文[エラー](/glossary/エラー/)はビルド時の解析[エラー](/glossary/エラー/)、compose [ファイル](/glossary/ファイル/)の [YAML](/glossary/yaml/) 不正は[クライアント](/glossary/クライアント/)側の読み込み[エラー](/glossary/エラー/)、[イメージ](/glossary/イメージ/)名の形式違反は invalid reference format として[デーモン](/glossary/デーモン/)に[送る](/glossary/送る/)前に拒否されます。いずれも[デーモン](/glossary/デーモン/)の400応答ではなく、調査の場所が異なります。
 
@@ -58,7 +58,7 @@ env | grep -i docker_api
 
 ### 原因2：API を直接呼び出すリクエストの形式が不正
 
-[デーモン](/glossary/デーモン/)の [API](/glossary/api/) を curl や[プログラム](/glossary/プログラム/)から直接呼ぶ場合、本文が [JSON](/glossary/json/) として読めない、または Content-Type が不正だと、[デーモン](/glossary/デーモン/)の入口の検証で拒否され400になります。
+[デーモン](/glossary/デーモン/)の [API](/glossary/api/) を curl や[プログラム](/glossary/プログラム/)から直接呼ぶ場合、本文が [JSON](/glossary/json/) として読めない、または Content-Type が不正だと、[デーモン](/glossary/デーモン/)の入口の[検証](/glossary/検証/)で拒否され400になります。
 
 **Before（[JSON](/glossary/json/) が壊れていて400になる）：**
 
@@ -79,11 +79,11 @@ curl -s --unix-socket /var/run/docker.sock \
   http://localhost/containers/create
 ```
 
-送信前に本文を [JSON](/glossary/json/) 検証にかける（python3 -m json.tool など）のが確実です。[プログラム](/glossary/プログラム/)からの呼び出しなら、直列化を[ライブラリ](/glossary/ライブラリ/)に任せているかを[確認](/glossary/確認/)します（この落とし穴の詳細は [GitHub API の 400 の記事](/posts/github_api_400/)で扱った内容と同型です）。
+送信前に本文を [JSON](/glossary/json/) [検証](/glossary/検証/)にかける（python3 -m json.tool など）のが確実です。[プログラム](/glossary/プログラム/)からの呼び出しなら、直列化を[ライブラリ](/glossary/ライブラリ/)に任せているかを[確認](/glossary/確認/)します（この落とし穴の詳細は [GitHub API の 400 の記事](/posts/github_api_400/)で扱った内容と同型です）。
 
 ### 原因3：設定値がデーモンの検証で弾かれている
 
-[コンテナ](/glossary/コンテナ/)作成時の[設定](/glossary/設定/)（再起動[ポリシー](/glossary/ポリシー/)、資源制限などの各項目）は、[デーモン](/glossary/デーモン/)側で値の検証が行われ、不正な値は不正な[パラメータ](/glossary/パラメータ/)として400で拒否されます。この場合の[エラー](/glossary/エラー/)文言には、どの項目のどの値が不正かが具体的に書かれます。対処は文言が名指しする項目の[修正](/glossary/修正/)で、指定できる値の一覧は該当機能の公式リファレンスで[確認](/glossary/確認/)します。「400だから形式の問題だろう」と [JSON](/glossary/json/) の体裁ばかり見るのではなく、文言が指す個別の値を読むのが近道です。
+[コンテナ](/glossary/コンテナ/)作成時の[設定](/glossary/設定/)（再起動[ポリシー](/glossary/ポリシー/)、資源制限などの各項目）は、[デーモン](/glossary/デーモン/)側で値の[検証](/glossary/検証/)が行われ、不正な値は不正な[パラメータ](/glossary/パラメータ/)として400で拒否されます。この場合の[エラー](/glossary/エラー/)文言には、どの項目のどの値が不正かが具体的に書かれます。対処は文言が名指しする項目の[修正](/glossary/修正/)で、指定できる値の一覧は該当機能の公式リファレンスで[確認](/glossary/確認/)します。「400だから形式の問題だろう」と [JSON](/glossary/json/) の体裁ばかり見るのではなく、文言が指す個別の値を読むのが近道です。
 
 ## 補足：400ではない類似エラー
 
@@ -93,7 +93,7 @@ curl -s --unix-socket /var/run/docker.sock \
 
 1. [エラー](/glossary/エラー/)文言を読む。too new / too old なら原因1、invalid 系なら原因2・3、それ以外（parse error、[YAML](/glossary/yaml/)、reference format、Cannot connect）は400以外の調査に切り替える。
 2. 原因1なら docker version で両者の [API](/glossary/api/) [バージョン](/glossary/バージョン/)を[確認](/glossary/確認/)し、DOCKER_[API](/glossary/api/)_VERSION の残存を洗い出す。本筋は[デーモン](/glossary/デーモン/)[更新](/glossary/更新/)、応急は[バージョン](/glossary/バージョン/)固定、CI は[イメージ](/glossary/イメージ/)の明示固定。
-3. 原因2なら送信本文を [JSON](/glossary/json/) 検証にかけ、直列化の経路を[確認](/glossary/確認/)する。
+3. 原因2なら送信本文を [JSON](/glossary/json/) [検証](/glossary/検証/)にかけ、直列化の経路を[確認](/glossary/確認/)する。
 4. 原因3なら文言が名指しする設定項目を公式リファレンスと突き合わせて[修正](/glossary/修正/)する。
 
 ## 確認コマンド集

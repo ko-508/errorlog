@@ -315,7 +315,7 @@ terraform providers lock -platform=windows_amd64 -platform=darwin_arm64 -platfor
 
 一方、ファイルシステム上のミラー、[ネットワーク](/glossary/ネットワーク/)上のミラー、または共有プラグインキャッシュだけから初回導入すると、現在の[環境](/glossary/環境/)で使った配布物の検査値しか記録できない場合があります。[公式資料](https://developer.hashicorp.com/terraform/language/files/dependency-lock#checksum-verification)も、代替の導入方法では他環境の検査値を[確認](/glossary/確認/)できず、別環境で利用できないロックファイルになる可能性を説明しています。
 
-公開元の登録場所へ接続できる[環境](/glossary/環境/)で、対象環境を列挙します。
+公開元の登録場所へ[接続](/glossary/接続/)できる[環境](/glossary/環境/)で、対象環境を列挙します。
 
 ```bash
 terraform providers lock \
@@ -431,7 +431,7 @@ terraform apply tfplan
 
 ## CI向けの再発防止
 
-ロックファイルを[更新](/glossary/更新/)する[処理](/glossary/処理/)と、CIで検証する[処理](/glossary/処理/)を分けます。
+ロックファイルを[更新](/glossary/更新/)する[処理](/glossary/処理/)と、CIで[検証](/glossary/検証/)する[処理](/glossary/処理/)を分けます。
 
 開発側では、設定変更後に版と対象環境を確定します。
 

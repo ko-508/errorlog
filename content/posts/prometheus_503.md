@@ -206,7 +206,7 @@ sudo journalctl -u prometheus -f
 sudo journalctl -u prometheus -n 500 --no-pager
 ```
 
-prometheus.yml の [YAML](/glossary/yaml/) 構文を検証します：
+prometheus.yml の [YAML](/glossary/yaml/) 構文を[検証](/glossary/検証/)します：
 
 ```bash
 # curl で Prometheus のサーバーに設定をロードさせる

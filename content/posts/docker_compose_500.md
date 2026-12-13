@@ -11,7 +11,7 @@ related_services: ["Docker", "PostgreSQL"]
 ---
 ## エラーの概要
 
-[Docker](/glossary/docker/) Compose の 500 [エラー](/glossary/エラー/)は、[Docker](/glossary/docker/) Compose 自体またはそれが管理するコンテナー内で内部[エラー](/glossary/エラー/)が発生したことを示します。この[エラー](/glossary/エラー/)は通常、コンテナー起動時のアプリケーションクラッシュ、エントリポイント実行の失敗、または[ヘルスチェック](/glossary/ヘルスチェック/)機構の不具合によって引き起こされます。対象のサービスが正常に起動・稼働できない状態を意味しており、迅速な原因特定と[対応](/glossary/対応/)が必要です。
+[Docker](/glossary/docker/) Compose の 500 [エラー](/glossary/エラー/)は、[Docker](/glossary/docker/) Compose 自体またはそれが管理するコンテナー内で内部[エラー](/glossary/エラー/)が発生したことを示します。この[エラー](/glossary/エラー/)は通常、コンテナー起動時のアプリケーションクラッシュ、エントリポイント実行の失敗、または[ヘルスチェック](/glossary/ヘルスチェック/)機構の[不具合](/glossary/不具合/)によって引き起こされます。対象のサービスが正常に起動・稼働できない状態を意味しており、迅速な原因特定と[対応](/glossary/対応/)が必要です。
 
 ## 実際のエラーメッセージ例
 
@@ -154,7 +154,7 @@ docker compose logs <service-name>
 
 ### 原因3：ヘルスチェックが失敗しコンテナーが再起動ループに入っている
 
-`healthcheck` で定義されたチェックが継続的に失敗し、[Docker](/glossary/docker/) がコンテナーを繰り返し再起動するため、サービスが安定しない状態です。これは[アプリケーション](/glossary/アプリケーション/)起動時間が[タイムアウト](/glossary/タイムアウト/)値より長い、[ポート](/glossary/ポート/)待機が遅い、または接続情報が誤っている場合に発生します。
+`healthcheck` で定義された[チェック](/glossary/チェック/)が継続的に失敗し、[Docker](/glossary/docker/) がコンテナーを繰り返し再起動するため、サービスが安定しない状態です。これは[アプリケーション](/glossary/アプリケーション/)起動時間が[タイムアウト](/glossary/タイムアウト/)値より長い、[ポート](/glossary/ポート/)待機が遅い、または接続情報が誤っている場合に発生します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -211,7 +211,7 @@ docker inspect <container-id> | grep -A 20 "Health"
 
 ### サービス間の依存関係と起動順序
 
-[Docker](/glossary/docker/) Compose の `depends_on` オプションは[デフォルト](/glossary/デフォルト/)ではサービスの起動完了を待たず、コンテナー起動後すぐに次のサービスを起動します。[データベース](/glossary/データベース/)が完全に[初期化](/glossary/初期化/)される前に[アプリケーション](/glossary/アプリケーション/)が接続を試みる場合、500 [エラー](/glossary/エラー/)が発生します。
+[Docker](/glossary/docker/) Compose の `depends_on` オプションは[デフォルト](/glossary/デフォルト/)ではサービスの起動完了を待たず、コンテナー起動後すぐに次のサービスを起動します。[データベース](/glossary/データベース/)が完全に[初期化](/glossary/初期化/)される前に[アプリケーション](/glossary/アプリケーション/)が[接続](/glossary/接続/)を試みる場合、500 [エラー](/glossary/エラー/)が発生します。
 
 ```yaml
 version: '3.8'

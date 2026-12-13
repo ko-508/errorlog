@@ -233,7 +233,7 @@ spec:
 
 ### 原因4: 依存サービスが起動していない
 
-[Kubernetes](/glossary/kubernetes/)内で複数のサービスが相互に依存している場合、依存先サービスが起動していないと503[エラー](/glossary/エラー/)が発生します。例えば、メインアプリケーションが[データベース](/glossary/データベース/)やキャッシュサービスに接続できない場合です。
+[Kubernetes](/glossary/kubernetes/)内で複数のサービスが相互に依存している場合、依存先サービスが起動していないと503[エラー](/glossary/エラー/)が発生します。例えば、メインアプリケーションが[データベース](/glossary/データベース/)やキャッシュサービスに[接続](/glossary/接続/)できない場合です。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -272,7 +272,7 @@ $ kubectl apply -f deployment.yaml
 
 ### ドライバー設定の問題
 
-Minikubeは複数のドライバー（[Docker](/glossary/docker/)、VirtualBox、KVM等）を[サポート](/glossary/サポート/)していますが、ドライバーの不具合や[設定](/glossary/設定/)ミスが503[エラー](/glossary/エラー/)を引き起こすことがあります。特に[Docker](/glossary/docker/) DesktopやPodman[互換性](/glossary/互換性/)の問題がある場合、クラスター全体が不安定になります。
+Minikubeは複数のドライバー（[Docker](/glossary/docker/)、VirtualBox、KVM等）を[サポート](/glossary/サポート/)していますが、ドライバーの[不具合](/glossary/不具合/)や[設定](/glossary/設定/)ミスが503[エラー](/glossary/エラー/)を引き起こすことがあります。特に[Docker](/glossary/docker/) DesktopやPodman[互換性](/glossary/互換性/)の問題がある場合、クラスター全体が不安定になります。
 
 ```bash
 # 現在のドライバーを確認

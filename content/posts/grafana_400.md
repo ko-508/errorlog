@@ -119,7 +119,7 @@ curl -X POST http://localhost:3000/api/dashboards/db \
 
 ### 原因2：API リクエストボディの JSON フォーマットが不正
 
-ダブルクォート、カンマ、括弧の書き忘れなど、[JSON](/glossary/json/) の構文[エラー](/glossary/エラー/)があると 400 [エラー](/glossary/エラー/)が発生します。[ツール](/glossary/ツール/)で [JSON](/glossary/json/) 検証をしないまま [API](/glossary/api/) 呼び出しをするとこの問題に直面します。
+ダブルクォート、カンマ、括弧の書き忘れなど、[JSON](/glossary/json/) の構文[エラー](/glossary/エラー/)があると 400 [エラー](/glossary/エラー/)が発生します。[ツール](/glossary/ツール/)で [JSON](/glossary/json/) [検証](/glossary/検証/)をしないまま [API](/glossary/api/) 呼び出しをするとこの問題に直面します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -158,7 +158,7 @@ curl -X POST http://localhost:3000/api/datasources \
 **[修正](/glossary/修正/)のポイント：**
 - [JSON](/glossary/json/) 内の各[プロパティ](/glossary/プロパティ/)間に `,` を忘れずに付ける
 - 値は必ずダブルクォートで囲む（文字列の場合）
-- オンライン [JSON](/glossary/json/) バリデーター（jsonlint.com など）で事前チェック
+- オンライン [JSON](/glossary/json/) バリデーター（jsonlint.com など）で事前[チェック](/glossary/チェック/)
 
 ### 原因3：アラートルール設定値が範囲外またはデータ型が不正
 

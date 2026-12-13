@@ -212,7 +212,7 @@ curl -sI -H "Authorization: Bearer $TOKEN" \
 
 ## Editor's Note
 
-Compose で 429 に当たると、Compose 側の不具合を疑いたくなります。実際、そのように報告された記録があります（[Rate limit hit with docker compose](https://github.com/docker/compose/issues/12336)）。2024年11月、Compose での配備時に [Docker](/glossary/docker/) Hub の回数制限に当たるようになった、という内容です。報告者は、同じ[イメージ](/glossary/イメージ/)を単発で取得しても失敗すること、より頻繁に取得している別環境では問題が起きないことを挙げ、Compose との関連を疑っています。
+Compose で 429 に当たると、Compose 側の[不具合](/glossary/不具合/)を疑いたくなります。実際、そのように報告された記録があります（[Rate limit hit with docker compose](https://github.com/docker/compose/issues/12336)）。2024年11月、Compose での配備時に [Docker](/glossary/docker/) Hub の回数制限に当たるようになった、という内容です。報告者は、同じ[イメージ](/glossary/イメージ/)を単発で取得しても失敗すること、より頻繁に取得している別環境では問題が起きないことを挙げ、Compose との関連を疑っています。
 
 返答は明快でした。関連は無い、取得は Engine の中で行われ、Compose のような[クライアント](/glossary/クライアント/)は Engine に取得を依頼して進捗を報告するだけで、その中身を制御していない、というものです。そのうえで、[自動化](/glossary/自動化/)の中で最初に `docker login` を実行するのが枠を増やす簡単な方法だ、と案内されています。
 

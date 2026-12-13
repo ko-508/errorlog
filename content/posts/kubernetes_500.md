@@ -105,7 +105,7 @@ spec:
 
 ### 3. RBAC設定またはServiceAccountの権限不足
 
-**なぜ発生するか**：[API](/glossary/api/)[サーバー](/glossary/サーバー/)が特定の[リソース](/glossary/リソース/)への[アクセス権限](/glossary/アクセス権限/)を適切に検証できない、または[権限](/glossary/権限/)チェック中に[エラー](/glossary/エラー/)が発生すると500[エラー](/glossary/エラー/)が返されます。特にカスタムリソースに対して[RBAC](/glossary/rbac/)ルールが不完全な場合に顕著です。
+**なぜ発生するか**：[API](/glossary/api/)[サーバー](/glossary/サーバー/)が特定の[リソース](/glossary/リソース/)への[アクセス権限](/glossary/アクセス権限/)を適切に[検証](/glossary/検証/)できない、または[権限](/glossary/権限/)[チェック](/glossary/チェック/)中に[エラー](/glossary/エラー/)が発生すると500[エラー](/glossary/エラー/)が返されます。特にカスタムリソースに対して[RBAC](/glossary/rbac/)ルールが不完全な場合に顕著です。
 
 **Before（[エラー](/glossary/エラー/)が起きる状態）**：
 ```yaml

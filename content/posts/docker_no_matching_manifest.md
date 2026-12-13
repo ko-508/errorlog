@@ -111,7 +111,7 @@ docker buildx build \
   --push .
 ```
 
-これはビルドした二つの版とその一覧を[レジストリ](/glossary/レジストリ/)へ[送る](/glossary/送る/)例です。[Docker公式のマルチプラットフォームビルド手順](https://docs.docker.com/build/building/multi-platform/)に沿っています。指定だけで各版のビルドが成功するわけではないため、ビルダーの対応状況、基底[イメージ](/glossary/イメージ/)、[アプリケーション](/glossary/アプリケーション/)の[アーキテクチャ](/glossary/アーキテクチャ/)依存を[確認](/glossary/確認/)してください。公開後は`docker buildx imagetools inspect registry.example.com/myapp:1.2`で、必要な両方の`Platform:`が表示されるか検証します。
+これはビルドした二つの版とその一覧を[レジストリ](/glossary/レジストリ/)へ[送る](/glossary/送る/)例です。[Docker公式のマルチプラットフォームビルド手順](https://docs.docker.com/build/building/multi-platform/)に沿っています。指定だけで各版のビルドが成功するわけではないため、ビルダーの対応状況、基底[イメージ](/glossary/イメージ/)、[アプリケーション](/glossary/アプリケーション/)の[アーキテクチャ](/glossary/アーキテクチャ/)依存を[確認](/glossary/確認/)してください。公開後は`docker buildx imagetools inspect registry.example.com/myapp:1.2`で、必要な両方の`Platform:`が表示されるか[検証](/glossary/検証/)します。
 
 ## 似たエラーとの違い
 
@@ -129,4 +129,4 @@ docker buildx build \
 
 一覧に別の版がある場合は、`--platform`、Composeの`platform:`、Dockerfileの`FROM --platform`、`DOCKER_DEFAULT_PLATFORM`を[確認](/glossary/確認/)します。実行環境が[対応](/glossary/対応/)するなら、その既存の版を指定できます。指定を変えても一覧にない版を取得することはできません。
 
-免責事項：本記事の内容は一般的な[Docker](/glossary/docker/)[環境](/glossary/環境/)を前提としています。実際に選ばれる版は[イメージ](/glossary/イメージ/)の[タグ](/glossary/タグ/)、[Docker](/glossary/docker/)の接続先、ビルド[設定](/glossary/設定/)によって変わります。[本番環境](/glossary/本番環境/)の[タグ](/glossary/タグ/)や[CPU](/glossary/cpu/)[アーキテクチャ](/glossary/アーキテクチャ/)を変更する前に、実行結果と性能を検証してください。
+免責事項：本記事の内容は一般的な[Docker](/glossary/docker/)[環境](/glossary/環境/)を前提としています。実際に選ばれる版は[イメージ](/glossary/イメージ/)の[タグ](/glossary/タグ/)、[Docker](/glossary/docker/)の接続先、ビルド[設定](/glossary/設定/)によって変わります。[本番環境](/glossary/本番環境/)の[タグ](/glossary/タグ/)や[CPU](/glossary/cpu/)[アーキテクチャ](/glossary/アーキテクチャ/)を変更する前に、実行結果と性能を[検証](/glossary/検証/)してください。

@@ -19,7 +19,7 @@ top_queries:
 
 [Docker](/glossary/docker/) で 500 Internal Server Error が出たときは、どこが500を返したかを最初に見極めます。原因はほぼ次の3系統のいずれかです。第一に、[Windows](/glossary/windows/) の [Docker](/glossary/docker/) Desktop でエンジンが起動していない状態です。この場合「request returned Internal Server Error for [API](/glossary/api/) route and version ...」という形式のメッセージになります。第二に、docker pull や docker push の相手である[レジストリ](/glossary/レジストリ/)（[イメージ](/glossary/イメージ/)の配布[サーバー](/glossary/サーバー/)）側の[障害](/glossary/障害/)です。この場合「received unexpected [HTTP](/glossary/http/) status: 500 Internal Server Error」という形式になります。第三に、[Docker](/glossary/docker/) [デーモン](/glossary/デーモン/)自身の内部[エラー](/glossary/エラー/)で、この場合はメッセージに具体的な原因（ディスク不足など）が含まれるのが普通です。
 
-なお、[デーモン](/glossary/デーモン/)が停止しているだけなら500にはなりません。その場合は「Cannot connect to the [Docker](/glossary/docker/) daemon ... Is the docker daemon running?」という接続[エラー](/glossary/エラー/)になります。500は「相手まで届いたうえで、相手が内部[エラー](/glossary/エラー/)を返した」ことを示す[コード](/glossary/コード/)です。
+なお、[デーモン](/glossary/デーモン/)が停止しているだけなら500にはなりません。その場合は「Cannot connect to the [Docker](/glossary/docker/) daemon ... Is the docker daemon running?」という[接続](/glossary/接続/)[エラー](/glossary/エラー/)になります。500は「相手まで届いたうえで、相手が内部[エラー](/glossary/エラー/)を返した」ことを示す[コード](/glossary/コード/)です。
 
 ## エラーの概要
 

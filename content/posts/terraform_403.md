@@ -161,7 +161,7 @@ resource "aws_instance" "example" {
 
 ## ツール固有の注意点
 
-Terraform で 403 [エラー](/glossary/エラー/)が発生した場合、まず `terraform plan` を実行して、どの[リソース](/glossary/リソース/)のどの[アクション](/glossary/アクション/)（RunInstances、PutBucketPolicy など）が拒否されるかを特定することが重要です。[AWS](/glossary/aws/) [IAM](/glossary/iam/) ポリシーシミュレーターを使用して、対象の[ロール](/glossary/ロール/)・[ユーザー](/glossary/ユーザー/)に対して特定の[アクション](/glossary/アクション/)が許可されているかどうかを事前に検証できます。
+Terraform で 403 [エラー](/glossary/エラー/)が発生した場合、まず `terraform plan` を実行して、どの[リソース](/glossary/リソース/)のどの[アクション](/glossary/アクション/)（RunInstances、PutBucketPolicy など）が拒否されるかを特定することが重要です。[AWS](/glossary/aws/) [IAM](/glossary/iam/) ポリシーシミュレーターを使用して、対象の[ロール](/glossary/ロール/)・[ユーザー](/glossary/ユーザー/)に対して特定の[アクション](/glossary/アクション/)が許可されているかどうかを事前に[検証](/glossary/検証/)できます。
 
 また、Terraform State [ファイル](/glossary/ファイル/)（tfstate）に記録された[リソース](/glossary/リソース/)情報が実際の[クラウド](/glossary/クラウド/)[環境](/glossary/環境/)と不一致している場合、`terraform refresh` で状態を再同期したり、必要に応じて `terraform import` で[リソース](/glossary/リソース/)を再度管理下に置くことで問題が解決するケースもあります。特にマルチアカウント[環境](/glossary/環境/)や複数リージョンを管理している場合は、AssumeRole を使用して適切なクロスアカウントアクセスを[設定](/glossary/設定/)することをお勧めします。
 

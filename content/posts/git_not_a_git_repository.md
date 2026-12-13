@@ -100,7 +100,7 @@ git status
 
 [GitHub](/glossary/github/)のDownload [ZIP](/glossary/zip/)で取得したものも、cloneとは異なります。[GitHubのアーカイブ公式説明](https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives)では、[ZIP](/glossary/zip/)などの[アーカイブ](/glossary/アーカイブ/)は[ファイル](/glossary/ファイル/)のスナップショットで、[リポジトリ](/glossary/リポジトリ/)の履歴を含まないと説明しています。
 
-元の履歴と接続して作業したいなら、別の新しい場所へcloneします。[ZIP](/glossary/zip/)側や元の作業[ディレクトリ](/glossary/ディレクトリ/)に変更がある場合は、それを残したまま、必要な[ファイル](/glossary/ファイル/)をclone先へ移し、差分を[確認](/glossary/確認/)してください。`.git`を上書きするコピーは行いません。
+元の履歴と[接続](/glossary/接続/)して作業したいなら、別の新しい場所へcloneします。[ZIP](/glossary/zip/)側や元の作業[ディレクトリ](/glossary/ディレクトリ/)に変更がある場合は、それを残したまま、必要な[ファイル](/glossary/ファイル/)をclone先へ移し、差分を[確認](/glossary/確認/)してください。`.git`を上書きするコピーは行いません。
 
 ## .gitがあっても認識されない場合
 

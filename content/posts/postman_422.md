@@ -52,9 +52,9 @@ FastAPI[サーバー](/glossary/サーバー/)からの報告：
 
 **[エラーメッセージ](/glossary/エラーメッセージ/)の読み方：**
 
-- `"status": "422"` → [HTTP](/glossary/http/) [ステータスコード](/glossary/ステータスコード/)：[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解したが、含まれるデータに検証[エラー](/glossary/エラー/)がある
+- `"status": "422"` → [HTTP](/glossary/http/) [ステータスコード](/glossary/ステータスコード/)：[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)を理解したが、含まれるデータに[検証](/glossary/検証/)[エラー](/glossary/エラー/)がある
 - `"message": "Validation Failed"` → [リクエストボディ](/glossary/リクエストボディ/)のデータが [API](/glossary/api/) の[要件](/glossary/要件/)を満たしていないことを示す
-- `"errors"` 配列 → 複数の検証[エラー](/glossary/エラー/)が存在する場合、各[エラー](/glossary/エラー/)の詳細情報（[フィールド](/glossary/フィールド/)名、[エラーコード](/glossary/エラーコード/)、説明）を含む
+- `"errors"` 配列 → 複数の[検証](/glossary/検証/)[エラー](/glossary/エラー/)が存在する場合、各[エラー](/glossary/エラー/)の詳細情報（[フィールド](/glossary/フィールド/)名、[エラーコード](/glossary/エラーコード/)、説明）を含む
 - `"loc": ["body"]` → FastAPI形式：[エラー](/glossary/エラー/)の位置がボディ部分にあることを指示する
 - `"msg": "value is not a valid dict"` → 期待された[データ型](/glossary/データ型/)（辞書/[オブジェクト](/glossary/オブジェクト/)）が[送信](/glossary/送信/)されていない
 
@@ -136,7 +136,7 @@ ls -la ./uploads/my-file.pdf
 
 ### 原因3：リクエストボディのデータがサーバーの期待する型と一致していない
 
-FastAPIなどの[フレームワーク](/glossary/フレームワーク/)では、[エンドポイント](/glossary/エンドポイント/)が `body` [パラメータ](/glossary/パラメータ/)を期待しているのに、Postmanからクエリパラメータとして[送信](/glossary/送信/)したり、ネストされた[オブジェクト](/glossary/オブジェクト/)構造が異なったりすると、422[エラー](/glossary/エラー/)が発生します。特にPythonバリデーションライブラリ（Pydantic）は型チェックが厳密なため、数値を文字列で[送信](/glossary/送信/)するなどの型ミスマッチも原因になります。
+FastAPIなどの[フレームワーク](/glossary/フレームワーク/)では、[エンドポイント](/glossary/エンドポイント/)が `body` [パラメータ](/glossary/パラメータ/)を期待しているのに、Postmanからクエリパラメータとして[送信](/glossary/送信/)したり、ネストされた[オブジェクト](/glossary/オブジェクト/)構造が異なったりすると、422[エラー](/glossary/エラー/)が発生します。特にPythonバリデーションライブラリ（Pydantic）は型[チェック](/glossary/チェック/)が厳密なため、数値を文字列で[送信](/glossary/送信/)するなどの型ミスマッチも原因になります。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -219,7 +219,7 @@ Postmanの Params タブで `q` を[設定](/glossary/設定/)する場合、値
 
 ### FastAPIの Pydantic バリデーション
 
-FastAPIで422が頻発する場合、Postmanから[送信](/glossary/送信/)されるデータが Pydantic [モデル](/glossary/モデル/)の定義と一致しているか[確認](/glossary/確認/)してください。以下の点をチェックします：
+FastAPIで422が頻発する場合、Postmanから[送信](/glossary/送信/)されるデータが Pydantic [モデル](/glossary/モデル/)の定義と一致しているか[確認](/glossary/確認/)してください。以下の点を[チェック](/glossary/チェック/)します：
 
 - すべての必須[フィールド](/glossary/フィールド/)が含まれているか
 - 各[フィールド](/glossary/フィールド/)の[データ型](/glossary/データ型/)が一致しているか（文字列 vs 数値など）
@@ -256,7 +256,7 @@ FastAPI、Flask、Django など、[API](/glossary/api/) [サーバー](/glossary
 
 ### 公式ドキュメント参照
 
-送信先[API](/glossary/api/)の公式[ドキュメント](/glossary/ドキュメント/)を[確認](/glossary/確認/)し、該当[エンドポイント](/glossary/エンドポイント/)の[リクエスト](/glossary/リクエスト/)[仕様](/glossary/仕様/)を再度チェックしてください。特に以下の項目を[確認](/glossary/確認/)します。
+送信先[API](/glossary/api/)の公式[ドキュメント](/glossary/ドキュメント/)を[確認](/glossary/確認/)し、該当[エンドポイント](/glossary/エンドポイント/)の[リクエスト](/glossary/リクエスト/)[仕様](/glossary/仕様/)を再度[チェック](/glossary/チェック/)してください。特に以下の項目を[確認](/glossary/確認/)します。
 
 - 必須[ヘッダー](/glossary/ヘッダー/)（Authorization、[API](/glossary/api/)-Keyなど）
 - 必須[フィールド](/glossary/フィールド/)と省略可能[フィールド](/glossary/フィールド/)

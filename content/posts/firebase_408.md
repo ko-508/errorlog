@@ -14,7 +14,7 @@ lastmod: 2026-06-14
 
 ## エラーの概要
 
-Firebase 408 [エラー](/glossary/エラー/)は[クライアント](/glossary/クライアント/)側からの[リクエスト](/glossary/リクエスト/)が[タイムアウト](/glossary/タイムアウト/)時間内に完了できず、Firebase [サーバー](/glossary/サーバー/)が接続を切断した状態です。[HTTP](/glossary/http/) 408 Request Timeout は、[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)の到着を待機している間に予定時間を超えたことを示します。[ネットワーク](/glossary/ネットワーク/)[環境](/glossary/環境/)の不安定性や[アプリケーション](/glossary/アプリケーション/)の処理遅延、Firebase [SDK](/glossary/sdk/) の[設定](/glossary/設定/)ミスが主な原因となります。
+Firebase 408 [エラー](/glossary/エラー/)は[クライアント](/glossary/クライアント/)側からの[リクエスト](/glossary/リクエスト/)が[タイムアウト](/glossary/タイムアウト/)時間内に完了できず、Firebase [サーバー](/glossary/サーバー/)が[接続](/glossary/接続/)を切断した状態です。[HTTP](/glossary/http/) 408 Request Timeout は、[サーバー](/glossary/サーバー/)が[リクエスト](/glossary/リクエスト/)の到着を待機している間に予定時間を超えたことを示します。[ネットワーク](/glossary/ネットワーク/)[環境](/glossary/環境/)の不安定性や[アプリケーション](/glossary/アプリケーション/)の処理遅延、Firebase [SDK](/glossary/sdk/) の[設定](/glossary/設定/)ミスが主な原因となります。
 
 ## 実際のエラーメッセージ例
 
@@ -38,7 +38,7 @@ PERMISSION_DENIED: Error: Request timeout after 30000ms
 
 ### 原因1：ネットワーク接続の不安定性
 
-[ネットワーク](/glossary/ネットワーク/)が断絶したり[パケット](/glossary/パケット/)損失が発生したりすると、[リクエスト](/glossary/リクエスト/)が[サーバー](/glossary/サーバー/)に到達しないか、[レスポンス](/glossary/レスポンス/)が返ってきません。特にモバイル[環境](/glossary/環境/)や [WiFi](/glossary/wifi/) 接続が弱い[環境](/glossary/環境/)では 408 が発生しやすくなります。Firebase のデフォルトタイムアウト時間（30 秒程度）内に[リクエスト](/glossary/リクエスト/)が完了しないと接続が切断されます。
+[ネットワーク](/glossary/ネットワーク/)が断絶したり[パケット](/glossary/パケット/)損失が発生したりすると、[リクエスト](/glossary/リクエスト/)が[サーバー](/glossary/サーバー/)に到達しないか、[レスポンス](/glossary/レスポンス/)が返ってきません。特にモバイル[環境](/glossary/環境/)や [WiFi](/glossary/wifi/) [接続](/glossary/接続/)が弱い[環境](/glossary/環境/)では 408 が発生しやすくなります。Firebase のデフォルトタイムアウト時間（30 秒程度）内に[リクエスト](/glossary/リクエスト/)が完了しないと[接続](/glossary/接続/)が切断されます。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -105,7 +105,7 @@ doc = db.collection('large_data').document('doc_id').get(timeout=60)
 
 ### 原因3：Cloud Functions の実行時間が長すぎる
 
-Firebase Cloud Functions 内での[リクエスト](/glossary/リクエスト/)[処理](/glossary/処理/)が [HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)の[タイムアウト](/glossary/タイムアウト/)時間を超えると、[クライアント](/glossary/クライアント/)側で 408 [エラー](/glossary/エラー/)が発生します。Firebase Functions のデフォルトタイムアウトは 60 秒で、これを超える[処理](/glossary/処理/)は完了する前に接続が切断されます。
+Firebase Cloud Functions 内での[リクエスト](/glossary/リクエスト/)[処理](/glossary/処理/)が [HTTP](/glossary/http/) [リクエスト](/glossary/リクエスト/)の[タイムアウト](/glossary/タイムアウト/)時間を超えると、[クライアント](/glossary/クライアント/)側で 408 [エラー](/glossary/エラー/)が発生します。Firebase Functions のデフォルトタイムアウトは 60 秒で、これを超える[処理](/glossary/処理/)は完了する前に[接続](/glossary/接続/)が切断されます。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -191,7 +191,7 @@ const inStockItems = snap.docs.filter(doc => doc.data().inStock).map(doc => doc.
 
 ### Realtime Database の接続維持
 
-Realtime Database との接続が切断されると 408 が発生する可能性があります。連続接続を行う場合は再接続[ロジック](/glossary/ロジック/)を実装してください。
+Realtime Database との[接続](/glossary/接続/)が切断されると 408 が発生する可能性があります。連続接続を行う場合は再接続[ロジック](/glossary/ロジック/)を実装してください。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 
@@ -277,7 +277,7 @@ Android や iOS では Firebase Crashlytics の[ログ](/glossary/ログ/)、Clo
 
 ### ネットワーク接続の検証
 
-[クライアント](/glossary/クライアント/)側の[ネットワーク](/glossary/ネットワーク/)状態を[監視](/glossary/監視/)して、接続が確立されているか[確認](/glossary/確認/)してください。
+[クライアント](/glossary/クライアント/)側の[ネットワーク](/glossary/ネットワーク/)状態を[監視](/glossary/監視/)して、[接続](/glossary/接続/)が確立されているか[確認](/glossary/確認/)してください。
 
 ```javascript
 // ネットワーク接続状態の監視
