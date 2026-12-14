@@ -1,0 +1,328 @@
+{
+  "generated_at": "2026-12-14",
+  "period": "2026-12-05 〜 2026-12-11",
+  "period_detail": {
+    "start": "2026-12-05",
+    "end": "2026-12-11"
+  },
+  "previous_period": {
+    "start": "2026-11-28",
+    "end": "2026-12-04"
+  },
+  "issue_title": "【週次レポート】GA4 + GSC ボトルネック (2026-12-14)",
+  "issue_body": "## 週次統合分析レポート（2026-12-05 〜 2026-12-11）\n\n## 異常検知\n\n大きな異常は検出されませんでした。\n\n---\n\n## 今週の総括\n\n- GA4 Organic Searchセッション: 130（前週比 +7.4%）\n- GSC表示回数: 23（前週比 +43.8%）\n- GSCクリック数: 2（前週比 算出不可）\n- 平均掲載順位: 36.7（前週 38.7）\n- 今週の修正記事数: 0\n- 今週の新規記事数: 0\n- 最優先対応記事: 該当なし\n\n検索表示回数と順位がともに改善しています。\n\n---\n\n### 1. GA4 トラフィックサマリー\n\nメイン指標は `hostname = errorlog.jp` のみで集計しています。\n\n| 指標 | 今週 | 前週 | 前週比 |\n| :--- | ---: | ---: | ---: |\n| アクティブユーザー数 | 188 | 131 | +43.5% |\n| セッション数 | 215 | 157 | +36.9% |\n| Organic Searchセッション数 | 130 | 121 | +7.4% |\n| Directセッション数 | 85 | 36 | +136.1% |\n| 日本ユーザー率 | 55.32% | 74.05% | -18.73pt |\n| 1セッションあたりPV数 | 1.01 | 0.94 | +7.6% |\n| 平均エンゲージ時間 | 102.7秒 | 118.6秒 | -13.5% |\n| 離脱率 | 72.56% | 59.24% | +13.32pt |\n\n| 補助指標 | 今週の実績値 | 状態 |\n| :--- | ---: | :--- |\n| チャネル比率 | Organic Search: 60%, Direct: 40% | ✅ 良好 |\n| 日本国内率 | 55.3% | ⚠️ 要注意 |\n| フロントエラー発生数 | 0件 | ✅ エラーなし |\n\n---\n\n### 2. Search Console サイト全体サマリー\n\n| 指標 | 今週 | 前週 | 前週比 |\n| :--- | ---: | ---: | ---: |\n| 総表示回数 | 23 | 16 | +43.8% |\n| 総クリック数 | 2 | 0 | 算出不可 |\n| 平均CTR | 8.70% | 0.00% | +8.70pt |\n| 平均掲載順位 | 36.7 | 38.7 | -2.0 |\n\n---\n\n### 3. Search Console ボトルネック記事\n\n_今週のボトルネック記事はありませんでした。_\n\n---\n\n### 改善効果トラッカー\n\n| URL | 修正日 | 修正後経過日数 | 修正前表示回数 | 修正後表示回数 | 修正前CTR | 修正後CTR | 修正前順位 | 修正後順位 | 判定 |\n| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |\n| `https://errorlog.jp/posts/nginx_500/` | 2026-06-10 | 187日 | 0 | 9 | 0.00% | 0.00% | 0.0 | 8.1 | 判定保留 |\n\n---\n\n### サイト全体の順位推移\n\n直近4週間の傾向: **横ばい**\n\n| 週 | 表示回数 | クリック | CTR | 平均順位 |\n| :--- | ---: | ---: | ---: | ---: |\n| 2026-12-05 〜 2026-12-11 | 23 | 2 | 8.70% | 36.7 |\n| 2026-11-28 〜 2026-12-04 | 16 | 0 | 0.00% | 38.7 |\n| 2026-11-21 〜 2026-11-27 | 18 | 0 | 0.00% | 51.4 |\n| 2026-11-14 〜 2026-11-20 | 17 | 0 | 0.00% | 33.4 |\n| 2026-11-07 〜 2026-11-13 | 10 | 0 | 0.00% | 31.5 |\n| 2026-10-31 〜 2026-11-06 | 15 | 0 | 0.00% | 14.7 |\n| 2026-10-24 〜 2026-10-30 | 24 | 0 | 0.00% | 31.7 |\n| 2026-10-17 〜 2026-10-23 | 19 | 0 | 0.00% | 25.8 |\n\n---\n\n### インデックス状況\n\nSearch Console APIではページインデックス登録レポートの集計値を直接取得できないため、自動取得していません。\n\n---\n\n### 記事品質改善の進捗\n\n| 指標 | 値 |\n| :--- | ---: |\n| 公開記事数 | 219 |\n| 手動検証済み | 163 |\n| 未検証 | 56 |\n| 検証進捗率 | 74.4% |\n| 今週修正 | 0 |\n| 今週新規公開 | 0 |\n| 今週非公開化 | 0 |\n\n直近4週間の修正記事数: 2026-12-05 〜 2026-12-11: 0 / 2026-11-28 〜 2026-12-04: 0 / 2026-11-21 〜 2026-11-27: 0 / 2026-11-14 〜 2026-11-20: 0\n\n> 検証済み判定の入力元: data/article_review_status.json。未設定の場合、不明な記事は未検証として扱います。\n\n---\n\n### ホスト別トラフィック内訳（混入監視）\n\n| ホスト | PV | PV% | UU | UU% |\n| :--- | :--- | :--- | :--- | :--- |\n| `errorlog.jp` | 218 | 99.5% | 188 | 99.5% |\n| `zenn.dev` | 1 | 0.5% | 1 | 0.5% |\n\n> メイン指標は errorlog.jp のみ（PV の 99.5%）で集計しています。\n\n> ⚠️ zenn.dev が全体の **0.5%** を占めています。メイン指標は errorlog.jp のみに絞って集計しています。\n\n---\n\n### ノイズ除外サマリー（Cloudflare bot対策の観測点）\n\n| 項目 | 値 |\n| :--- | :--- |\n| 除外対象国 | Singapore |\n| 滞在時間しきい値 | 5.0秒未満 |\n| 今週の除外件数 | **1 行 / 56 UU** |\n| 国別内訳 | Singapore: 56 UU |\n\n> Cloudflare bot対策（Bot Fight Mode / WAF）導入後、この数字が減少することを確認してください。\n\n---\n\n### 国別分布（継続観測・ボット判定の参考。断定ではありません）\n\n| 国 | セッション数 | アクティブUU | エンゲージ率 | 平均エンゲージ時間(秒) | 直帰率 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Japan | 130 | 104 | 43.85% | 153.0 | 56.15% |\n| Singapore ⚠️ | 45 | 45 | 0.00% | 0.0 | 100.00% |\n| United States ⚠️ | 16 | 16 | 0.00% | 1.7 | 100.00% |\n| China | 10 | 9 | 20.00% | 212.9 | 80.00% |\n| France ⚠️ | 3 | 3 | 0.00% | 1.8 | 100.00% |\n| United Kingdom ⚠️ | 3 | 3 | 0.00% | 3.1 | 100.00% |\n| Brazil ⚠️ | 1 | 1 | 0.00% | 2.5 | 100.00% |\n| Hong Kong ⚠️ | 1 | 1 | 0.00% | 2.1 | 100.00% |\n| India ⚠️ | 1 | 1 | 0.00% | 0.0 | 100.00% |\n| Kenya ⚠️ | 1 | 1 | 0.00% | 2.9 | 100.00% |\n\n> ⚠️ は平均エンゲージ時間 < 10秒 または 直帰率 > 90% の国に付けた**参考フラグ**です（直帰率の閾値は仮値であり、運用しながら見直してください）。エラー解決サイトでは検索流入後すぐ離脱する正常な利用も多いため、この指標だけではボットと**断定できません**。毎週の推移を人が見て判断するための記録であり、自動的な除外・ブロックには使用していません。\n---\n\n## Content Gap Report\n\nCoverage Rate: **50.0%**\n\n| 分類 | 件数 |\n| :--- | :--- |\n| ✅ Covered   | 1 |\n| ⚠️ Partial   | 0 |\n| 🔴 Uncovered | 1 |\n| **合計**     | **2** |\n\n\n> このIssueは `weekly_ga4.yml` によって自動生成されました。対応完了後クローズしてください。",
+  "bottlenecks_count": 0,
+  "summary": {
+    "judgement": "検索表示回数と順位がともに改善しています。",
+    "anomalies": [],
+    "top_bottlenecks": []
+  },
+  "metrics_snapshot": {
+    "active_users": 188,
+    "sessions": 215,
+    "organic_sessions": 130,
+    "direct_sessions": 85,
+    "organic_ratio": 0.6047,
+    "japan_ratio": 0.5532,
+    "pv_per_sess": 1.014,
+    "avg_engagement_time": 102.662,
+    "bounce_rate": 0.7256,
+    "js_errors": 0
+  },
+  "ga4": {
+    "current": {
+      "active_users": 188,
+      "sessions": 215,
+      "organic_sessions": 130,
+      "direct_sessions": 85,
+      "organic_ratio": 0.6046511627906976,
+      "japan_ratio": 0.5531914893617021,
+      "pv_per_sess": 1.013953488372093,
+      "avg_engagement_time": 102.66162166046512,
+      "bounce_rate": 0.7255813953488373,
+      "js_errors": 0,
+      "channel_str": "Organic Search: 60%, Direct: 40%"
+    },
+    "previous": {
+      "active_users": 131,
+      "sessions": 157,
+      "organic_sessions": 121,
+      "direct_sessions": 36,
+      "organic_ratio": 0.7707006369426752,
+      "japan_ratio": 0.7404580152671756,
+      "pv_per_sess": 0.9426751592356688,
+      "avg_engagement_time": 118.63194526751592,
+      "bounce_rate": 0.5923566878980892,
+      "js_errors": 0,
+      "channel_str": "Organic Search: 77%, Direct: 23%"
+    },
+    "change": {
+      "active_users": {
+        "current": 188.0,
+        "previous": 131.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 57.0,
+        "pct_change": 0.4351145038167939,
+        "kind": "number"
+      },
+      "sessions": {
+        "current": 215.0,
+        "previous": 157.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 58.0,
+        "pct_change": 0.36942675159235666,
+        "kind": "number"
+      },
+      "organic_sessions": {
+        "current": 130.0,
+        "previous": 121.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 9.0,
+        "pct_change": 0.0743801652892562,
+        "kind": "number"
+      },
+      "direct_sessions": {
+        "current": 85.0,
+        "previous": 36.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 49.0,
+        "pct_change": 1.3611111111111112,
+        "kind": "number"
+      },
+      "japan_ratio": {
+        "current": 0.5531914893617021,
+        "previous": 0.7404580152671756,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": -0.18726652590547344,
+        "pct_change": null,
+        "kind": "ratio"
+      },
+      "pv_per_sess": {
+        "current": 1.013953488372093,
+        "previous": 0.9426751592356688,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 0.07127832913642429,
+        "pct_change": 0.07561282212445009,
+        "kind": "number"
+      },
+      "avg_engagement_time": {
+        "current": 102.66162166046512,
+        "previous": 118.63194526751592,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": -15.970323607050801,
+        "pct_change": -0.13462076821751176,
+        "kind": "number"
+      },
+      "bounce_rate": {
+        "current": 0.7255813953488373,
+        "previous": 0.5923566878980892,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 0.1332247074507481,
+        "pct_change": null,
+        "kind": "rate"
+      }
+    }
+  },
+  "gsc": {
+    "fetch_status": {
+      "status": "ok",
+      "checked_at": "2026-12-14T09:55:43.413356Z",
+      "permission": "siteOwner"
+    },
+    "current": {
+      "impressions": 23,
+      "clicks": 2,
+      "ctr": 0.08695652173913043,
+      "position": 36.69565217391305
+    },
+    "previous": {
+      "impressions": 16,
+      "clicks": 0,
+      "ctr": 0,
+      "position": 38.6875
+    },
+    "change": {
+      "impressions": {
+        "current": 23.0,
+        "previous": 16.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 7.0,
+        "pct_change": 0.4375,
+        "kind": "number"
+      },
+      "clicks": {
+        "current": 2.0,
+        "previous": 0.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 2.0,
+        "pct_change": null,
+        "kind": "number"
+      },
+      "ctr": {
+        "current": 0.08695652173913043,
+        "previous": 0.0,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": 0.08695652173913043,
+        "pct_change": null,
+        "kind": "rate"
+      },
+      "position": {
+        "current": 36.69565217391305,
+        "previous": 38.6875,
+        "current_exists": true,
+        "previous_exists": true,
+        "delta": -1.9918478260869534,
+        "pct_change": null,
+        "kind": "position"
+      }
+    },
+    "weekly_history": [
+      {
+        "period": "2026-12-05 〜 2026-12-11",
+        "impressions": 23,
+        "clicks": 2,
+        "ctr": 0.08695652173913043,
+        "position": 36.69565217391305
+      },
+      {
+        "period": "2026-11-28 〜 2026-12-04",
+        "impressions": 16,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 38.6875
+      },
+      {
+        "period": "2026-11-21 〜 2026-11-27",
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 51.44444444444444
+      },
+      {
+        "period": "2026-11-14 〜 2026-11-20",
+        "impressions": 17,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 33.411764705882355
+      },
+      {
+        "period": "2026-11-07 〜 2026-11-13",
+        "impressions": 10,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 31.5
+      },
+      {
+        "period": "2026-10-31 〜 2026-11-06",
+        "impressions": 15,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14.733333333333333
+      },
+      {
+        "period": "2026-10-24 〜 2026-10-30",
+        "impressions": 24,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 31.666666666666668
+      },
+      {
+        "period": "2026-10-17 〜 2026-10-23",
+        "impressions": 19,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 25.789473684210527
+      }
+    ]
+  },
+  "gsc_summary": {
+    "impressions": 23,
+    "clicks": 2,
+    "ctr": 0.08695652173913043,
+    "position": 36.69565217391305
+  },
+  "ga4_host_summary": {
+    "primary_host": "errorlog.jp",
+    "hosts": [
+      {
+        "host": "errorlog.jp",
+        "pv": 218,
+        "uu": 188,
+        "sessions": 215,
+        "pv_share": 0.9954,
+        "uu_share": 0.9947
+      },
+      {
+        "host": "zenn.dev",
+        "pv": 1,
+        "uu": 1,
+        "sessions": 2,
+        "pv_share": 0.0046,
+        "uu_share": 0.0053
+      }
+    ],
+    "primary_host_pv_share": 0.9954,
+    "total_pv_all_hosts": 219,
+    "total_uu_all_hosts": 189
+  },
+  "article_progress": {
+    "published_count": 219,
+    "verified_count": 163,
+    "unverified_count": 56,
+    "verification_rate": 0.7442922374429224,
+    "weekly_modified": 0,
+    "weekly_new": 0,
+    "weekly_unpublished": 0,
+    "recent4_modified": [
+      {
+        "period": "2026-12-05 〜 2026-12-11",
+        "modified": 0
+      },
+      {
+        "period": "2026-11-28 〜 2026-12-04",
+        "modified": 0
+      },
+      {
+        "period": "2026-11-21 〜 2026-11-27",
+        "modified": 0
+      },
+      {
+        "period": "2026-11-14 〜 2026-11-20",
+        "modified": 0
+      }
+    ],
+    "review_status_source": "data/article_review_status.json"
+  },
+  "rewrite_tracking": [
+    {
+      "url": "https://errorlog.jp/posts/nginx_500/",
+      "rewrite_date": "2026-06-10",
+      "elapsed_days": 187,
+      "before_impressions": null,
+      "after_impressions": 9,
+      "before_clicks": null,
+      "after_clicks": null,
+      "before_ctr": null,
+      "after_ctr": 0,
+      "before_position": null,
+      "after_position": 8.11,
+      "verdict": "判定保留",
+      "reason": "修正前データ不足"
+    }
+  ],
+  "index_status": {
+    "available": false,
+    "message": "Search Console APIではページインデックス登録レポートの集計値を直接取得できないため、自動取得していません。"
+  }
+}

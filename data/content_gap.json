@@ -1,23 +1,12 @@
 {
-  "generated_at": "2026-12-07",
-  "uncovered": [
-    {
-      "query": "yamlとは",
-      "impressions": 4,
-      "ctr": 0.0,
-      "position": 90.5,
-      "coverage": "uncovered",
-      "best_match_slug": "tool_docker_compose",
-      "match_score": 0.103,
-      "opportunity_score": 0.0
-    }
-  ],
+  "generated_at": "2026-12-14",
+  "uncovered": [],
   "partial": [],
   "summary": {
-    "total_queries": 2,
+    "total_queries": 1,
     "covered": 1,
     "partial": 0,
-    "uncovered": 1,
-    "coverage_rate": 0.5
+    "uncovered": 0,
+    "coverage_rate": 1.0
   }
 }

@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-12-14",
+  "period_days": 7,
+  "threshold_pv": 10,
+  "top_n": 10,
+  "pages": [
+    {
+      "pagePath": "/posts/git_overwritten_by_merge/",
+      "pageTitle": "Gitのローカル変更上書きエラーの対処法 | ErrorLog - エラーコード解決ガイド",
+      "screenPageViews": 10.0,
+      "averageSessionDuration": 125.7880692142857,
+      "engagementRate": 0.21428571428571427,
+      "bounceRate": 0.7857142857142857
+    }
+  ]
+}

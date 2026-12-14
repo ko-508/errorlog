@@ -1,10 +1,12 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-14",
   "noise_countries": [
     "Singapore"
   ],
   "noise_time_threshold": 5.0,
-  "count": 0,
-  "users": 0,
-  "by_country": {}
+  "count": 1,
+  "users": 56,
+  "by_country": {
+    "Singapore": 56
+  }
 }
