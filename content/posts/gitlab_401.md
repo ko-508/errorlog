@@ -12,7 +12,7 @@ trend_incident: true
 ---
 ## エラーの概要
 
-GitLab で 401 Unauthorized [エラー](/glossary/エラー/)が発生する場合、[クライアント](/glossary/クライアント/)からの[リクエスト](/glossary/リクエスト/)が[認証](/glossary/認証/)されていない、または認証情報が無効であることを示しています。GitLab [API](/glossary/api/) へのアクセス、[Git](/glossary/git/) クローン、パイプラインからの[リソース](/glossary/リソース/)取得など、[認証](/glossary/認証/)が必要な操作全般で発生する可能性があります。この[エラー](/glossary/エラー/)が出た場合、提供された[トークン](/glossary/トークン/)や認証情報を[確認](/glossary/確認/)し、それらの有効性と形式を[検証](/glossary/検証/)する必要があります。
+GitLab で 401 Unauthorized [エラー](/glossary/エラー/)が発生する場合、[クライアント](/glossary/クライアント/)からの[リクエスト](/glossary/リクエスト/)が[認証](/glossary/認証/)されていない、または認証情報が無効であることを示しています。GitLab [API](/glossary/api/) へのアクセス、[Git](/glossary/git/) [クローン](/glossary/クローン/)、パイプラインからの[リソース](/glossary/リソース/)取得など、[認証](/glossary/認証/)が必要な操作全般で発生する可能性があります。この[エラー](/glossary/エラー/)が出た場合、提供された[トークン](/glossary/トークン/)や認証情報を[確認](/glossary/確認/)し、それらの有効性と形式を[検証](/glossary/検証/)する必要があります。
 
 ## 実際のエラーメッセージ例
 
@@ -31,7 +31,7 @@ $ curl -H "Authorization: Bearer invalid-token" https://gitlab.example.com/api/v
 {"message":"401 Unauthorized"}
 ```
 
-**[Git](/glossary/git/) クローン時の[エラー](/glossary/エラー/)：**
+**[Git](/glossary/git/) [クローン](/glossary/クローン/)時の[エラー](/glossary/エラー/)：**
 
 ```bash
 $ git clone https://gitlab.example.com/group/project.git

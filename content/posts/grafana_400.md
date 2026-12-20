@@ -236,7 +236,7 @@ curl -X POST http://localhost:3000/api/datasources \
 ```
 
 **[修正](/glossary/修正/)のポイント：**
-- `threshold`（`params` 配列）には数値を文字列ではなく数値型で[設定](/glossary/設定/)
+- `threshold`（`params` 配列）には数値を文字列ではなく[数値型](/glossary/数値型/)で[設定](/glossary/設定/)
 - `evaluator.type` は `gt`、`lt`、`eq` など Grafana が認識する文字列のみ
 - `for` [フィールド](/glossary/フィールド/)（[アラート](/glossary/アラート/)状態継続時間）は `5m`、`10m` など有効な期間形式
 - `conditions` には `type` と `query` [フィールド](/glossary/フィールド/)が必須

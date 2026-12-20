@@ -128,7 +128,7 @@ spec:
 
 ### 原因3: フィールドの型違反
 
-[マニフェスト](/glossary/マニフェスト/)で指定する[フィールド](/glossary/フィールド/)値の型が[Kubernetes](/glossary/kubernetes/)の[仕様](/glossary/仕様/)と合致していない場合、400[エラー](/glossary/エラー/)が発生します。例えば `containerPort` は整数型ですが、クォートで囲んで文字列型として指定してしまう、`replicas` に文字列を指定するといったケースです。同様に `true/false` のような[ブール値](/glossary/ブール値/)も文字列の `"true"/"false"` と混同しやすい原因です。
+[マニフェスト](/glossary/マニフェスト/)で指定する[フィールド](/glossary/フィールド/)値の型が[Kubernetes](/glossary/kubernetes/)の[仕様](/glossary/仕様/)と合致していない場合、400[エラー](/glossary/エラー/)が発生します。例えば `containerPort` は整数型ですが、クォートで囲んで[文字列型](/glossary/文字列型/)として指定してしまう、`replicas` に文字列を指定するといったケースです。同様に `true/false` のような[ブール値](/glossary/ブール値/)も文字列の `"true"/"false"` と混同しやすい原因です。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 

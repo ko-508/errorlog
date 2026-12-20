@@ -59,7 +59,7 @@ docker push myregistry.example.com/app:v1.0.0
 
 ### 2. docker-compose.yml の設定値の型違反
 
-`ports`、`mem_limit`、`cpu_shares`など、数値型を期待する[フィールド](/glossary/フィールド/)に文字列を指定すると[バリデーション](/glossary/バリデーション/)失敗で 422 が返されます。
+`ports`、`mem_limit`、`cpu_shares`など、[数値型](/glossary/数値型/)を期待する[フィールド](/glossary/フィールド/)に文字列を指定すると[バリデーション](/glossary/バリデーション/)失敗で 422 が返されます。
 
 **Before（[エラー](/glossary/エラー/)が起きる例）：**
 ```yaml

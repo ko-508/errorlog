@@ -43,7 +43,7 @@ ValidationError(Deployment.spec.template.spec.containers[0].image): string lengt
 
 ### 原因1: YAML構文エラーまたはフィールド型の不一致
 
-**なぜ発生するか：** [Kubernetes](/glossary/kubernetes/)マニフェストファイルで、数値型[フィールド](/glossary/フィールド/)を文字列で指定したり、[オブジェクト](/glossary/オブジェクト/)型[フィールド](/glossary/フィールド/)にスカラー値を渡したりするときに発生します。特に[ポート](/glossary/ポート/)番号や[リソース](/glossary/リソース/)制限でこの問題が頻発します。
+**なぜ発生するか：** [Kubernetes](/glossary/kubernetes/)マニフェストファイルで、[数値型](/glossary/数値型/)[フィールド](/glossary/フィールド/)を文字列で指定したり、[オブジェクト](/glossary/オブジェクト/)型[フィールド](/glossary/フィールド/)にスカラー値を渡したりするときに発生します。特に[ポート](/glossary/ポート/)番号や[リソース](/glossary/リソース/)制限でこの問題が頻発します。
 
 **Before（[エラー](/glossary/エラー/)が起きる[コード](/glossary/コード/)）：**
 ```yaml
