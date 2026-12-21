@@ -1,12 +1,23 @@
 {
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-21",
   "uncovered": [],
-  "partial": [],
+  "partial": [
+    {
+      "query": "github エラー",
+      "impressions": 1,
+      "ctr": 0.0,
+      "position": 55.0,
+      "coverage": "partial",
+      "best_match_slug": "github_api_504",
+      "match_score": 0.538,
+      "opportunity_score": 0.0
+    }
+  ],
   "summary": {
     "total_queries": 1,
-    "covered": 1,
-    "partial": 0,
+    "covered": 0,
+    "partial": 1,
     "uncovered": 0,
-    "coverage_rate": 1.0
+    "coverage_rate": 0.0
   }
 }
