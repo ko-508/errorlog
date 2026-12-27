@@ -280,7 +280,7 @@ db = firestore.client()
 
 ### ログの確認
 
-Firebase Console の「[ログ](/glossary/ログ/)と統計」セクションで詳細な[エラーログ](/glossary/エラーログ/)を[確認](/glossary/確認/)できます。また、ブラウザコンソールで以下を実行し、詳細な[エラーメッセージ](/glossary/エラーメッセージ/)を取得してください：
+Firebase Console の「[ログ](/glossary/ログ/)と[統計](/glossary/統計/)」セクションで詳細な[エラーログ](/glossary/エラーログ/)を[確認](/glossary/確認/)できます。また、ブラウザコンソールで以下を実行し、詳細な[エラーメッセージ](/glossary/エラーメッセージ/)を取得してください：
 
 ```javascript
 firebase.initializeApp(config);

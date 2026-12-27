@@ -77,7 +77,7 @@ FROM pg_stat_activity
 WHERE backend_type = 'client backend';
 ```
 
-`pg_stat_activity`にはサーバープロセスごとの状態が表示されます。PostgreSQL公式文書にも、現在の状態や問い合わせを[確認](/glossary/確認/)する統計ビューとして説明されています。[pg_stat_activityの公式資料](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW)
+`pg_stat_activity`にはサーバープロセスごとの状態が表示されます。PostgreSQL公式文書にも、現在の状態や問い合わせを[確認](/glossary/確認/)する[統計](/glossary/統計/)ビューとして説明されています。[pg_stat_activityの公式資料](https://www.postgresql.org/docs/current/monitoring-stats.html#MONITORING-PG-STAT-ACTIVITY-VIEW)
 
 ## どの接続が枠を使っているか調べる
 

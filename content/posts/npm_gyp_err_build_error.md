@@ -112,7 +112,7 @@ gyp ERR! stack Error: `make` failed with exit code: 2
 
 ### 原因4：メモリが尽きて外から止められた {#killed-by-memory-limit}
 
-[コンテナ](/glossary/コンテナ/)や小さな仮想機械で起きます。node-gyp は、呼んだ[プロセス](/glossary/プロセス/)が信号で終わった場合、終了[コード](/glossary/コード/)ではなく信号の名前を載せます。
+[コンテナ](/glossary/コンテナ/)や小さな仮想機械で起きます。node-gyp は、呼んだ[プロセス](/glossary/プロセス/)が[信号](/glossary/信号/)で終わった場合、終了[コード](/glossary/コード/)ではなく[信号](/glossary/信号/)の名前を載せます。
 
 ```text
 gyp ERR! stack Error: `make` got signal: SIGKILL
